@@ -18,7 +18,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
   "meta": {
     "title": "Short title (footer and browser tab)", "date": "Month Year", "author": "Name or team",
     "style": "optional layout style: a file name in styles/, e.g. editorial | suizo | minimal",
-    "theme": "classic | marino | ocean | esmeralda | violeta | carmin | argos",
+    "theme": "classic | marino | ocean | esmeralda | violeta | carmin | masilla",
     "mode": "light | dark (optional: default mode of every light slide; T toggles)",
     "transition": "slide | fade | zoom",
     "brand": "Text shown as the logo (none by default)", "logo": "https://… image URL"

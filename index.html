@@ -37,8 +37,6 @@ html[data-theme="ocean"]{--brand:#0072CE;--brand-t:#4DA8F7;--brand-l:#3AA0F5;--b
 html[data-theme="esmeralda"]{--brand:#0A8754;--brand-t:#34C98B;--brand-l:#2FBF84;--brand-xl:#A6E3C6;--brand-d:#066A41;--brand-rgb:10,135,84;--ink:#0E2A21;--ink-rgb:14,42,33;--sec:#B7791F;--tint-warm:#E8F7F0;--tint-blue:#F2F8F5}
 html[data-theme="violeta"]{--brand:#6D28D9;--brand-t:#A78BFA;--brand-l:#9461F0;--brand-xl:#CDB6F7;--brand-d:#4E1AA6;--brand-rgb:109,40,217;--ink:#17102E;--ink-rgb:23,16,46;--sec:#DB2777;--tint-warm:#F3ECFF;--tint-blue:#F6F2FD}
 html[data-theme="carmin"]{--brand:#D81B4A;--brand-t:#FF6B8A;--brand-l:#FF5C7F;--brand-xl:#FFB3C2;--brand-d:#A9103A;--brand-rgb:216,27,74;--ink:#1C0B12;--ink-rgb:28,11,18;--sec:#D97706;--tint-warm:#FFF0F3;--tint-blue:#FBF4F6}
-html[data-theme="argos"]{--brand:#2E7D5B;--brand-t:#5BB88F;--brand-l:#5BB88F;--brand-xl:#B6E3CC;--brand-d:#22604A;--brand-rgb:46,125,91;--ink:#091B33;--ink-rgb:9,27,51;--sec:#356081;--tint-warm:#EAF6F0;--tint-blue:#EEF4FA;
-  --panel:#113456;--panel-bd:#356081;--mist:#B6CDDE;--snow:#F4F9FF}
 html[data-theme="masilla"]{--brand:#256F82;--brand-t:#6FB9CC;--brand-l:#256F82;--brand-xl:#BFDDE5;--brand-d:#1B5363;--brand-rgb:37,111,130;--ink:#0A0A0A;--ink-rgb:10,10,10;--sec:#6E685F;--tint-warm:#D3CEC6;--tint-blue:#D3CEC6;
   --ground:#DEDAD3;--surface:#D3CEC6;--stone:#5C5852;--night:#1E1E1C}
 *{box-sizing:border-box}
@@ -780,15 +778,6 @@ body.themes #themes{opacity:1;translate:-50% 0;pointer-events:auto}
 .sc-list em{font-style:normal;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
 .sc-ok{--c:var(--ok)}.sc-part{--c:var(--part)}.sc-bad{--c:var(--bad)}.sc-na{--c:var(--na)}
 .t-scorecard.orange{--ok:#fff;--part:#fff;--bad:#fff}
-
-/* tema argos — firma visual de la plantilla: franja lateral, kicker plano, paneles marino */
-html[data-theme="argos"] .slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:15px;background:var(--brand-t);z-index:7}
-html[data-theme="argos"] .slide.dark{--card:var(--panel);--card-bd:var(--panel-bd);--text:var(--snow);--muted:var(--mist);--line:rgba(182,205,222,.22);--soft:rgba(182,205,222,.08);
-  background:radial-gradient(1400px 900px at 100% -20%,rgba(53,96,129,.32),transparent 60%),var(--ink)}
-html[data-theme="argos"] .orb,html[data-theme="argos"] .blob{display:none}
-html[data-theme="argos"] .kicker{background:none;padding:0;border-radius:0;letter-spacing:.16em;font-weight:800;margin-bottom:22px}
-html[data-theme="argos"] .hd .acc{display:none}
-html[data-theme="argos"] .dark .mv{background:linear-gradient(135deg,var(--brand-t),var(--brand-xl));-webkit-background-clip:text;background-clip:text}
 
 /* tema masilla — paleta "Putty and black" de tasteskill: fondo plano, tinta negra, un solo acento; sin degradados, brillos ni sombras */
 html[data-theme="masilla"] .slide:not(.dark):not(.orange){--bg:var(--ground);--text:var(--ink);--muted:var(--stone);--card:var(--surface);--card-bd:transparent;--soft:var(--surface);--line:#C4BFB6;--shadow:none;
@@ -1709,7 +1698,6 @@ const THEMES = {
   esmeralda: { label: 'Esmeralda', a: '#0A8754', b: '#0E2A21' },
   violeta:   { label: 'Violeta',   a: '#6D28D9', b: '#17102E' },
   carmin:    { label: 'Carmín',    a: '#D81B4A', b: '#1C0B12' },
-  argos:     { label: 'Argos',     a: '#5BB88F', b: '#091B33' },
   masilla:   { label: 'Masilla',   a: '#256F82', b: '#0A0A0A' }
 };
 const G = { theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };

@@ -9,6 +9,10 @@ window.SLIDES_STYLES = [
     "label": "Minimal"
   },
   {
+    "id": "pixel",
+    "label": "Pixel"
+  },
+  {
     "id": "suizo",
     "label": "Suizo"
   },
