@@ -75,6 +75,7 @@ Press `E` (or the pencil in the dock) to edit the open deck: slides on the left,
 
 - **Slides**: add from a gallery of all types (`N`), duplicate (`Ctrl/Cmd+D`), delete (`Del`), drag to reorder (or `Alt+↑/↓`), change a slide's type keeping its text.
 - **Content**: lists with add, remove, duplicate and drag; spreadsheet-style grids for tables and chart data; icon picker; image upload (click or drop). Click any text in the preview to jump to its field. `Ctrl/Cmd+B` makes the selection bold.
+- **Click-by-click reveal** (*Aparición al hacer clic*, like PowerPoint builds): *Elegir en el slide*, then click the elements in the order they should appear (`Shift`+click: together with the previous one; click a numbered one to take it out), or *Todo, uno a uno* for every content element. While presenting, `→`/space reveals the next one before moving on and `←` hides it again. Stored as the slide's `build` field.
 - **Presentation** tab: title, date, author, style, colors, mode, transition, logo.
 - `Ctrl/Cmd+Z` undoes, and anything without a form (a field added by a style) can be edited with *Ver como JSON*.
 

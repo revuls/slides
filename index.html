@@ -160,12 +160,14 @@ body.fs #stage{border-radius:0;box-shadow:none}
 [data-a=blur]{filter:blur(16px);scale:1.05}
 [data-a=grow]{scale:0 1;transform-origin:left center;opacity:1}
 [data-a=reveal]{clip-path:inset(0 100% 0 0 round 28px);opacity:1}
-.slide:is(.is-active,.is-leaving,.static) [data-a]{opacity:1;translate:none;scale:none;filter:none}
-.slide:is(.is-active,.is-leaving,.static) [data-a=reveal]{clip-path:inset(0 0 0 0 round 28px)}
+/* build steps (slide.build): [data-b] elements stay hidden until their click reveals them (.b-on); static slides show everything */
+.slide:is(.is-active,.is-leaving) [data-a]:is(:not([data-b]),.b-on),.slide.static [data-a]{opacity:1;translate:none;scale:none;filter:none}
+.slide:is(.is-active,.is-leaving) [data-a=reveal]:is(:not([data-b]),.b-on),.slide.static [data-a=reveal]{clip-path:inset(0 0 0 0 round 28px)}
 .slide.is-active [data-a]{
   transition:opacity .8s ease,translate 1s var(--ease),scale 1s var(--ease),filter .8s ease,clip-path 1.3s var(--ease);
   transition-delay:calc(var(--d,0)*1ms + 380ms);
 }
+.slide.is-active:not(.enter) [data-b]{transition-delay:calc(var(--bd,0)*1ms)}
 .slide.static [data-a],.slide.static *{transition:none!important;animation:none!important}
 
 /* word-by-word title reveal */
@@ -979,7 +981,7 @@ body.compact #bg{display:none}
 <div id="help"><div>
   <h3>Atajos de teclado</h3>
   <dl>
-    <dt><kbd>→</kbd><kbd>Espacio</kbd></dt><dd>Siguiente slide</dd>
+    <dt><kbd>→</kbd><kbd>Espacio</kbd></dt><dd>Siguiente elemento o slide</dd>
     <dt><kbd>←</kbd></dt><dd>Slide anterior</dd>
     <dt><kbd>Inicio</kbd><kbd>Fin</kbd></dt><dd>Primer / último slide</dd>
     <dt><kbd>E</kbd></dt><dd>Editar la presentación</dd>
@@ -1038,7 +1040,7 @@ const defaultJSON = {
         { value: "64%", label: "Procesos automatizados", desc: "Meta H2: 80%", color: "blue" },
         { value: "99%", label: "Disponibilidad de la app", desc: "SLA 99.5%" }
       ] },
-    { type: "funnel", title: "Embudo de Captación Digital", subtitle: "De la visita a la cuenta operativa.",
+    { type: "funnel", title: "Embudo de Captación Digital", subtitle: "De la visita a la cuenta operativa.", build: true,
       stages: [
         { label: "Visitas", value: "120.000", desc: "Tráfico web y app" },
         { label: "Registros", value: "54.000", desc: "Inicio de onboarding" },
@@ -1700,7 +1702,7 @@ const THEMES = {
   carmin:    { label: 'Carmín',    a: '#D81B4A', b: '#1C0B12' },
   masilla:   { label: 'Masilla',   a: '#256F82', b: '#0A0A0A' }
 };
-const G = { theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
+const G = { theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, step: 0, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
 
 const baseDecor = () => '<div class="blob"></div><div class="orb o1"></div><div class="orb o2"></div>';
 const baseChrome = (s, c) => `${c.logo ? `<div class="logo">${c.logo}</div>` : ''}${c.nofoot ? '' : `<div class="foot"><span>${c.deckTitle}</span>${c.meta.date ? `<s></s><span>${c.meta.date}</span>` : ''}</div><div class="pg"><b>${pad(c.i + 1)}</b> / ${pad(c.total)}</div>`}`;
@@ -1844,6 +1846,45 @@ function wireSlide(el, i) {
   $$('.count', el).forEach(initCounter);
   const cv = $('canvas.fx', el);
   if (cv) G.fx.set(i, new FX(cv));
+  el._steps = buildSteps(el, G.deck.slides[i]);
+  el._steps.forEach((g, k) => g.forEach((n, j) => { n.dataset.b = k + 1; n.style.setProperty('--bd', j * 110); }));
+}
+
+/* ---------- build steps: elements that appear one click at a time (slide.build) ----------
+   Buildable elements = the outermost [data-a] elements of a rendered slide, in DOM order (the chrome is excluded).
+   slide.build = true → every content element (not the header), grouped by item, one step per click;
+   slide.build = [2, [3, 4], 5] → indexes into that list: each entry is one click, an inner array appears together. */
+const buildables = el => $$('[data-a]', el).filter(n => !n.parentElement.closest('[data-a]') && !n.closest('.chrome'));
+function autoBuild(el, all) {
+  // The title block stays: the header, and whatever sits beside the slide's title (agenda, cover, section…)
+  const title = $$('h1,h2', el).find(n => !n.closest('.chrome'));
+  const items = all.filter(n => !n.closest('.hd') && !(title && n.parentElement.contains(title)));
+  if (!items.length) return [];
+  // Descend from the slide while a single child holds every item; then each child holding items is one step
+  const split = box => {
+    const kids = [...box.children].filter(k => items.some(n => k.contains(n)));
+    if (kids.length === 1 && !items.includes(kids[0])) return split(kids[0]);
+    return kids.map(k => ({ box: k, items: items.filter(n => k.contains(n)) }));
+  };
+  const units = split(el);
+  // Few big groups (a diagram beside its list…) → open them up so each element gets its own click
+  return units.flatMap(u => units.length < 3 && u.items.length >= 3 && !items.includes(u.box) ? split(u.box).map(x => x.items) : [u.items]);
+}
+function buildSteps(el, s) {
+  const b = s?.build; if (!b) return [];
+  const all = buildables(el);
+  const steps = b === true ? autoBuild(el, all) : Array.isArray(b) ? b.map(x => (Array.isArray(x) ? x : [x]).map(k => all[k])) : [];
+  const seen = new Set();
+  return steps.map(g => g.filter(n => n && !seen.has(n) && seen.add(n))).filter(g => g.length);
+}
+// Shows the first k steps of slide n (Infinity = all); counters inside a newly revealed step start counting then
+function setStep(n, k) {
+  const el = G.els[n], st = el?._steps || [];
+  k = Math.max(0, Math.min(st.length, k));
+  const was = n === G.cur ? G.step : 0;
+  st.forEach((g, i) => g.forEach(x => x.classList.toggle('b-on', i < k)));
+  if (n === G.cur) G.step = k;
+  if (n === G.cur && k > was && el.classList.contains('is-active')) st.slice(was, k).flat().forEach(x => runCounters(x, n, 150));
 }
 // Re-renders one slide in place, without touching the others (the editor calls it on every change)
 function refreshSlide(i) {
@@ -1854,6 +1895,7 @@ function refreshSlide(i) {
   const el = box.firstElementChild; old.replaceWith(el); G.els[i] = el;
   wireSlide(el, i); fitSlide(el);
   if (!active) return el;
+  setStep(i, G.step);
   el.classList.add('is-active');
   G.fx.get(i)?.start(); G.anims.get(i)?.start();
   $$('iframe[data-src]', el).forEach(f => { f.src = f.dataset.src; });
@@ -1885,12 +1927,12 @@ const fmtNum = (p, v) => {
 };
 function initCounter(el) { el._p = parseNum(el.dataset.count); el._final = el.textContent; }
 const editing = () => document.body.classList.contains('editing');
-function runCounters(slide, token) {
+function runCounters(slide, token, delay = 650) {
   if (editing()) return;
-  $$('.count', slide).forEach(el => {
-    const p = el._p; if (!p || reduced) return;
+  [...(slide.matches('.count') ? [slide] : []), ...$$('.count', slide)].forEach(el => {
+    const p = el._p; if (!p || reduced || el.closest('[data-b]:not(.b-on)')) return;   // a hidden build step counts when it is revealed
     el.textContent = fmtNum(p, 0);
-    const start = performance.now() + 650, dur = 1900;
+    const start = performance.now() + delay, dur = 1900;
     const tick = now => {
       if (G.cur !== token) { el.textContent = el._final; return; }
       const t = Math.min(1, Math.max(0, (now - start) / dur));
@@ -2241,13 +2283,14 @@ const killCharts = i => { (G.charts.get(i) || []).forEach(c => c.destroy()); G.c
    ============================================================ */
 function stopAll() { G.anims.forEach(a => a.stop()); G.timers.forEach(clearTimeout); G.timers = []; G.fx.forEach(f => f.stop()); G.charts.forEach((_, i) => killCharts(i)); G.fx.clear(); }
 
-function go(n, instant = false) {
+function go(n, instant = false, built = false) {
   const len = G.els.length; if (!len) return;
   n = Math.max(0, Math.min(len - 1, n));
   if (n === G.cur) return;
   const prev = G.cur, from = G.els[prev], to = G.els[n];
   stage.dataset.dir = n > prev ? 'next' : 'prev';
-  G.cur = n;
+  G.cur = n; G.step = 0;
+  setStep(n, built ? Infinity : 0);
   if (from) {
     from.classList.remove('is-active', 'enter'); from.classList.add('is-leaving');
     settleCounters(from); G.fx.get(prev)?.stop(); G.anims.get(prev)?.stop(); killCharts(prev);
@@ -2273,7 +2316,9 @@ function go(n, instant = false) {
   $('#notes span').textContent = G.deck.slides[n].notes || 'Sin notas para este slide.';
   history.replaceState(null, '', '#' + (G.share ? G.share + '&s=' : '') + (n + 1));
 }
-const next = () => go(G.cur + 1), prev = () => go(G.cur - 1);
+// → reveals the next build step of the slide before moving on; ← hides the last one, and lands on the previous slide fully built
+const next = () => { const st = G.els[G.cur]?._steps; if (st && G.step < st.length && !editing()) setStep(G.cur, G.step + 1); else go(G.cur + 1); };
+const prev = () => { if (G.step > 0 && !editing()) setStep(G.cur, G.step - 1); else go(G.cur - 1, false, true); };
 
 function resetCharts(animate = false) {
   G.charts.forEach((_, i) => killCharts(i));
@@ -2643,6 +2688,8 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
       if (mb > safe.bottom) add(i, 'warning', `Content reaches y=${Math.round(mb)}px (safe area ends at ~${safe.bottom}px)`);
       if (mr > safe.right) add(i, 'warning', `Content reaches x=${Math.round(mr)}px (safe area ends at ~${safe.right}px)`);
     }
+    const b = G.deck.slides[i]?.build;
+    if (Array.isArray(b)) { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
     $$('img', el).forEach(im => { if (im.complete && /placehold\.co/.test(im.currentSrc || im.src) && !/placehold\.co/.test(G.deck.slides[i]?.image || '')) add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + (G.deck.slides[i]?.image || '(see slide)')); });
   });
   if (animations) for (const [i, a] of G.anims) {

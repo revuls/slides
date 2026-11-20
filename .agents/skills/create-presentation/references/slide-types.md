@@ -10,6 +10,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 | `kicker` | Short label above the title (slides with a header, `cover`, `hero`, `section`, `animation`). |
 | `theme` | Slide mode: `"light"`, `"dark"` or `"orange"` (filled with the deck's brand color). Each type has a default (see *Default modes*). |
 | `chrome` | `false` hides the logo, footer and page number. |
+| `build` | Click-by-click reveal, like PowerPoint builds. `true`: every content element (not the title block) appears one per click (→ / space), grouped by item. Or an array of element indexes, one entry per click, an inner array appearing together: `[0, [1, 2], 3]`. Indexes count the slide's outermost animated elements in DOM order, title included, so they depend on the style: prefer `true`, or pick them in the editor (*Aparición al hacer clic*). `←` hides the last step; going back from the next slide shows it fully built; overview, editor and PDF show everything. Use it for a few slides where the order of ideas matters, not on every slide. |
 
 **Deck object**
 

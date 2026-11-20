@@ -120,6 +120,12 @@ export function validateDeck(deck, file) {
     if (!T) return E(i, `Unknown slide type "${s.type}". Known types: ${Object.keys(rules).join(', ')}`);
     if (s.theme && !MODES.includes(s.theme)) E(i, `theme "${s.theme}" must be one of: ${MODES.join(', ')}`);
     if (s.type !== 'animation' && s.type !== 'section' && s.type !== 'cover' && s.type !== 'closing' && !s.notes) { /* notes optional */ }
+    if (s.build != null && s.build !== false && s.build !== true) {
+      const okIdx = k => Number.isInteger(k) && k >= 0;
+      if (!Array.isArray(s.build) || !s.build.every(x => okIdx(x) || (Array.isArray(x) && x.length && x.every(okIdx))))
+        E(i, '"build" must be true or an array of element indexes (an inner array appears in one click), e.g. [0, [1, 2], 3]');
+      else if (s.build.length > 12) W(i, `"build" has ${s.build.length} clicks: consider splitting the slide`);
+    } else if (s.build === true && s.type === 'animation') W(i, '"build" on an animation slide only affects its text box');
     if (idx > 0 && types[idx - 1] === s.type && s.type !== 'section') W(i, `Same slide type "${s.type}" twice in a row: vary the rhythm`);
     if (s.title && words(s.title) > 10) W(i, `Title has ${words(s.title)} words (aim for ≤ 8)`);
     if (s.subtitle && words(s.subtitle) > 28) W(i, `Subtitle has ${words(s.subtitle)} words (aim for ≤ 20)`);
