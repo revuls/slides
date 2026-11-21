@@ -107,6 +107,7 @@ body.editing #stage,body.editing #stage *{cursor:default}
 .ve-str{display:flex;align-items:center;gap:3px;border-top:2px solid transparent;border-bottom:2px solid transparent}
 .ve-add{align-self:flex-start}
 .ve-row{display:flex;flex-wrap:wrap;gap:8px}
+.ve-per{align-items:center;justify-content:space-between;margin-top:8px}.ve-per input{width:76px}
 .ve-gridwrap{overflow-x:auto;border:1px solid var(--ve-bd);border-radius:10px;scrollbar-width:thin}
 .ve-grid{border-collapse:collapse;min-width:100%}
 .ve-grid :is(th,td){padding:3px;vertical-align:top;font-size:12px;font-weight:500;color:var(--ve-mut);text-align:left}

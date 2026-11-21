@@ -11,11 +11,12 @@ REGLAS ESTRICTAS PARA EL JSON:
 6. Los valores numéricos de métricas deben incluir su unidad dentro del string (ej: "+15%", "2.4M", "120M€"): el motor los anima contando desde cero.
 7. Estructura la historia: abre con "cover", usa "section" para separar bloques, alterna slides visuales (hero, big-number, charts, gallery, figure, animation) con slides de texto, y cierra con "closing".
 8. Para memorias, proyectos técnicos o defensas académicas usa "aside" (contenido + columna de datos clave), "figure" (planos, esquemas y capturas completos) y "scorecard" (objetivos frente a resultados con su evidencia).
+9. Aparición de los elementos: por defecto pon "stagger": false en "meta", para que el contenido de cada slide aparezca todo a la vez. Si se pide otra cosa, cámbialo: quítalo (o pon "stagger": true en un slide) para que los elementos entren uno tras otro, y usa "build" para mostrarlos clic a clic (true = uno por clic, un número = esa cantidad a la vez en cada clic, o grupos de índices como [0, [1, 2], 3]) solo en los slides indicados o donde importe el orden de las ideas.
 
 ESQUEMA DEL JSON:
 
 {
-  "meta": { "theme": "classic" | "marino" | "ocean" | "esmeralda" | "violeta" | "carmin" | "masilla", "mode": "light" | "dark" (opcional), "title": "Título corto (opcional)", "date": "Mes Año", "author": "Nombre o Departamento", "transition": "slide" | "fade" | "zoom", "logo": "URL de imagen del logo oficial (opcional)" },
+  "meta": { "theme": "classic" | "marino" | "ocean" | "esmeralda" | "violeta" | "carmin" | "masilla", "mode": "light" | "dark" (opcional), "title": "Título corto (opcional)", "date": "Mes Año", "author": "Nombre o Departamento", "transition": "slide" | "fade" | "zoom", "stagger": false (todo el contenido de cada slide aparece a la vez; true o sin poner = uno tras otro), "logo": "URL de imagen del logo oficial (opcional)" },
   "slides": [ ...array de objetos slide... ]
 }
 

@@ -16,6 +16,7 @@ RULES
 7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`) with text slides, vary the rhythm (never the same type three times in a row), and close with `closing`. Do NOT use `animation` slides: they are not supported in this mode.
 8. Add `notes` (speaker notes) to the important slides.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
+10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): `default` (rounded cards, gradients; used when `meta.style` is omitted) · `editorial` (printed magazine: serif type on paper, hairline rules, sidebar spreads; for essays, culture, reports and storytelling) · `minimal` (very clean: white background, square corners, black type, hairlines and generous empty space; for business, product and technical talks) · `pixel` (8-bit video game: bitmap type, square blocks with stepped corners and hard shadows, HUD footer with an energy bar, RPG dialog boxes; for games, tech, education and playful talks) · `suizo` (bold Swiss poster: heavy capitals, hard grid that fills the slide, flat color blocks; for keynotes, launches and manifestos) · `taste` (flat type-only look from tasteskill: black capitals in Red Hat, a headline cut by the seam of two colour fields, one figure per screen, no cards or icons; for talks where words and numbers carry the slide). Pick the one that fits the audience.
@@ -34,7 +35,8 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 | `kicker` | Short label above the title (slides with a header, `cover`, `hero`, `section`). |
 | `theme` | Slide mode: `"light"`, `"dark"` or `"orange"` (filled with the deck's brand color). Each type has a default (see *Default modes*). |
 | `chrome` | `false` hides the logo, footer and page number. |
-| `build` | Click-by-click reveal, like PowerPoint builds. `true`: every content element (not the title block) appears one per click (→ / space), grouped by item. Or an array of element indexes, one entry per click, an inner array appearing together: `[0, [1, 2], 3]`. Indexes count the slide's outermost animated elements in DOM order, title included, so they depend on the style: prefer `true`, or pick them in the editor (*Aparición al hacer clic*). `←` hides the last step; going back from the next slide shows it fully built; overview, editor and PDF show everything. Use it for a few slides where the order of ideas matters, not on every slide. |
+| `stagger` | How the content appears on entry: `false` all at once (right after the title), `true` one element after another. Omitted: the deck's `meta.stagger` (one after another if that is omitted too). |
+| `build` | Click-by-click reveal, like PowerPoint builds. `true`: every content element (not the title block) appears one per click (→ / space), grouped by item. A number `n` (e.g. `2`): the same elements, `n` appearing together on each click. Or an array of element indexes, one entry per click, an inner array appearing together: `[0, [1, 2], 3]`. Indexes count the slide's outermost animated elements in DOM order, title included, so they depend on the style: prefer `true`, or pick them in the editor (*Aparición al hacer clic*). `←` hides the last step; going back from the next slide shows it fully built; overview, editor and PDF show everything. Use it for a few slides where the order of ideas matters, not on every slide. |
 
 **Deck object**
 
@@ -46,6 +48,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
     "theme": "classic | marino | ocean | esmeralda | violeta | carmin | masilla",
     "mode": "light | dark (optional: default mode of every light slide; T toggles)",
     "transition": "slide | fade | zoom",
+    "stagger": "false = the content of every slide appears at once (true or omitted: one element after another); a slide's own stagger wins",
     "brand": "Text shown as the logo (none by default)", "logo": "https://… image URL"
   },
   "slides": [ ]

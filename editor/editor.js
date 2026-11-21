@@ -453,8 +453,13 @@
       el('button', { type: 'button', class: 've-btn' + (state.pick ? ' primary' : ''), onclick: () => togglePick() }, icon(state.pick ? 'check' : 'cursor-click'), state.pick ? 'Terminar' : 'Elegir en el slide'),
       el('button', { type: 'button', class: 've-btn', disabled: s.build === true, title: 'Todo el contenido (sin el título), un elemento o grupo por clic', onclick: () => { s.build = true; commit('slide'); buildPanel(); } }, icon('list-numbers'), 'Todo, uno a uno'),
       s.build ? el('button', { type: 'button', class: 've-btn', onclick: () => setBuild(s, []) }, icon('x'), 'Quitar') : null));
+    // build: N → the automatic sequence, N elements appearing together on each click
+    const per = Number.isInteger(s.build) ? s.build : s.build === true ? 1 : '';
+    body.push(el('label', { class: 've-row ve-per' }, el('span', {}, 'Elementos a la vez por clic'),
+      el('input', { type: 'number', min: 1, max: 12, value: per, placeholder: '—', title: 'Automático: todo el contenido, de N en N', onchange: e => {
+        const n = Math.round(+e.target.value); if (n >= 1) s.build = n === 1 ? true : n; else delete s.build; commit('slide'); buildPanel(); } })));
     if (state.pick) body.push(el('small', { class: 've-lead ve-pickhint' }, 'Haz clic en los elementos del slide en el orden en que deben aparecer. Mayús+clic: aparece a la vez que el anterior. Clic en uno numerado: lo quita. Esc para terminar.'));
-    if (s.build === true) body.push(el('small', { class: 've-lead' }, `Automático: ${steps.length} clics. Sigue funcionando si añades o quitas puntos. Elige en el slide para personalizar el orden.`));
+    if (s.build === true || Number.isInteger(s.build)) body.push(el('small', { class: 've-lead' }, `Automático: ${steps.length} clics. Sigue funcionando si añades o quitas puntos. Elige en el slide para personalizar el orden.`));
     if (steps.length) body.push(el('ol', { class: 've-steps' }, steps.map((g, k) => el('li', {},
       el('b', {}, k + 1),
       el('span', { title: g.map(i => elLabel(all[i])).join(' + ') }, g.map(i => elLabel(all[i])).join(' + ')),

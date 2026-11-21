@@ -1847,12 +1847,18 @@ function wireSlide(el, i) {
   const cv = $('canvas.fx', el);
   if (cv) G.fx.set(i, new FX(cv));
   el._steps = buildSteps(el, G.deck.slides[i]);
+  const sg = G.deck.slides[i]?.stagger ?? G.deck.meta?.stagger;   // the slide's own value, else the deck's (meta.stagger)
+  if (sg === false) {   // everything at once on entry: the title block keeps its order, the content appears together right after it
+    const all = buildables(el), items = autoBuild(el, all).flat(), d = Math.min(all.filter(n => !items.includes(n)).length * 85, 600);
+    items.forEach(n => [n, ...$$('[data-a]', n)].forEach(x => x.style.setProperty('--d', d)));
+  }
   el._steps.forEach((g, k) => g.forEach((n, j) => { n.dataset.b = k + 1; n.style.setProperty('--bd', j * 110); }));
 }
 
 /* ---------- build steps: elements that appear one click at a time (slide.build) ----------
    Buildable elements = the outermost [data-a] elements of a rendered slide, in DOM order (the chrome is excluded).
    slide.build = true → every content element (not the header), grouped by item, one step per click;
+   slide.build = 2 (any integer ≥ 1) → the same elements, that many appearing together on each click;
    slide.build = [2, [3, 4], 5] → indexes into that list: each entry is one click, an inner array appears together. */
 const buildables = el => $$('[data-a]', el).filter(n => !n.parentElement.closest('[data-a]') && !n.closest('.chrome'));
 function autoBuild(el, all) {
@@ -1873,7 +1879,8 @@ function autoBuild(el, all) {
 function buildSteps(el, s) {
   const b = s?.build; if (!b) return [];
   const all = buildables(el);
-  const steps = b === true ? autoBuild(el, all) : Array.isArray(b) ? b.map(x => (Array.isArray(x) ? x : [x]).map(k => all[k])) : [];
+  const auto = b === true || Number.isInteger(b) ? autoBuild(el, all) : [], per = Number.isInteger(b) ? Math.max(1, b) : 1;
+  const steps = auto.length ? Array.from({ length: Math.ceil(auto.length / per) }, (_, k) => auto.slice(k * per, (k + 1) * per).flat()) : Array.isArray(b) ? b.map(x => (Array.isArray(x) ? x : [x]).map(k => all[k])) : [];
   const seen = new Set();
   return steps.map(g => g.filter(n => n && !seen.has(n) && seen.add(n))).filter(g => g.length);
 }

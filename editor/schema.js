@@ -92,6 +92,7 @@
   const common = [
     select('theme', 'Fondo', [['', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro'], ['orange', 'Color de marca']]),
     bool('chrome', 'Mostrar logo, pie y número', { def: true }),
+    select('stagger', 'Al entrar, los elementos aparecen', [['', 'Como el resto del deck'], [false, 'Todos a la vez'], [true, 'Uno tras otro']]),
     bool('fx', 'Partículas de fondo', { def: true, when: (o, T) => !!T?.fx })
   ];
   // Whole-deck settings. theme and style options are filled in at run time (they depend on the loaded styles).
@@ -101,6 +102,7 @@
     select('theme', 'Colores', [], { dyn: 'themes', rebuild: true }),
     select('mode', 'Modo', [['', 'Claro'], ['dark', 'Oscuro']], { rebuild: true }),
     select('transition', 'Transición', [['', 'Por defecto'], ['slide', 'Deslizar'], ['fade', 'Fundido'], ['zoom', 'Zoom']], { rebuild: true }),
+    select('stagger', 'Aparición de los elementos', [['', 'Uno tras otro'], [false, 'Todos a la vez']], { rebuild: true }),
     text('brand', 'Marca (texto)', { hint: 'Se muestra como logo' }), image('logo', 'Logo (imagen)')
   ];
   const ICONS = 'rocket-launch lightbulb target check-circle check x-circle warning warning-circle info question star heart flag flag-banner trophy medal seal-check shield-check lock key lightning fire leaf drop sun moon cloud globe map-pin compass users users-three user user-circle handshake chat-centered-text megaphone envelope-simple phone link calendar-blank clock hourglass-medium chart-line-up chart-bar chart-pie-slice trend-up trend-down gauge scales coins wallet credit-card bank briefcase buildings house factory gear wrench hammer cube cpu code database cloud-arrow-up robot brain atom flask microscope graduation-cap book-open pencil-simple note list-checks magnifying-glass eye camera video-camera image music-notes play arrows-clockwise arrow-right plugs-connected battery-full thermometer ruler'.split(' ');

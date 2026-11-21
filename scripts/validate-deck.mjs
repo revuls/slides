@@ -102,6 +102,7 @@ export function validateDeck(deck, file) {
   const themes = [...THEMES, ...Object.keys(style?.themes ?? {})];
   if (meta.theme && !themes.includes(meta.theme)) E(0, `meta.theme "${meta.theme}" is not one of: ${themes.join(', ')}`);
   if (meta.mode && !['light', 'dark'].includes(meta.mode)) E(0, `meta.mode "${meta.mode}" must be "light" or "dark"`);
+  if (meta.stagger != null && typeof meta.stagger !== 'boolean') E(0, 'meta.stagger must be true or false (false: the content of every slide appears at once)');
   if (meta.transition && !TRANSITIONS.includes(meta.transition)) E(0, `meta.transition "${meta.transition}" is not one of: ${TRANSITIONS.join(', ')}`);
   if (!meta.title) W(0, 'meta.title is missing (used in the footer and the browser tab)');
 
@@ -120,10 +121,12 @@ export function validateDeck(deck, file) {
     if (!T) return E(i, `Unknown slide type "${s.type}". Known types: ${Object.keys(rules).join(', ')}`);
     if (s.theme && !MODES.includes(s.theme)) E(i, `theme "${s.theme}" must be one of: ${MODES.join(', ')}`);
     if (s.type !== 'animation' && s.type !== 'section' && s.type !== 'cover' && s.type !== 'closing' && !s.notes) { /* notes optional */ }
-    if (s.build != null && s.build !== false && s.build !== true) {
+    if (s.stagger != null && typeof s.stagger !== 'boolean') E(i, '"stagger" must be true or false (false: all the content appears at once)');
+    if (Number.isInteger(s.build)) { if (s.build < 1) E(i, '"build" as a number is how many elements appear per click: use 1 or more'); }
+    else if (s.build != null && s.build !== false && s.build !== true) {
       const okIdx = k => Number.isInteger(k) && k >= 0;
       if (!Array.isArray(s.build) || !s.build.every(x => okIdx(x) || (Array.isArray(x) && x.length && x.every(okIdx))))
-        E(i, '"build" must be true or an array of element indexes (an inner array appears in one click), e.g. [0, [1, 2], 3]');
+        E(i, '"build" must be true, a number of elements per click (e.g. 2) or an array of element indexes (an inner array appears in one click), e.g. [0, [1, 2], 3]');
       else if (s.build.length > 12) W(i, `"build" has ${s.build.length} clicks: consider splitting the slide`);
     } else if (s.build === true && s.type === 'animation') W(i, '"build" on an animation slide only affects its text box');
     if (idx > 0 && types[idx - 1] === s.type && s.type !== 'section') W(i, `Same slide type "${s.type}" twice in a row: vary the rhythm`);
