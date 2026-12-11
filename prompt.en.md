@@ -163,6 +163,12 @@ A quadrant may use `"text"` instead of `"items"`.
 {"type":"faq","title":"…","subtitle":"…","items":[{"q":"…","a":"…"}]}
 ```
 
+### `checklist` — task list with status (≤ 8; two columns above 4)
+```json
+{"type":"checklist","title":"…","subtitle":"…","items":[{"text":"…","status":"done | progress | todo","owner":"…","date":"…","label":"optional custom pill"}]}
+```
+Shows "N de M completadas" with a progress bar computed from the `done` items. `title` is accepted instead of `text`. Default pills are Spanish (`Hecho`, `En curso`, `Pendiente`); override one with `label`.
+
 ## Numbers and data
 
 ### `number-grid` — KPI cards (≤ 4)

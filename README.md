@@ -45,6 +45,8 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/demo-estilos.json` | Style showcase: press `S` to compare layouts | 11 | 0 | `papel` (`editorial` style) |
 | `data/plantilla-animacion.json` | **Template** for a deck with an animation | 3 | 1 | `classic` |
 | `data/llm-wiki.json` | Original sample (LLM Wiki, compiled vs RAG) | 11 | 0 | `classic` |
+| `data/coaches.json` | From great coaches to great engineering managers (English) | 29 | 0 | `classic` |
+| `data/bloque-ii-materiales-fabricacion.json` | Materials and manufacturing, Bloque II (full course unit) | 102 | 41 | `classic` |
 
 With no `?src=` the engine shows a built-in demo deck.
 
@@ -120,10 +122,10 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 |---|---|
 | Opening & structure | `cover` `section` `agenda` `closing` |
 | Impact | `hero` `statement` `big-number` `quote` |
-| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `plans` `testimonials` `faq` |
+| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
 | Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
 | Process & time | `timeline` `process` `cycle` `gantt` `pyramid` `venn` `org` |
-| People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `logos` `code` |
+| People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `logos` `code` `figure` |
 | Motion | `animation` |
 
 Validate before presenting:
@@ -178,7 +180,7 @@ registerAnimation(function (api) {
 
 `api` provides the canvas context, theme-aware colors, slide `params`, pointer position, synthesized sound (`api.sound.pluck`, `strum`, `click`, `tone`; muted with `M`), helpers (`rand`, `lerp`, `ease`, `hexA`, `mix`, `text`…) and a DOM root for SVG/HTML animations. Start from [`animations/_plantilla.js`](animations/_plantilla.js); the full API, recipes and the bundled examples are documented in the `create-animation` skill.
 
-Bundled animations: guitar (vibrating string, tuner, tablature, chords, strumming — with sound), neural network, bubble sort, LLM-wiki compile/lint, WWII alliances/Eastern Front/D-Day, solar-system formation/orbits/sizes, Moon phases.
+Bundled animations: guitar (vibrating string, tuner, tablature, chords, strumming — with sound), neural network, bubble sort, LLM-wiki compile/lint, WWII alliances/Eastern Front/D-Day, solar-system formation/orbits/sizes, Moon phases, basic electricity (circuit, Ohm's law, series/parallel, AC, three-phase, transformer) and materials science (bonds, states, unit cells, iron allotropy, stresses, tensile/hardness/Charpy/fatigue tests, phase diagrams, Fe-C, cast irons).
 
 > **Security**: animation slides can execute JavaScript from the deck, so decks are **trusted only when loaded with `?src=` from the same origin as the page** (you host them) or through `Slides.load()`. Anything else (uploaded, dragged, pasted, `#d=` links, `?src=` from another domain) runs in **safe mode**: text is sanitized (only basic inline HTML, no attributes/scripts), animations with inline `code` or a `src` outside `animations/*.js` are disabled until the viewer clicks *Activar animaciones…*. Animations in `animations/` referenced by name keep working in safe mode, so prefer `src` over `code` for decks you plan to share. Never put a deck you did not review in your own `data/` folder.
 

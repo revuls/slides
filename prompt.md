@@ -177,9 +177,14 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
  "labels": {"done": "Conseguido", "partial": "Parcial", "fail": "No conseguido", "na": "No evaluado"}}
 (muestra un recuento por estado y una barra; "labels" es opcional. En las tablas, las celdas "Conseguido", "Parcial", "No evaluado" y "No conseguido" también se colorean)
 
+43. NUBE DE PALABRAS (3 a 40 palabras; se leen mejor entre 12 y 30):
+{"type": "wordcloud", "title": "...", "subtitle": "...", "rotate": false, "caption": "Fuente o nota (opcional)",
+ "words": [ {"text": "...", "weight": 96, "color": "orange" | "navy" | "blue" | "gray"}, "palabra suelta" ]}
+(el tamaño sigue a "weight", cualquier número positivo como el número de menciones; sin pesos, la primera palabra es la mayor. "color" es opcional. "rotate": true pone en vertical algunas palabras pequeñas. Usa recuentos reales o indica que son ilustrativos)
+
 --- ANIMACIÓN JAVASCRIPT A PANTALLA COMPLETA ---
 
-43. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
+44. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
 {"type": "animation", "kicker": "Etiqueta (opcional)", "title": "Título (opcional)", "caption": "Frase didáctica que explica lo que se ve (opcional)",
  "params": {"speed": 1}, "overlay": true, "chrome": true, "theme": "dark",
  "code": ["línea 1 de JavaScript", "línea 2", "..."]}

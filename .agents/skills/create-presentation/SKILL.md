@@ -48,6 +48,11 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Evidence from people | `testimonials`, `quote`, `team` |
 | Atmosphere / context photo | `hero`, `image-text`, `gallery`, `image-cards`, `compare` |
 | Q&A | `faq` |
+| Running order of the talk | `agenda` |
+| Options or pricing tiers | `plans` |
+| Partners, customers, tools used | `logos` |
+| A snippet of code or config | `code` |
+| A clip or demo recording | `video` |
 | A process, system or algorithm that **moves** | `animation` |
 
 ## Where animation helps

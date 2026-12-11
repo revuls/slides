@@ -163,6 +163,12 @@ A quadrant may use `"text"` instead of `"items"`.
 {"type":"faq","title":"…","subtitle":"…","items":[{"q":"…","a":"…"}]}
 ```
 
+### `checklist` — task list with status (≤ 8; two columns above 4)
+```json
+{"type":"checklist","title":"…","subtitle":"…","items":[{"text":"…","status":"done | progress | todo","owner":"…","date":"…","label":"optional custom pill"}]}
+```
+Shows "N de M completadas" with a progress bar computed from the `done` items. `title` is accepted instead of `text`. Default pills are Spanish (`Hecho`, `En curso`, `Pendiente`); override one with `label`.
+
 ## Numbers and data
 
 ### `number-grid` — KPI cards (≤ 4)
@@ -327,7 +333,7 @@ Shows a tally per status and a stacked bar; more than 5 items flow in two column
 ```
 Provide **either** `"code"` (array of JavaScript lines: only the *body* of the function) **or** `"src"` (path relative to `index.html` to a file that wraps its code in `registerAnimation(function (api) { … })`). `params` is a free object read as `api.params`. `overlay:false` hides the title card; `chrome:false` hides logo/footer/page number for a pure full-screen scene. See the animation code rules below.
 
-Bundled animations: `animations/_plantilla.js` (interactive particles, template), `red-neuronal.js` (params `layers`, `names`, `outputs`), `ordenacion.js` (`count`, `speed`), `llm-wiki-compilar.js`, `llm-wiki-lint.js`, `ww2-bandos.js`, `ww2-frente-oriental.js`, `ww2-dday.js`, `sol-nacimiento.js`, `sol-orbitas.js`, `sol-escala.js`, `luna-fases.js`, `guitarra-cuerda.js`, `guitarra-afinar.js`, `guitarra-tablatura.js`, `guitarra-acordes.js` (`chords`, `mode`, `bpm`), `guitarra-rasgueo.js` (`pattern`, `bpm`) — the guitar ones play synthesized sound (muted with `M`).
+Bundled animations: `animations/_plantilla.js` (interactive particles, template), `red-neuronal.js` (params `layers`, `names`, `outputs`), `ordenacion.js` (`count`, `speed`), `llm-wiki-compilar.js`, `llm-wiki-lint.js`, `ww2-bandos.js`, `ww2-frente-oriental.js`, `ww2-dday.js`, `sol-nacimiento.js`, `sol-orbitas.js`, `sol-escala.js`, `luna-fases.js`, `guitarra-cuerda.js`, `guitarra-afinar.js`, `guitarra-tablatura.js`, `guitarra-acordes.js` (`chords`, `mode`, `bpm`), `guitarra-rasgueo.js` (`pattern`, `bpm`) — the guitar ones play synthesized sound (muted with `M`); electricity: `elec-circuito.js`, `elec-ohm.js`, `elec-serie-paralelo.js`, `elec-alterna.js`, `elec-trifasica.js`, `elec-transformador.js` (`at`); materials (Spanish labels): `mat-enlaces.js`, `mat-estados.js` (`modo`), `mat-agua.js`, `mat-celdilla.js` (`tipo`), `mat-hierro.js`, `mat-esfuerzos.js`, `mat-comportamiento.js`, `mat-traccion.js` (`vista`), `mat-curvas.js`, `mat-dureza.js` (`metodo`), `mat-charpy.js`, `mat-fatiga.js`, `mat-tecnologicos.js` (`ensayo`), `mat-equilibrio.js` (`modo`), `mat-fec.js` (`secuencia`), `mat-fundiciones.js`. See `create-animation/references/examples.md` for what each one shows.
 
 # Animation code
 
