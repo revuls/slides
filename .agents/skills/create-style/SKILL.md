@@ -73,7 +73,7 @@ npm test
 
 Then open both of these and run `await Slides.audit()` in the console:
 
-- `/?style=<id>`: the default deck, with 39 slide types.
+- `/?style=<id>`: the default deck, with 40 slide types.
 - `/?src=data/demo-estilos.json&style=<id>`: the comparison deck.
 
 Press `G` and review every thumbnail. Check dark mode (`T`), another theme (`C`), switching styles with `S` and back, a chart and an animation slide, and `npm run export:pdf -- data/demo-estilos.json out.pdf --style=<id>`.

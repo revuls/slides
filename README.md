@@ -3,7 +3,7 @@
 A **JSON-driven web presentation engine**: write a deck as one JSON file and present it in the browser with animated transitions, charts, counters, interchangeable layout styles, color themes, speaker notes, PDF export and **full-screen JavaScript animations**. It ships with a complete set of **AI agents and skills** that work with **Claude Code, GitHub Copilot and Codex**, so an assistant can research, write, animate and review presentations for you.
 
 - **One HTML file, no build.** `index.html` is vanilla HTML/CSS/JS. Open it, or serve the folder.
-- **43 slide types** — covers, KPIs, charts, timelines, Gantt, funnels, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **44 slide types** — covers, KPIs, charts, timelines, Gantt, funnels, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
 - **Animated by default** — directional transitions, staggered entrances, counters that count up, drawing charts, word-by-word titles, tilt cards.
 - **Looping canvas animations** that fill a whole slide, to explain processes, algorithms and systems visually.
 - **Layout styles** (`editorial`, `suizo`, `minimal`, `taste`, `pixel` or your own): one file in `styles/` changes the markup, grid, type and chrome of a whole deck, without touching its JSON.
@@ -121,7 +121,7 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 | Opening & structure | `cover` `section` `agenda` `closing` |
 | Impact | `hero` `statement` `big-number` `quote` |
 | Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `plans` `testimonials` `faq` |
-| Numbers & data | `number-grid` `gauges` `bars` `funnel` `table` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
+| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
 | Process & time | `timeline` `process` `cycle` `gantt` `pyramid` `venn` `org` |
 | People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `logos` `code` |
 | Motion | `animation` |

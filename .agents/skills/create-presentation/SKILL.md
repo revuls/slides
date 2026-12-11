@@ -39,6 +39,7 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Data with a trend or share | `charts` (bar, line, area, doughnut, radar) |
 | Exact values to compare | `table` |
 | Conversion or drop-off | `funnel` |
+| Recurring terms, survey answers, themes by weight | `wordcloud` |
 | Tasks and status | `checklist` or `bars` |
 | Objectives vs results (achieved / partial / failed) | `scorecard` |
 | Main content + labelled side facts (template-style brief) | `aside` |

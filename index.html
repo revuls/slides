@@ -759,6 +759,14 @@ body.themes #themes{opacity:1;translate:-50% 0;pointer-events:auto}
 .fg-pts h4{font-size:27px;font-weight:700;color:var(--fg);margin:2px 0 6px;letter-spacing:-.01em}
 .fg-pts p{font-size:23px;line-height:1.45;color:var(--text);margin:0}
 
+/* wordcloud — nube de palabras (tamaño = peso; posiciones calculadas en wcLayout) */
+.wcb{grid-template-rows:minmax(0,1fr) auto;gap:20px}
+.wc-box{min-height:0;container-type:size;display:grid;place-items:center}
+.wc-in{position:relative;width:min(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);container-type:inline-size}
+.wc-w{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;font-family:var(--font-head);letter-spacing:-.02em;font-size:calc(var(--fs) * 1cqw)}
+.wc-w.rot{transform:translate(-50%,-50%) rotate(-90deg)}
+.wc-cap{margin:0;text-align:center;font-size:22px;color:var(--muted)}
+
 /* scorecard — objetivos frente a resultados (estado + evidencia) */
 .t-scorecard{--ok:#14a05a;--part:#C77D0A;--bad:#e5384a;--na:var(--muted)}
 .t-scorecard.dark{--ok:#6EE7A0;--part:#F5B94A;--bad:#FCA5A5}
@@ -1209,6 +1217,8 @@ const defaultJSON = {
       ] },
     { type: "video", title: "La visión en 90 segundos", subtitle: "Un vistazo a la nueva experiencia digital.", caption: "Sustituye «src» por una URL de YouTube, Vimeo o un archivo MP4.", src: "",
       poster: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop" },
+    { type: "wordcloud", title: "La voz del cliente", subtitle: "Términos más repetidos en 1.200 comentarios de la encuesta de satisfacción.", rotate: true, caption: "Tamaño proporcional al número de menciones (datos de ejemplo).",
+      words: [ { text: "rapidez", weight: 96 }, { text: "app", weight: 88 }, { text: "atención", weight: 74 }, { text: "sencillo", weight: 61 }, { text: "comisiones", weight: 55, color: "navy" }, { text: "seguridad", weight: 49 }, { text: "transferencias", weight: 42 }, { text: "Bizum", weight: 38 }, { text: "tarjeta", weight: 35 }, { text: "esperas", weight: 31, color: "gray" }, { text: "notificaciones", weight: 27 }, { text: "hipoteca", weight: 24 }, { text: "ahorro", weight: 22 }, { text: "chat", weight: 20 }, { text: "oficina", weight: 18 }, { text: "inversión", weight: 16 }, { text: "claridad", weight: 14 }, { text: "diseño", weight: 12 }, { text: "biometría", weight: 10 }, { text: "soporte", weight: 9 }, { text: "cajeros", weight: 8 }, { text: "nómina", weight: 7 } ] },
     { type: "faq", title: "Preguntas frecuentes", subtitle: "Lo que más nos preguntáis sobre el plan.",
       items: [
         { q: "¿Cuándo estará disponible la App 4.0?", a: "El despliegue progresivo comenzó en Q2 y será general en Q3." },
@@ -1296,6 +1306,34 @@ const stmtWords = t => {
     if (/\*[.,;:!?)»”"]*$/.test(w)) { em = false; w = w.replace(/\*([.,;:!?)»”"]*)$/, '$1'); }
     return `<span class="w"><span style="--i:${i++}">${on ? `<em>${w}</em>` : w}</span></span>`;
   }).join(' ');
+};
+
+// Nube de palabras: colocación determinista en espiral (sin azar, así la miniatura y el PDF coinciden con la vista)
+let wcCtx;
+const WC_COL = { orange: 'var(--brand)', navy: 'var(--fg)', blue: 'var(--sec)', gray: 'var(--muted)' };
+const WC_RAMP = ['var(--muted)', 'var(--text)', 'var(--fg)', 'var(--accent)'];
+const wcLayout = (list, rotate) => {
+  wcCtx ||= document.createElement('canvas').getContext('2d');
+  const font = cssVar('--font-head') || 'Inter,system-ui,sans-serif';
+  const n = list.length, given = list.map(k => parseFloat(String(k.weight ?? '').replace(',', '.'))).map(v => v > 0 ? v : 0);
+  const any = given.some(Boolean), floor = any ? Math.min(...given.filter(Boolean)) : 1;
+  const items = list.map((k, i) => ({ k, w: any ? (given[i] || floor) : n - i, i })).sort((a, b) => b.w - a.w || a.i - b.i);
+  const lo = items[n - 1].w, hi = items[0].w;
+  const S = n > 28 ? [2.1, 8] : n > 16 ? [2.6, 9.5] : [3.4, 11.5];       // tamaño en % del ancho de la nube
+  const placed = [], hit = a => placed.some(b => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
+  items.forEach((it, j) => {
+    const t = hi > lo ? (it.w - lo) / (hi - lo) : 1, fs = S[0] + (S[1] - S[0]) * Math.pow(t, .85), fw = t > .45 ? 800 : 600;
+    wcCtx.font = `${fw} 100px ${font}`;
+    const tw = wcCtx.measureText(strip(it.k.text)).width / 100 * fs + fs * .45, th = fs * 1.08;
+    const rot = !!rotate && j > 0 && j % 3 === 2 && t < .7;
+    const w = rot ? th : tw, h = rot ? tw : th;
+    let x = -w / 2, y = -h / 2;
+    for (let a = 0; a < 2400 && hit({ x, y, w, h }); a += .1) { x = Math.cos(a) * a * .42 - w / 2; y = Math.sin(a) * a * .17 - h / 2; }
+    placed.push({ x, y, w, h, fs, fw, rot, t, k: it.k });
+  });
+  const x0 = Math.min(...placed.map(p => p.x)), y0 = Math.min(...placed.map(p => p.y));
+  const W = Math.max(...placed.map(p => p.x + p.w)) - x0, H = Math.max(...placed.map(p => p.y + p.h)) - y0;
+  return { ar: W / H, words: placed.map(p => ({ ...p, cx: (p.x + p.w / 2 - x0) / W * 100, cy: (p.y + p.h / 2 - y0) / H * 100, fs: p.fs / W * 100 })) };
 };
 
 const TYPES = {
@@ -1665,6 +1703,14 @@ const TYPES = {
         ${s.source ? `<p class="fg-src" data-a="fade">${s.source}</p>` : ''}</div>
       ${pts.length ? `<ol class="fg-pts">${pts.map((p, i) => `<li data-a="left"><span class="fg-mk">${p.icon ? ic(p.icon, 'bold') : i + 1}</span><div><h4>${p.title ?? ''}</h4>${p.text ? `<p>${rt(p.text)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}
     </div></div>`; } },
+
+  wordcloud: { render: (s) => {
+    const list = (s.words || []).slice(0, 40).map(k => typeof k === 'string' ? { text: k } : k).filter(k => k && strip(k.text).trim());
+    if (!list.length) return `<div class="inner">${hd(s)}<div class="body"></div></div>`;
+    const L = wcLayout(list, s.rotate), step = Math.min(70, 1500 / list.length);
+    return `<div class="inner">${hd(s)}<div class="body wcb"><div class="wc-box"><div class="wc-in" style="--ar:${L.ar.toFixed(4)}">${L.words.map((p, j) => `
+      <span class="wc-w${p.rot ? ' rot' : ''}" data-a="zoom" style="left:${p.cx.toFixed(2)}%;top:${p.cy.toFixed(2)}%;--fs:${p.fs.toFixed(3)};--d:${Math.round(300 + j * step)};font-weight:${p.fw};color:${WC_COL[p.k.color] || WC_RAMP[Math.min(3, Math.floor(p.t * 4))]}">${p.k.text}</span>`).join('')}
+    </div></div>${s.caption ? `<p class="wc-cap" data-a="up" style="--d:${Math.round(500 + list.length * step)}">${s.caption}</p>` : ''}</div></div>`; } },
 
   scorecard: { render: (s) => {
     const it = (s.items || []).slice(0, 10), L = s.labels || {};

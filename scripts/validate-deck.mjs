@@ -74,7 +74,8 @@ const R = {
   animation: { custom: 'animation' },
   aside: { req: ['title'], custom: 'aside' },
   figure: { req: ['title'], custom: 'figure' },
-  scorecard: { req: ['title'], arr: { items: [1, 10, { req: ['title'], enums: { status: ['done', 'partial', 'fail', 'na'] } }] } }
+  scorecard: { req: ['title'], arr: { items: [1, 10, { req: ['title'], enums: { status: ['done', 'partial', 'fail', 'na'] } }] } },
+  wordcloud: { req: ['title'], arr: { words: [3, 40, { str: true, req: ['text'], enums: { color: ['orange', 'navy', 'blue', 'gray'] } }] }, custom: 'wordcloud' }
 };
 export const KNOWN_TYPES = Object.keys(R);
 export const RULES = R;
@@ -164,6 +165,12 @@ function checkRule(obj, rule, slide, E, W, path = '') {
 }
 
 const custom = {
+  wordcloud(s, i, E, W) {
+    if (!isArr(s.words)) return;
+    s.words.forEach((w, k) => { if (w && typeof w === 'object' && w.weight != null && !(parseFloat(String(w.weight).replace(',', '.')) > 0)) E(i, `"words[${k}].weight" must be a positive number`); });
+    if (s.words.length > 30) W(i, `${s.words.length} words: a cloud reads best with 12–30`);
+    if (s.rotate != null && typeof s.rotate !== 'boolean') E(i, '"rotate" must be true or false');
+  },
   table(s, i, E, W) {
     if (!isArr(s.headers) || s.headers.length < 2) return E(i, '"headers" must be an array with at least 2 columns');
     if (!isArr(s.rows) || !s.rows.length) return E(i, '"rows" must be a non-empty array');

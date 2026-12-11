@@ -181,6 +181,12 @@ Long values shrink automatically (`"≈300.000"`).
 {"type":"bars","title":"…","subtitle":"…","unit":"%","max":100,"items":[{"label":"…","note":"…","value":75,"color":"orange"}]}
 ```
 
+### `wordcloud` — word cloud (3–40 words; 12–30 read best)
+```json
+{"type":"wordcloud","title":"…","subtitle":"…","rotate":false,"caption":"optional source or note","words":[{"text":"speed","weight":96},{"text":"app","weight":88,"color":"orange | navy | blue | gray"},"plain string"]}
+```
+Size follows `weight` (any positive number, e.g. mentions); without weights the order sets the size (first = largest). Color comes from the weight unless `color` is set. `rotate: true` turns some small words vertical. The layout is deterministic, so the overview and PDF match. Use real counts or say they are illustrative.
+
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
 {"type":"funnel","title":"…","subtitle":"…","stages":[{"label":"Visits","value":"120.000","desc":"optional"}]}
