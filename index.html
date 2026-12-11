@@ -664,6 +664,16 @@ strong{color:var(--fg);font-weight:700}
 .vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vph{position:absolute;inset:0;background:radial-gradient(900px 500px at 70% 0%,color-mix(in srgb,var(--ink) 80%,#fff),transparent 60%),radial-gradient(700px 500px at 0% 100%,var(--brand),transparent 60%),var(--ink) center/cover;display:grid;place-items:center}
 .vph span{width:150px;height:150px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:72px;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 24px 60px -10px rgba(var(--brand-rgb),.8);animation:glow 2.6s ease-in-out infinite}
+/* embed — página HTML local en un iframe aislado (sandbox sin allow-same-origin) */
+.emb{grid-template-rows:minmax(0,1fr) auto;gap:20px}
+.em{position:relative;border-radius:24px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
+.em.em-full{position:absolute;inset:0;z-index:7;border-radius:0;box-shadow:none}
+.em>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:1}
+.em>.em-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;padding:60px;text-align:center;color:#fff;background:radial-gradient(900px 500px at 70% 0%,color-mix(in srgb,var(--ink) 80%,#fff),transparent 60%),radial-gradient(700px 500px at 0% 100%,var(--brand),transparent 60%),var(--ink) center/cover}
+.em>.em-ph>span{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:64px}
+.em>.em-ph>b{font-size:40px;font-weight:700;max-width:1200px}
+.em>.em-ph>small{font-size:24px;opacity:.75;font-family:var(--font-mono,monospace)}
+.em>.em-ph>p{font-size:26px;opacity:.9;max-width:1100px}
 
 /* logos */
 .lgs{grid-template-columns:repeat(var(--n),1fr);gap:28px;align-content:center}
@@ -928,6 +938,7 @@ body.compact #bg{display:none}
   .slide:last-child{break-after:auto;page-break-after:auto}
   .slide *{transition:none!important;animation:none!important}
   /* texto con degradado (background-clip:text) deja un recuadro visible en el PDF: color sólido */
+  .em>iframe{display:none!important}   /* PDF: se imprime la portada (poster) del embed */
   .mv{background:none!important;color:var(--brand)!important}
   .dark .mv{color:var(--brand-t)!important}
   .orange .mv{color:#fff!important}
@@ -1579,6 +1590,18 @@ const TYPES = {
     else if (vm) media = `<iframe data-src="https://player.vimeo.com/video/${vm[1]}" allow="${allow}" allowfullscreen></iframe>`;
     else media = `<video src="${u}" ${s.poster ? `poster="${s.poster}"` : ''} controls playsinline preload="metadata"></video>`;
     return `<div class="inner">${hd(s)}<div class="body vid"><div class="vframe" data-a="zoom">${media}</div>${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${s.caption}</p>` : '<span></span>'}</div></div>`; } },
+
+  /* página HTML local (embeds/…) en un iframe aislado; en miniaturas, PDF y modo seguro se ve la portada */
+  embed: { render: (s, c) => {
+    const u = String(s.src || ''), ok = SAFE_EMBED.test(u), name = strip(s.title || '').replace(/"/g, '&quot;');
+    const bg = s.poster ? ` style="background-image:linear-gradient(rgba(var(--ink-rgb),.45),rgba(var(--ink-rgb),.45)),url('${s.poster}')"` : '';
+    const ph = (icon, msg) => `<div class="em-ph"${bg}><span>${ic(icon, 'fill')}</span>${s.poster && !msg ? '' : `<b>${strip(s.title || '')}</b>`}${msg ? `<p>${msg}</p>` : ''}${ok && !s.poster ? `<small>${escText(u)}</small>` : ''}</div>`;
+    let media;
+    if (!ok) media = ph('warning', u ? `Ruta no permitida: <code>${escText(u)}</code>. Usa un archivo de <code>embeds/</code> (.html).` : 'Falta "src": la página a incrustar, p. ej. embeds/mi-charla/index.html');
+    else if (G.untrusted) media = ph('shield-warning', 'Contenido incrustado desactivado: este deck no es de este sitio (modo seguro).');
+    else media = ph('browser') + (c.static ? '' : `<iframe data-src="${u}" title="${name}" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>`);
+    if (s.full) return `<div class="em em-full">${media}</div>`;
+    return `<div class="inner">${hd(s)}<div class="body emb"><div class="em" data-a="zoom">${media}</div>${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${s.caption}</p>` : '<span></span>'}</div></div>`; } },
 
   logos: { render: (s) => {
     const it = (s.items || s.logos || []), n = it.length, cols = n <= 4 ? n || 1 : n <= 6 ? 3 : 4;
@@ -2507,6 +2530,8 @@ addEventListener('keydown', e => {
 /* ---------- touch: deslizar = cambiar de slide · tocar el 25 % lateral = anterior/siguiente · botón ≡ = menú ---------- */
 let tx = null, ty = 0, tt = 0, tel = null;
 const NOSWIPE = '#ve,.cmp,textarea,input,iframe,video,#paste,#help,#themes,#dock,#notes,#overview,[data-enable-anim]';
+// embed: un clic dentro del iframe le da el teclado; al sacar el ratón se devuelve al deck para que ←/→ vuelvan a pasar slides
+slidesEl.addEventListener('mouseout', e => { const f = e.target; if (f.tagName === 'IFRAME' && f.closest('.em') && document.activeElement === f) { f.blur(); window.focus(); } });
 addEventListener('touchstart', e => { if (e.touches.length > 1) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tel = e.target; }, { passive: true });
 addEventListener('touchend', e => {
   if (tx == null || editing()) return;
@@ -2560,6 +2585,7 @@ function toast(msg, err = false) {
    Todo lo demás (subir, arrastrar, pegar, enlace #d=…, ?src= de otro dominio) es no fiable: el texto se sanea (solo HTML inline básico, sin
    atributos ni scripts) y las animaciones con "code" quedan desactivadas hasta que el usuario las active. "src" solo vale si apunta a animations/*.js. */
 const SAFE_SRC = /^animations\/[\w.-]+\.js$/;
+const SAFE_EMBED = /^embeds\/(?:[\w-]+\/)*[\w-][\w.-]*\.html?(?:#[\w\/.-]*)?$/;   // tipo embed: solo páginas locales de embeds/ (sin .., sin URLs); nunca en modo seguro
 const SAFE_TAGS = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'MARK', 'SMALL', 'SUB', 'SUP', 'BR', 'SPAN', 'CODE', 'KBD']);
 const DROP_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'NOSCRIPT', 'SVG', 'MATH', 'TEXTAREA', 'TITLE', 'HEAD']);
 const escText = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '”');
@@ -2745,6 +2771,10 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
     if (Array.isArray(b)) { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
     $$('img', el).forEach(im => { if (im.complete && /placehold\.co/.test(im.currentSrc || im.src) && !/placehold\.co/.test(G.deck.slides[i]?.image || '')) add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + (G.deck.slides[i]?.image || '(see slide)')); });
   });
+  for (const [i, sl] of G.deck.slides.entries()) if (sl?.type === 'embed' && SAFE_EMBED.test(String(sl.src || '')) && !G.untrusted) {
+    const ok = await fetch(String(sl.src).split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);
+    if (!ok) add(i, 'error', `Embedded page not found: ${sl.src}`);
+  }
   if (animations) for (const [i, a] of G.anims) {
     Slides.go(i); await new Promise(r => setTimeout(r, wait));
     if (a.err && !a.err.hidden) add(i, 'error', 'Animation error: ' + a.err.textContent.replace('Error en la animación', '').trim());

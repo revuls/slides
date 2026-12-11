@@ -17,6 +17,7 @@ RULES
 8. Add `notes` (speaker notes) to the important slides.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
 10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
+11. Use an `embed` slide only for an HTML page I tell you is already in `embeds/`, with its exact path; never invent one. If I give you an HTML presentation, rebuild its content as native slide types instead.
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): `default` (rounded cards, gradients; used when `meta.style` is omitted) · `editorial` (printed magazine: serif type on paper, hairline rules, sidebar spreads; for essays, culture, reports and storytelling) · `minimal` (very clean: white background, square corners, black type, hairlines and generous empty space; for business, product and technical talks) · `pixel` (8-bit video game: bitmap type, square blocks with stepped corners and hard shadows, HUD footer with an energy bar, RPG dialog boxes; for games, tech, education and playful talks) · `suizo` (bold Swiss poster: heavy capitals, hard grid that fills the slide, flat color blocks; for keynotes, launches and manifestos) · `taste` (flat type-only look from tasteskill: black capitals in Red Hat, a headline cut by the seam of two colour fields, one figure per screen, no cards or icons; for talks where words and numbers carry the slide). Pick the one that fits the audience.
@@ -283,6 +284,12 @@ A row may use `"span"` instead of `"end"`.
 ```json
 {"type":"video","title":"…","subtitle":"…","src":"https://www.youtube.com/watch?v=…","poster":"https://…","caption":"optional"}
 ```
+
+### `embed` — a local HTML page (another HTML presentation, a demo, a widget) in a sandboxed frame
+```json
+{"type":"embed","title":"…","subtitle":"…","src":"embeds/<folder>/index.html","full":false,"poster":"https://… or assets/…","caption":"optional"}
+```
+Copy the page (with its assets) into `embeds/<folder>/`; `src` must be a local `.html` under `embeds/` (no URLs, no `..`; a `#hash` such as `#/3` is kept). `full: true` fills the whole slide (no header, caption or footer). The page runs in a sandboxed iframe without same-origin access: its scripts, links, forms and CDN assets work, but `fetch()` to this server, cookies and `localStorage` do not. Clicking inside gives it the keyboard; moving the pointer out returns ←/→ to the deck. Overview, PDF and untrusted (safe-mode) decks show `poster` (or a placeholder) instead. Prefer converting the content to native slide types when it will be edited or reused. Use `embed` only for a page that already exists in `embeds/` (or that you add there): never invent a path.
 
 ### `logos` — partner/customer grid (≤ 8); items are names or objects
 ```json

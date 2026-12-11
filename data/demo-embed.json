@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "title": "Páginas HTML incrustadas",
+    "date": "2026",
+    "theme": "classic"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Tipo embed",
+      "title": "Presentaciones HTML dentro del deck",
+      "subtitle": "Copia la página en embeds/ y apúntala con una diapositiva de tipo embed"
+    },
+    {
+      "type": "embed",
+      "kicker": "Con cabecera",
+      "title": "Una página HTML en un marco",
+      "src": "embeds/ejemplo/index.html",
+      "caption": "Haz clic dentro para usar su navegación; al sacar el ratón, ← y → vuelven a mover el deck."
+    },
+    {
+      "type": "statement",
+      "text": "Si el contenido se va a *editar*, mejor conviértelo a diapositivas nativas."
+    },
+    {
+      "type": "embed",
+      "title": "La misma página a pantalla completa",
+      "src": "embeds/ejemplo/index.html",
+      "full": true
+    },
+    {
+      "type": "closing",
+      "title": "Gracias",
+      "subtitle": "En la vista general y en el PDF se ve la portada del embed"
+    }
+  ]
+}

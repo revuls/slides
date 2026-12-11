@@ -259,6 +259,12 @@ A row may use `"span"` instead of `"end"`.
 {"type":"video","title":"…","subtitle":"…","src":"https://www.youtube.com/watch?v=…","poster":"https://…","caption":"optional"}
 ```
 
+### `embed` — a local HTML page (another HTML presentation, a demo, a widget) in a sandboxed frame
+```json
+{"type":"embed","title":"…","subtitle":"…","src":"embeds/<folder>/index.html","full":false,"poster":"https://… or assets/…","caption":"optional"}
+```
+Copy the page (with its assets) into `embeds/<folder>/`; `src` must be a local `.html` under `embeds/` (no URLs, no `..`; a `#hash` such as `#/3` is kept). `full: true` fills the whole slide (no header, caption or footer). The page runs in a sandboxed iframe without same-origin access: its scripts, links, forms and CDN assets work, but `fetch()` to this server, cookies and `localStorage` do not. Clicking inside gives it the keyboard; moving the pointer out returns ←/→ to the deck. Overview, PDF and untrusted (safe-mode) decks show `poster` (or a placeholder) instead. Prefer converting the content to native slide types when it will be edited or reused. Use `embed` only for a page that already exists in `embeds/` (or that you add there): never invent a path.
+
 ### `logos` — partner/customer grid (≤ 8); items are names or objects
 ```json
 {"type":"logos","title":"…","subtitle":"…","items":[{"name":"Acme","icon":"ph-flask"},{"name":"Globex","image":"https://… logo"}]}

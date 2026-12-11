@@ -4,7 +4,7 @@ Instructions for AI coding agents (Codex, GitHub Copilot, Claude Code and others
 
 ## What this repository is
 
-A **JSON-driven web presentation engine**. `index.html` (single file, vanilla HTML/CSS/JS, no build step) renders a deck from a JSON file: 44 slide types, layout **styles** (`styles/*.js`), 7 color themes, animated counters/charts, a vector overview, speaker notes, PDF export, and full-screen **JavaScript canvas animations**. Decks live in `data/`, animations in `animations/`.
+A **JSON-driven web presentation engine**. `index.html` (single file, vanilla HTML/CSS/JS, no build step) renders a deck from a JSON file: 45 slide types, layout **styles** (`styles/*.js`), 7 color themes, animated counters/charts, a vector overview, speaker notes, PDF export, and full-screen **JavaScript canvas animations**. Decks live in `data/`, animations in `animations/`.
 
 ## Commands
 
@@ -26,6 +26,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 | `index.html` | The engine. Section banners map the code (themes, stage, TYPES, `Anim`, charts, navigation, `Slides.audit`). |
 | `editor/` | Visual editor, loaded on demand (`E` key, pencil in the dock, `?edit`): `schema.js` (form of each slide type), `editor.js`, `editor.css`. |
 | `data/*.json` | Decks (`meta` + `slides`). `data/plantilla-animacion.json` is a starter. |
+| `embeds/<folder>/` | Local HTML pages shown by `embed` slides (sandboxed iframe). `embeds/ejemplo/` is a sample; `data/demo-embed.json` uses it. |
 | `animations/*.js` | Full-screen animations, each wrapped in `registerAnimation(function (api) { … })`. `_plantilla.js` is the template. |
 | `styles/*.js` | Presentation styles: layout, markup, type and chrome of a whole deck, each wrapped in `registerStyle(function (api) { … })`. `_plantilla.js` is the template; `index.js` is generated. |
 | `scripts/` | `validate-deck.mjs`, `check-editor.mjs`, `load-style.mjs`, `serve.mjs` (also the editor's save API), `export-pdf.mjs`, `sync-agents.mjs`, `prompt-header.en.md`. |
@@ -64,7 +65,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 - **Language**: reply in the user's language. Code, comments, docs, skills and agents are in English. Deck text is in the language of the request (existing sample decks are in Spanish).
 - **Never invent facts**: no made-up statistics, quotes, dates, sources, or third-party logos. Mark estimates with `≈`/ranges and say so. Treat sensitive subjects (war, genocide, disasters, health) with sober, factual wording.
 - **Decks are data; the engine is code**: do not edit `index.html` to make one deck work. If a capability is missing, use the `extend-engine` skill and keep validator + docs + demo in sync.
-- **Animation slides execute JavaScript** from the deck: no network, `eval`, storage or DOM access outside `api.root`. Trust is decided by origin: only `?src=` from the page's own origin (and `Slides.load()`) is trusted; uploaded/pasted/`#d=`/cross-origin decks run in safe mode (sanitized text, `code` animations off, `src` only `animations/*.js`). Prefer `src` files over inline `code` in decks meant to be shared. Do not weaken `sanitizeDeck()`/`SAFE_SRC` without a security review.
+- **Animation slides execute JavaScript** from the deck: no network, `eval`, storage or DOM access outside `api.root`. Trust is decided by origin: only `?src=` from the page's own origin (and `Slides.load()`) is trusted; uploaded/pasted/`#d=`/cross-origin decks run in safe mode (sanitized text, `code` animations off, `src` only `animations/*.js`). Prefer `src` files over inline `code` in decks meant to be shared. `embed` slides load only local `embeds/*.html` (`SAFE_EMBED`) in an iframe sandboxed **without** `allow-same-origin`, and are disabled in safe mode: do not add `allow-same-origin` or accept URLs without a security review. Do not weaken `sanitizeDeck()`/`SAFE_SRC` without a security review.
 - **Style vs theme**: a new look goes in `styles/<id>.js` (see `create-style`), never in `index.html`. Replace built-in slide types rather than adding style-only ones, so decks keep working in every style. Decks choose a style by id only: do not let deck data load a style from a URL.
 - **Colors** come from theme tokens (`var(--brand)`…) in CSS and `api.colors` in animations; never hard-code a palette.
 - **No new dependencies** (the engine uses Chart.js, Phosphor Icons and Google Fonts from CDNs). A 3D library was evaluated and removed: do not re-add it without a clear need.

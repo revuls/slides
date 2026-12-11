@@ -16,6 +16,7 @@ RULES
 8. Add `notes` (speaker notes) to the important slides.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
 10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
+11. {{EMBED_RULE}}
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): {{STYLES}}. Pick the one that fits the audience.

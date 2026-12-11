@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo de página incrustada</title>
+<!-- Example for the "embed" slide type: a standalone HTML mini-presentation with its own navigation.
+     It runs in a sandboxed iframe (opaque origin): scripts work, but fetch() to the server, cookies and localStorage do not. -->
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#10131a;color:#f3f4f6;overflow:hidden}
+  .s{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2.5vmin;padding:6vmin;text-align:center;opacity:0;transition:opacity .5s}
+  .s.on{opacity:1}
+  h1{font-size:8vmin;line-height:1.05}
+  p{font-size:3.2vmin;max-width:60ch;color:#c7cbd4}
+  .n{font-size:16vmin;font-weight:800;background:linear-gradient(90deg,#f97316,#facc15);-webkit-background-clip:text;background-clip:text;color:transparent}
+  button{font:inherit;font-size:3vmin;padding:1.4vmin 3vmin;border:0;border-radius:999px;background:#f97316;color:#fff;cursor:pointer}
+  nav{position:absolute;bottom:3vmin;left:0;right:0;display:flex;justify-content:center;gap:1.4vmin}
+  nav i{width:1.4vmin;height:1.4vmin;border-radius:50%;background:#ffffff40}
+  nav i.on{background:#f97316}
+  small{position:absolute;top:3vmin;right:4vmin;font-size:2vmin;color:#8a90a0}
+</style>
+</head>
+<body>
+<small>Haz clic aquí y usa ← → · saca el ratón para volver al deck</small>
+<section class="s on"><h1>Una presentación HTML<br>dentro de otra</h1><p>Esta página vive en <code>embeds/ejemplo/</code> y tiene su propia navegación.</p></section>
+<section class="s"><div class="n" id="count">0</div><p>Clics en el botón: el JavaScript de la página funciona dentro del iframe aislado.</p><button id="btn">Sumar uno</button></section>
+<section class="s"><h1>Fin del embed</h1><p>Saca el ratón de la página y pulsa → para seguir con el deck.</p></section>
+<nav></nav>
+<script>
+  const S = [...document.querySelectorAll('.s')], nav = document.querySelector('nav');
+  S.forEach(() => nav.appendChild(document.createElement('i')));
+  let k = 0, n = 0;
+  const show = i => { k = Math.max(0, Math.min(S.length - 1, i)); S.forEach((s, j) => s.classList.toggle('on', j === k)); [...nav.children].forEach((d, j) => d.classList.toggle('on', j === k)); };
+  addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(k + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) show(k - 1); });
+  document.getElementById('btn').onclick = e => { e.stopPropagation(); document.getElementById('count').textContent = ++n; };
+  document.body.addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') show(e.clientX > innerWidth / 2 ? k + 1 : k - 1); });
+  show(0);
+</script>
+</body>
+</html>

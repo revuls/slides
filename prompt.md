@@ -155,36 +155,40 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 38. VÍDEO (URL de YouTube, Vimeo o archivo MP4; si se deja "src" vacío muestra un póster con botón de play):
 {"type": "video", "title": "...", "subtitle": "...", "src": "URL", "poster": "URL imagen", "caption": "(opcional)"}
 
-39. LOGOS / PARTNERS (hasta 8; cada item es un nombre o {"name", "image", "icon"}):
+39. PÁGINA HTML INCRUSTADA (una página o presentación HTML que ya está en la carpeta embeds/ del proyecto, mostrada tal cual en un marco aislado; úsala SOLO si te digo que esa página existe y con su ruta exacta, nunca la inventes; si te paso una presentación HTML, mejor rehaz su contenido con los otros tipos):
+{"type": "embed", "title": "...", "subtitle": "...", "src": "embeds/carpeta/index.html", "full": false, "poster": "URL imagen", "caption": "(opcional)"}
+("src" solo admite archivos .html dentro de embeds/; "full": true ocupa todo el slide sin cabecera ni pie; "poster" es la imagen que se ve en la vista general y en el PDF. No funciona en presentaciones pegadas en la app ni compartidas por enlace)
+
+40. LOGOS / PARTNERS (hasta 8; cada item es un nombre o {"name", "image", "icon"}):
 {"type": "logos", "title": "...", "subtitle": "...", "items": [ {"name": "...", "icon": "ph-..."} ]}
 
 --- TIPOS PARA PROYECTOS TÉCNICOS Y ACADÉMICOS ---
 
-40. CONTENIDO + COLUMNA LATERAL DE DATOS (como una ficha de trabajo: texto, lista y recuadro a la izquierda; datos etiquetados a la derecha):
+41. CONTENIDO + COLUMNA LATERAL DE DATOS (como una ficha de trabajo: texto, lista y recuadro a la izquierda; datos etiquetados a la derecha):
 {"type": "aside", "kicker": "...", "title": "...", "text": "Párrafo inicial (opcional)", "numbered": false,
  "items": [ {"icon": "ph-check-circle", "title": "...", "text": "..."} ],
  "card": {"title": "ETIQUETA", "text": "Recuadro destacado bajo la lista (opcional)"},
  "side": [ {"label": "ETIQUETA", "value": "2 min", "text": "..."}, {"label": "ETIQUETA", "items": ["...", "..."]} ]}
 (la columna principal necesita "text", "items" (máx 8; pueden ser textos simples) o "card"; "side" admite hasta 4 bloques, cada uno con "value" (cifra grande animada), "text" y/o "items")
 
-41. FIGURA (1 a 3 imágenes completas sin recortar: planos, esquemas, capturas, fotos propias; con anotaciones numeradas opcionales):
+42. FIGURA (1 a 3 imágenes completas sin recortar: planos, esquemas, capturas, fotos propias; con anotaciones numeradas opcionales):
 {"type": "figure", "title": "...", "images": [ {"image": "URL o ruta", "caption": "...", "span": 2, "bg": "dark", "fit": "cover"} ],
  "source": "Elaboración propia (opcional)", "points": [ {"title": "...", "text": "...", "icon": "ph-... (opcional; si no, números)"} ]}
 ("span" reparte el ancho entre imágenes; "bg": "dark" enmarca fotos sobre fondo oscuro; "fit": "cover" rellena el marco; "points" máx 5)
 
-42. OBJETIVOS FRENTE A RESULTADOS (máx 10; "status": "done" | "partial" | "fail" | "na"):
+43. OBJETIVOS FRENTE A RESULTADOS (máx 10; "status": "done" | "partial" | "fail" | "na"):
 {"type": "scorecard", "title": "...", "subtitle": "...", "items": [ {"title": "Objetivo", "status": "done", "evidence": "Qué lo demuestra"} ],
  "labels": {"done": "Conseguido", "partial": "Parcial", "fail": "No conseguido", "na": "No evaluado"}}
 (muestra un recuento por estado y una barra; "labels" es opcional. En las tablas, las celdas "Conseguido", "Parcial", "No evaluado" y "No conseguido" también se colorean)
 
-43. NUBE DE PALABRAS (3 a 40 palabras; se leen mejor entre 12 y 30):
+44. NUBE DE PALABRAS (3 a 40 palabras; se leen mejor entre 12 y 30):
 {"type": "wordcloud", "title": "...", "subtitle": "...", "rotate": false, "caption": "Fuente o nota (opcional)",
  "words": [ {"text": "...", "weight": 96, "color": "orange" | "navy" | "blue" | "gray"}, "palabra suelta" ]}
 (el tamaño sigue a "weight", cualquier número positivo como el número de menciones; sin pesos, la primera palabra es la mayor. "color" es opcional. "rotate": true pone en vertical algunas palabras pequeñas. Usa recuentos reales o indica que son ilustrativos)
 
 --- ANIMACIÓN JAVASCRIPT A PANTALLA COMPLETA ---
 
-44. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
+45. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
 {"type": "animation", "kicker": "Etiqueta (opcional)", "title": "Título (opcional)", "caption": "Frase didáctica que explica lo que se ve (opcional)",
  "params": {"speed": 1}, "overlay": true, "chrome": true, "theme": "dark",
  "code": ["línea 1 de JavaScript", "línea 2", "..."]}

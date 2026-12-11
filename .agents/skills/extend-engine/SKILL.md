@@ -23,7 +23,7 @@ The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). Ex
 | `5–6b` | Counters, particles (`FX`), full-screen animations (`Anim`, `registerAnimation`). |
 | `editor/` (separate files) | Visual editor, loaded on demand by `openEditor()`; shares the engine's globals. Edits `G.source` (never the sanitized `G.deck`), re-renders one slide with `refreshSlide(i)`, and saves through the API in `scripts/serve.mjs`. Any new field in a renderer needs a form field in `editor/schema.js`. |
 | `7. GRÁFICOS` | Chart.js wrappers (palette read from CSS variables). |
-| `8. NAVEGACIÓN`, `9. CARGA DE JSON`, `10. INICIO`, `11. AUDITORÍA` | Navigation, overview, shortcuts, loading (file/drag-drop/paste/`#d=` link/`?src=`), trust model + `sanitizeDeck()`, share links, `Slides.audit()`. |
+| `8. NAVEGACIÓN`, `9. CARGA DE JSON`, `10. INICIO`, `11. AUDITORÍA` | Navigation, overview, shortcuts, loading (file/drag-drop/paste/`#d=` link/`?src=`), trust model + `SAFE_SRC`/`SAFE_EMBED` + `sanitizeDeck()`, share links, `Slides.audit()`. |
 
 Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `untrusted`; returns a promise), `Slides.go(n)`, `Slides.next()`, `Slides.prev()`, `await Slides.audit()`, `Slides.setStyle(id)`, `Slides.styles()`.
 
@@ -39,6 +39,7 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 - Text fields accept inline HTML; titles can be split word-by-word by `words()` (plain text only).
 - Slides must keep working in `static` mode (overview thumbnails, print): do not depend on running timers for visibility.
 - Escape nothing twice. Trusted decks (same-origin `?src=`, `Slides.load()`) are rendered as-is (inline HTML, animation JS). **Untrusted decks** (upload, drop, paste, `#d=` link, cross-origin `?src=`) go through `sanitizeDeck()` (section 9) and `G.animOK=false`: any new field that is rendered inside an HTML attribute or as a URL must stay safe after sanitizing (double quotes become `”`, URL-like strings are percent-encoded); never add `href`, `iframe src`, `innerHTML` or event-handler sinks fed by deck data without extending the sanitizer and testing a hostile deck.
+- **Frames** (`video`, `embed`): put the URL in `data-src`, never `src`; `go()` sets `src` when the slide becomes active and resets it to `about:blank` on leave, so pages and players do not run (or play sound) off-screen and thumbnails stay static. `embed` is the one deck-fed iframe for local pages: `SAFE_EMBED` (only `embeds/**/*.html`, no `..`, no URLs), `sandbox` **without** `allow-same-origin` (otherwise a same-origin page could reach the engine and the editor's save API), placeholder in static mode, print and safe mode, and the `mouseout` handler that hands the keyboard back to the deck. Keep all four when changing it.
 - **Look lives in `styles/`**: a new layout is a style (`create-style` skill), not engine code. Renderers must look types up in `G.types`, not `TYPES`, and call `hd()`, so styles can replace them. A style helper that must be reachable from style files goes in `styleAPI()`. Deck data picks a style only through `STYLE_ID`-checked ids: keep it that way.
 - Keep the UI strings in English; deck content is the author's language. (Some legacy UI strings are Spanish; leave them unless asked.)
 

@@ -70,6 +70,7 @@ const R = {
   compare: { req: ['title', 'before', 'after'], url: ['before', 'after'] },
   'image-cards': { req: ['title'], arr: { 'cards|items': [2, 4, { req: ['image', 'title'], url: ['image'] }] } },
   video: { req: ['title'], custom: 'video' },
+  embed: { req: ['src'], custom: 'embed' },
   logos: { req: ['title'], arr: { 'items|logos': [1, 8, { str: true }] } },
   animation: { custom: 'animation' },
   aside: { req: ['title'], custom: 'aside' },
@@ -232,6 +233,14 @@ const custom = {
     im.forEach((k, j) => { if (!isStr(k?.image)) E(i, `images[${j}].image is required`); else if (!isUrl(k.image) && !isLocal(k.image)) W(i, `images[${j}].image "${k.image}" is neither an http(s) URL nor an existing file`); });
     if ((s.points ?? []).length > 5) W(i, `"points" has ${s.points.length} items (max 5)`);
     (s.points ?? []).forEach((p, k) => { if (!isStr(p?.title)) E(i, `points[${k}].title is required`); });
+  },
+  embed(s, i, E, W) {
+    const u = String(s.src ?? '');
+    if (!/^embeds\/(?:[\w-]+\/)*[\w-][\w.-]*\.html?(?:#[\w\/.-]*)?$/.test(u)) return E(i, `"src" must be a local page under embeds/ ending in .html (got "${u}"); URLs and ".." are not allowed`);
+    if (!existsSync(resolve(ROOT, u.split('#')[0]))) E(i, `"src" "${u}" does not exist`);
+    if (s.full && (s.subtitle || s.caption)) W(i, '"full": true hides the header and caption; "subtitle"/"caption" will not be shown');
+    if (!s.title) W(i, 'Add a "title": it names the slide in the overview, the placeholder and screen readers');
+    if (s.poster && !isUrl(s.poster) && !isLocal(s.poster)) W(i, `"poster" "${s.poster}" is neither an http(s) URL nor an existing file`);
   },
   video(s, i, E, W) { if (!s.src && !s.poster) W(i, 'Video has neither "src" nor "poster": it will show an empty placeholder'); },
   animation(s, i, E, W) {

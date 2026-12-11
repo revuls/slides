@@ -3,7 +3,7 @@
 A **JSON-driven web presentation engine**: write a deck as one JSON file and present it in the browser with animated transitions, charts, counters, interchangeable layout styles, color themes, speaker notes, PDF export and **full-screen JavaScript animations**. It ships with a complete set of **AI agents and skills** that work with **Claude Code, GitHub Copilot and Codex**, so an assistant can research, write, animate and review presentations for you.
 
 - **One HTML file, no build.** `index.html` is vanilla HTML/CSS/JS. Open it, or serve the folder.
-- **44 slide types** — covers, KPIs, charts, timelines, Gantt, funnels, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **45 slide types** — covers, KPIs, charts, timelines, Gantt, funnels, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
 - **Animated by default** — directional transitions, staggered entrances, counters that count up, drawing charts, word-by-word titles, tilt cards.
 - **Looping canvas animations** that fill a whole slide, to explain processes, algorithms and systems visually.
 - **Layout styles** (`editorial`, `suizo`, `minimal`, `taste`, `pixel` or your own): one file in `styles/` changes the markup, grid, type and chrome of a whole deck, without touching its JSON.
@@ -42,6 +42,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/historia-ia-generativa.json` | History of generative AI | 26 | 0 | `violeta` |
 | `data/revolucion-francesa.json` | The French Revolution | 29 | 0 | `carmin` |
 | `data/demo-animaciones.json` | Animation showcase | 5 | 3 | `classic` |
+| `data/demo-embed.json` | Embedded HTML pages (`embed` slide, framed and full screen) | 5 | 0 | `classic` |
 | `data/demo-estilos.json` | Style showcase: press `S` to compare layouts | 11 | 0 | `papel` (`editorial` style) |
 | `data/plantilla-animacion.json` | **Template** for a deck with an animation | 3 | 1 | `classic` |
 | `data/llm-wiki.json` | Original sample (LLM Wiki, compiled vs RAG) | 11 | 0 | `classic` |
@@ -125,8 +126,16 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 | Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
 | Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
 | Process & time | `timeline` `process` `cycle` `gantt` `pyramid` `venn` `org` |
-| People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `logos` `code` `figure` |
+| People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `embed` `logos` `code` `figure` |
 | Motion | `animation` |
+
+**HTML presentations someone sent you.** Rebuilding the content as slides (ask an agent to convert the `.html` into a deck) gives you styles, themes, the editor and a real PDF. To show a page exactly as it is (an interactive demo, a talk you will not edit), copy it with its assets into `embeds/<folder>/` and add an `embed` slide:
+
+```json
+{ "type": "embed", "title": "Ana's talk", "src": "embeds/ana-talk/index.html", "poster": "assets/my-deck/ana-talk.jpg" }
+```
+
+`"full": true` fills the whole slide. Click inside the page to use its own navigation; move the pointer out and ←/→ drive the deck again. The overview and the PDF show the `poster`. The page runs sandboxed: its scripts, links and CDN assets work, but `fetch()` to this server, cookies and `localStorage` do not. Try it with `?src=data/demo-embed.json`.
 
 Validate before presenting:
 
@@ -182,7 +191,7 @@ registerAnimation(function (api) {
 
 Bundled animations: guitar (vibrating string, tuner, tablature, chords, strumming — with sound), neural network, bubble sort, LLM-wiki compile/lint, WWII alliances/Eastern Front/D-Day, solar-system formation/orbits/sizes, Moon phases, basic electricity (circuit, Ohm's law, series/parallel, AC, three-phase, transformer) and materials science (bonds, states, unit cells, iron allotropy, stresses, tensile/hardness/Charpy/fatigue tests, phase diagrams, Fe-C, cast irons).
 
-> **Security**: animation slides can execute JavaScript from the deck, so decks are **trusted only when loaded with `?src=` from the same origin as the page** (you host them) or through `Slides.load()`. Anything else (uploaded, dragged, pasted, `#d=` links, `?src=` from another domain) runs in **safe mode**: text is sanitized (only basic inline HTML, no attributes/scripts), animations with inline `code` or a `src` outside `animations/*.js` are disabled until the viewer clicks *Activar animaciones…*. Animations in `animations/` referenced by name keep working in safe mode, so prefer `src` over `code` for decks you plan to share. Never put a deck you did not review in your own `data/` folder.
+> **Security**: animation slides can execute JavaScript from the deck, so decks are **trusted only when loaded with `?src=` from the same origin as the page** (you host them) or through `Slides.load()`. Anything else (uploaded, dragged, pasted, `#d=` links, `?src=` from another domain) runs in **safe mode**: text is sanitized (only basic inline HTML, no attributes/scripts), animations with inline `code` or a `src` outside `animations/*.js` are disabled until the viewer clicks *Activar animaciones…*. Animations in `animations/` referenced by name keep working in safe mode, so prefer `src` over `code` for decks you plan to share. `embed` slides only load local `embeds/**/*.html` pages, in an iframe sandboxed without same-origin access, and show a placeholder in safe mode. Never put a deck you did not review in your own `data/` folder.
 
 ---
 
@@ -270,6 +279,8 @@ To add a skill: create `.agents/skills/<name>/SKILL.md` with `name` (equal to th
 index.html            the engine (single file)
 data/                 decks (JSON)
 animations/           full-screen animations (JS)
+embeds/               HTML pages shown by embed slides
+styles/               presentation styles (JS)
 scripts/              validate-deck, serve, sync-agents
 .agents/              skills + agents (sources)
 .claude/ .codex/ .github/   generated and tool-specific files, CI
