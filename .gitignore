@@ -5,3 +5,8 @@ data/.backups/
 # Private working files (not for the public repo)
 business/
 *.pptx
+
+# Impeccable skill: downloaded engine binary and runtime caches
+.agents/skills/impeccable/scripts/bin/
+**/.impeccable/hook.cache.json
+.impeccable/live/

@@ -217,7 +217,7 @@ strong{font-weight:700}
 .px-cover{padding-right:620px}
 .px-cover .lead{max-width:1000px}
 .px-hero{right:150px;top:270px;width:400px;z-index:1;color:var(--brand-t);--px-hi:#fff;filter:drop-shadow(16px 16px 0 var(--brand))}
-.slide.is-active .px-hero{animation:px-bob 1.6s steps(2) infinite}
+.slide:is(.is-active,.is-leaving) .px-hero{animation:px-bob 1.6s steps(2) infinite}
 .px-meta{display:flex;align-items:center;gap:28px;margin-top:64px;font-family:var(--px-font);font-size:18px;line-height:1.5;color:var(--muted);text-transform:uppercase}
 .px-meta span+span::before{content:"/";margin-right:28px;color:var(--accent)}
 

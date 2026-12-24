@@ -13,6 +13,10 @@ window.SLIDES_STYLES = [
     "label": "Pixel"
   },
   {
+    "id": "sala",
+    "label": "Sala"
+  },
+  {
     "id": "suizo",
     "label": "Suizo"
   },

@@ -34,6 +34,9 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 - **Scope CSS to direct children** (`.thumb>span`, not `.thumb span`): descendant selectors leak into slide content (this broke overview thumbnails once; `.thumb.cur` also collided with the typewriter `.cur`).
 - **Unique class names**: a generic class like `.on` once collided with the dock's active state. Prefix new component classes with the type (`.vn-`, `.gt-`, `.cl-`…).
 - **CSS custom properties registered with `@property`** (`--p` for the compare slider) become typed: never reuse such a name for another purpose (the progress bar silently broke once; it now uses `--prog`).
+- **Looping CSS animations are paused on hidden slides** (`.slide:not(.is-active,.is-leaving) *{animation-play-state:paused}`): every slide stays in the DOM, so never rely on an animation advancing while its slide is off screen. Draw soft glows with `radial-gradient`, not an animated `filter:blur()`.
+- **Chart.js loads `async`** so the first paint never waits for the CDN: `makeChart()` returns `null` until it arrives and `window.__chartReady` then mounts the charts. Anything new that needs `Chart` must tolerate it being undefined.
+- **App UI is keyboard-operable**: dock buttons get their `aria-label` from `data-tip`, controls show a `:focus-visible` ring, and Space/Enter on a focused control must not also change slide (see the `keydown` handler).
 - **Chart.js** canvases are sized in layout pixels (not CSS-scaled) and re-created when the stage scale changes.
 - Colors only via tokens (`var(--brand)`, `var(--ink)`, `rgba(var(--brand-rgb), .2)`); text on `--brand` is white.
 - Text fields accept inline HTML; titles can be split word-by-word by `words()` (plain text only).
