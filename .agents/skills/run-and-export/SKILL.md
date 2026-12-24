@@ -51,7 +51,7 @@ It serves the repo on a random port and runs headless Chrome/Edge/Chromium again
 The engine is static, so any static host works. With GitHub Pages: repository **Settings → Pages → Deploy from a branch → `main` / root**. The deck URL becomes
 `https://<user>.github.io/<repo>/?src=data/<deck>.json`.
 
-Caution: animation slides **execute JavaScript from the deck**. A deck is trusted only when loaded with `?src=` from the same origin as the page; uploaded, dragged, pasted, `#d=` link and cross-origin `?src=` decks open in **safe mode** (text sanitized, `code` animations disabled until the viewer opts in, `src` limited to `animations/*.js`). Only publish decks you wrote or reviewed.
+Caution: animation slides **execute JavaScript from the deck**. A deck is trusted only when loaded with `?src=` from the same origin as the page; uploaded, dragged, pasted, `#d=` link and cross-origin `?src=` decks open in **safe mode** (text sanitized, `code` animations disabled until the viewer opts in, `src` limited to `animations/*.js`). `embed` slides need their `embeds/<folder>/` published next to `index.html`, and show only a placeholder in safe mode. Only publish decks you wrote or reviewed.
 
 ### Open or share without a server
 
@@ -67,4 +67,7 @@ Caution: animation slides **execute JavaScript from the deck**. A deck is truste
 | Animation slide shows an error box | Read the message; usual causes: wrong `src` path (relative to `index.html`), file not wrapped in `registerAnimation(...)`, JS error. Run `npm run validate`. |
 | Images missing | The URL failed (hotlinking/typo); the engine shows a placeholder. Replace the URL. |
 | Slide content looks small | The slide was auto-shrunk because it overflowed: shorten text or split the slide (`await Slides.audit()` lists them). |
+| `embed` slide shows a placeholder | Wrong or missing `src` (must be `embeds/…/*.html`; `Slides.audit()` reports missing files), a safe-mode deck (shared link, pasted, uploaded), or the overview/PDF, which always show the `poster`. |
+| `embed` page loads but part of it fails | It runs sandboxed without same-origin access: `fetch()`/XHR to this server, cookies and `localStorage` fail. Inline the data or load it with `<script src>`; files referenced by `<img>`, `<link>`, `<script>` work. |
+| Arrow keys stop working on an `embed` slide | The page has the keyboard after a click; move the pointer out of it (or click outside it). |
 | Fonts/icons missing offline | They load from CDNs; connect once or self-host them. |

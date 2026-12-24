@@ -45,6 +45,10 @@ No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user t
 
 Purpose clear (one idea)? Loop obvious and smooth (fade at the end)? Labels ≥ 22 px and not under the title card or logo? Colors from `api.colors`? Illustrative parts disclosed? Works in dark mode and in at least two themes? Thumbnail (`api.static`) informative? No console errors.
 
+## Pass 5 — Embedded pages (`embed`)
+
+`src` exists under `embeds/` (the audit reports a missing page as an error) and the folder holds every asset the page uses. A `poster` is set, since the overview and PDF show it instead of the page. The page fits the frame (or `full: true` for a 16:9 deck), works after a click and returns ←/→ to the deck when the pointer leaves it. Its content meets the same fact and language checks as the rest; if it will be edited or reused, recommend rebuilding it as native slides. Remember it is disabled in safe mode (shared links, pasted or uploaded decks).
+
 ## Accessibility
 
 Contrast: text on brand color must reach ≥ 4.5:1 (white on the theme's `--brand`); small gray text on tinted backgrounds must stay readable. Minimum visible text ≈ 20 px at 1920 wide. Motion: the engine honors `prefers-reduced-motion`; avoid flashing > 3 times per second.

@@ -18,7 +18,8 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 6. **Write the file** `data/<kebab-case-name>.json` (UTF-8, 2-space indent). Add `notes` to key slides.
 7. **Validate**: `node scripts/validate-deck.mjs data/<file>.json` — fix every error and review every warning.
 8. **Preview & audit**: `npm run serve`, open `http://localhost:8765/?src=data/<file>.json`, and in the browser console run `await Slides.audit()` (see the `review-presentation` skill). Fix overflow, broken images and animation errors. If you can take screenshots, look at the cover, one dense slide and every animation.
-9. **Report**: file path, slide count, sections, animations used, theme, and honest caveats (approximate figures, placeholder or missing images, sensitive topics).
+9. **HTML presentations as input**: when the user brings an existing HTML deck or page, prefer rebuilding its content as native slides (text, data, images into `assets/<deck>/`), so it gets styles, themes, the editor and a real PDF. Use an `embed` slide only for what must stay as is (an interactive demo, a widget, a talk that will not be edited): copy it with its assets into `embeds/<folder>/`, set a `poster`, and tell the user the overview and PDF show that poster, not the live page.
+10. **Report**: file path, slide count, sections, animations used, theme, and honest caveats (approximate figures, placeholder or missing images, sensitive topics).
 
 ## Choosing slide types
 
@@ -39,6 +40,7 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Data with a trend or share | `charts` (bar, line, area, doughnut, radar) |
 | Exact values to compare | `table` |
 | Conversion or drop-off | `funnel` |
+| Recurring terms, survey answers, themes by weight | `wordcloud` |
 | Tasks and status | `checklist` or `bars` |
 | Objectives vs results (achieved / partial / failed) | `scorecard` |
 | Main content + labelled side facts (template-style brief) | `aside` |
@@ -47,6 +49,12 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Evidence from people | `testimonials`, `quote`, `team` |
 | Atmosphere / context photo | `hero`, `image-text`, `gallery`, `image-cards`, `compare` |
 | Q&A | `faq` |
+| Running order of the talk | `agenda` |
+| Options or pricing tiers | `plans` |
+| Partners, customers, tools used | `logos` |
+| A snippet of code or config | `code` |
+| A clip or demo recording | `video` |
+| An existing HTML page or presentation shown as is | `embed` |
 | A process, system or algorithm that **moves** | `animation` |
 
 ## Where animation helps

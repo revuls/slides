@@ -16,6 +16,8 @@ RULES
 7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`, `animation`) with text slides, vary the rhythm (never the same type three times in a row), and close with `closing`. Use 1–3 `animation` slides only where motion teaches something.
 8. Add `notes` (speaker notes) to the important slides.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
+10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
+11. Use an `embed` slide only for an HTML page I tell you is already in `embeds/`, with its exact path; never invent one. If I give you an HTML presentation, rebuild its content as native slide types instead.
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): `default` (rounded cards, gradients; used when `meta.style` is omitted) · `editorial` (printed magazine: serif type on paper, hairline rules, sidebar spreads; for essays, culture, reports and storytelling) · `minimal` (very clean: white background, square corners, black type, hairlines and generous empty space; for business, product and technical talks) · `pixel` (8-bit video game: bitmap type, square blocks with stepped corners and hard shadows, HUD footer with an energy bar, RPG dialog boxes; for games, tech, education and playful talks) · `sala` (museum exhibition look made with the impeccable skill: each chapter is a room with its own painted wall, serif wall lettering in Ibarra Real Nova, object labels instead of cards, figures as an inventory list; for cultural, historical, scientific or educational talks) · `suizo` (bold Swiss poster: heavy capitals, hard grid that fills the slide, flat color blocks; for keynotes, launches and manifestos) · `taste` (flat type-only look from tasteskill: black capitals in Red Hat, a headline cut by the seam of two colour fields, one figure per screen, no cards or icons; for talks where words and numbers carry the slide). Pick the one that fits the audience.
@@ -34,6 +36,8 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 | `kicker` | Short label above the title (slides with a header, `cover`, `hero`, `section`, `animation`). |
 | `theme` | Slide mode: `"light"`, `"dark"` or `"orange"` (filled with the deck's brand color). Each type has a default (see *Default modes*). |
 | `chrome` | `false` hides the logo, footer and page number. |
+| `stagger` | How the content appears on entry: `false` all at once (right after the title), `true` one element after another. Omitted: the deck's `meta.stagger` (one after another if that is omitted too). |
+| `build` | Click-by-click reveal, like PowerPoint builds. `true`: every content element (not the title block) appears one per click (→ / space), grouped by item. A number `n` (e.g. `2`): the same elements, `n` appearing together on each click. Or an array of element indexes, one entry per click, an inner array appearing together: `[0, [1, 2], 3]`. Indexes count the slide's outermost animated elements in DOM order, title included, so they depend on the style: prefer `true`, or pick them in the editor (*Aparición al hacer clic*). `←` hides the last step; going back from the next slide shows it fully built; overview, editor and PDF show everything. Use it for a few slides where the order of ideas matters, not on every slide. |
 
 **Deck object**
 
@@ -45,6 +49,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
     "theme": "classic | marino | ocean | esmeralda | violeta | carmin | masilla",
     "mode": "light | dark (optional: default mode of every light slide; T toggles)",
     "transition": "slide | fade | zoom",
+    "stagger": "false = the content of every slide appears at once (true or omitted: one element after another); a slide's own stagger wins",
     "brand": "Text shown as the logo (none by default)", "logo": "https://… image URL"
   },
   "slides": [ ]
@@ -159,6 +164,12 @@ A quadrant may use `"text"` instead of `"items"`.
 {"type":"faq","title":"…","subtitle":"…","items":[{"q":"…","a":"…"}]}
 ```
 
+### `checklist` — task list with status (≤ 8; two columns above 4)
+```json
+{"type":"checklist","title":"…","subtitle":"…","items":[{"text":"…","status":"done | progress | todo","owner":"…","date":"…","label":"optional custom pill"}]}
+```
+Shows "N de M completadas" with a progress bar computed from the `done` items. `title` is accepted instead of `text`. Default pills are Spanish (`Hecho`, `En curso`, `Pendiente`); override one with `label`.
+
 ## Numbers and data
 
 ### `number-grid` — KPI cards (≤ 4)
@@ -176,6 +187,12 @@ Long values shrink automatically (`"≈300.000"`).
 ```json
 {"type":"bars","title":"…","subtitle":"…","unit":"%","max":100,"items":[{"label":"…","note":"…","value":75,"color":"orange"}]}
 ```
+
+### `wordcloud` — word cloud (3–40 words; 12–30 read best)
+```json
+{"type":"wordcloud","title":"…","subtitle":"…","rotate":false,"caption":"optional source or note","words":[{"text":"speed","weight":96},{"text":"app","weight":88,"color":"orange | navy | blue | gray"},"plain string"]}
+```
+Size follows `weight` (any positive number, e.g. mentions); without weights the order sets the size (first = largest). Color comes from the weight unless `color` is set. `rotate: true` turns some small words vertical. The layout is deterministic, so the overview and PDF match. Use real counts or say they are illustrative.
 
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
@@ -268,6 +285,12 @@ A row may use `"span"` instead of `"end"`.
 {"type":"video","title":"…","subtitle":"…","src":"https://www.youtube.com/watch?v=…","poster":"https://…","caption":"optional"}
 ```
 
+### `embed` — a local HTML page (another HTML presentation, a demo, a widget) in a sandboxed frame
+```json
+{"type":"embed","title":"…","subtitle":"…","src":"embeds/<folder>/index.html","full":false,"poster":"https://… or assets/…","caption":"optional"}
+```
+Copy the page (with its assets) into `embeds/<folder>/`; `src` must be a local `.html` under `embeds/` (no URLs, no `..`; a `#hash` such as `#/3` is kept). `full: true` fills the whole slide (no header, caption or footer). The page runs in a sandboxed iframe without same-origin access: its scripts, links, forms and CDN assets work, but `fetch()` to this server, cookies and `localStorage` do not. Clicking inside gives it the keyboard; moving the pointer out returns ←/→ to the deck. Overview, PDF and untrusted (safe-mode) decks show `poster` (or a placeholder) instead. Prefer converting the content to native slide types when it will be edited or reused. Use `embed` only for a page that already exists in `embeds/` (or that you add there): never invent a path.
+
 ### `logos` — partner/customer grid (≤ 8); items are names or objects
 ```json
 {"type":"logos","title":"…","subtitle":"…","items":[{"name":"Acme","icon":"ph-flask"},{"name":"Globex","image":"https://… logo"}]}
@@ -317,7 +340,7 @@ Shows a tally per status and a stacked bar; more than 5 items flow in two column
 ```
 Provide **either** `"code"` (array of JavaScript lines: only the *body* of the function) **or** `"src"` (path relative to `index.html` to a file that wraps its code in `registerAnimation(function (api) { … })`). `params` is a free object read as `api.params`. `overlay:false` hides the title card; `chrome:false` hides logo/footer/page number for a pure full-screen scene. See the animation code rules below.
 
-Bundled animations: `animations/_plantilla.js` (interactive particles, template), `red-neuronal.js` (params `layers`, `names`, `outputs`), `ordenacion.js` (`count`, `speed`), `llm-wiki-compilar.js`, `llm-wiki-lint.js`, `ww2-bandos.js`, `ww2-frente-oriental.js`, `ww2-dday.js`, `sol-nacimiento.js`, `sol-orbitas.js`, `sol-escala.js`, `luna-fases.js`, `guitarra-cuerda.js`, `guitarra-afinar.js`, `guitarra-tablatura.js`, `guitarra-acordes.js` (`chords`, `mode`, `bpm`), `guitarra-rasgueo.js` (`pattern`, `bpm`) — the guitar ones play synthesized sound (muted with `M`).
+Bundled animations: `animations/_plantilla.js` (interactive particles, template), `red-neuronal.js` (params `layers`, `names`, `outputs`), `ordenacion.js` (`count`, `speed`), `llm-wiki-compilar.js`, `llm-wiki-lint.js`, `ww2-bandos.js`, `ww2-frente-oriental.js`, `ww2-dday.js`, `sol-nacimiento.js`, `sol-orbitas.js`, `sol-escala.js`, `luna-fases.js`, `guitarra-cuerda.js`, `guitarra-afinar.js`, `guitarra-tablatura.js`, `guitarra-acordes.js` (`chords`, `mode`, `bpm`), `guitarra-rasgueo.js` (`pattern`, `bpm`) — the guitar ones play synthesized sound (muted with `M`); electricity: `elec-circuito.js`, `elec-ohm.js`, `elec-serie-paralelo.js`, `elec-alterna.js`, `elec-trifasica.js`, `elec-transformador.js` (`at`); materials (Spanish labels): `mat-enlaces.js`, `mat-estados.js` (`modo`), `mat-agua.js`, `mat-celdilla.js` (`tipo`), `mat-hierro.js`, `mat-esfuerzos.js`, `mat-comportamiento.js`, `mat-traccion.js` (`vista`), `mat-curvas.js`, `mat-dureza.js` (`metodo`), `mat-charpy.js`, `mat-fatiga.js`, `mat-tecnologicos.js` (`ensayo`), `mat-equilibrio.js` (`modo`), `mat-fec.js` (`secuencia`), `mat-fundiciones.js`. See `create-animation/references/examples.md` for what each one shows.
 
 # Animation code
 

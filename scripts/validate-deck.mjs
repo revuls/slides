@@ -70,11 +70,13 @@ const R = {
   compare: { req: ['title', 'before', 'after'], url: ['before', 'after'] },
   'image-cards': { req: ['title'], arr: { 'cards|items': [2, 4, { req: ['image', 'title'], url: ['image'] }] } },
   video: { req: ['title'], custom: 'video' },
+  embed: { req: ['src'], custom: 'embed' },
   logos: { req: ['title'], arr: { 'items|logos': [1, 8, { str: true }] } },
   animation: { custom: 'animation' },
   aside: { req: ['title'], custom: 'aside' },
   figure: { req: ['title'], custom: 'figure' },
-  scorecard: { req: ['title'], arr: { items: [1, 10, { req: ['title'], enums: { status: ['done', 'partial', 'fail', 'na'] } }] } }
+  scorecard: { req: ['title'], arr: { items: [1, 10, { req: ['title'], enums: { status: ['done', 'partial', 'fail', 'na'] } }] } },
+  wordcloud: { req: ['title'], arr: { words: [3, 40, { str: true, req: ['text'], enums: { color: ['orange', 'navy', 'blue', 'gray'] } }] }, custom: 'wordcloud' }
 };
 export const KNOWN_TYPES = Object.keys(R);
 export const RULES = R;
@@ -102,6 +104,7 @@ export function validateDeck(deck, file) {
   const themes = [...THEMES, ...Object.keys(style?.themes ?? {})];
   if (meta.theme && !themes.includes(meta.theme)) E(0, `meta.theme "${meta.theme}" is not one of: ${themes.join(', ')}`);
   if (meta.mode && !['light', 'dark'].includes(meta.mode)) E(0, `meta.mode "${meta.mode}" must be "light" or "dark"`);
+  if (meta.stagger != null && typeof meta.stagger !== 'boolean') E(0, 'meta.stagger must be true or false (false: the content of every slide appears at once)');
   if (meta.transition && !TRANSITIONS.includes(meta.transition)) E(0, `meta.transition "${meta.transition}" is not one of: ${TRANSITIONS.join(', ')}`);
   if (!meta.title) W(0, 'meta.title is missing (used in the footer and the browser tab)');
 
@@ -120,6 +123,14 @@ export function validateDeck(deck, file) {
     if (!T) return E(i, `Unknown slide type "${s.type}". Known types: ${Object.keys(rules).join(', ')}`);
     if (s.theme && !MODES.includes(s.theme)) E(i, `theme "${s.theme}" must be one of: ${MODES.join(', ')}`);
     if (s.type !== 'animation' && s.type !== 'section' && s.type !== 'cover' && s.type !== 'closing' && !s.notes) { /* notes optional */ }
+    if (s.stagger != null && typeof s.stagger !== 'boolean') E(i, '"stagger" must be true or false (false: all the content appears at once)');
+    if (Number.isInteger(s.build)) { if (s.build < 1) E(i, '"build" as a number is how many elements appear per click: use 1 or more'); }
+    else if (s.build != null && s.build !== false && s.build !== true) {
+      const okIdx = k => Number.isInteger(k) && k >= 0;
+      if (!Array.isArray(s.build) || !s.build.every(x => okIdx(x) || (Array.isArray(x) && x.length && x.every(okIdx))))
+        E(i, '"build" must be true, a number of elements per click (e.g. 2) or an array of element indexes (an inner array appears in one click), e.g. [0, [1, 2], 3]');
+      else if (s.build.length > 12) W(i, `"build" has ${s.build.length} clicks: consider splitting the slide`);
+    } else if (s.build === true && s.type === 'animation') W(i, '"build" on an animation slide only affects its text box');
     if (idx > 0 && types[idx - 1] === s.type && s.type !== 'section') W(i, `Same slide type "${s.type}" twice in a row: vary the rhythm`);
     if (s.title && words(s.title) > 10) W(i, `Title has ${words(s.title)} words (aim for ≤ 8)`);
     if (s.subtitle && words(s.subtitle) > 28) W(i, `Subtitle has ${words(s.subtitle)} words (aim for ≤ 20)`);
@@ -155,6 +166,12 @@ function checkRule(obj, rule, slide, E, W, path = '') {
 }
 
 const custom = {
+  wordcloud(s, i, E, W) {
+    if (!isArr(s.words)) return;
+    s.words.forEach((w, k) => { if (w && typeof w === 'object' && w.weight != null && !(parseFloat(String(w.weight).replace(',', '.')) > 0)) E(i, `"words[${k}].weight" must be a positive number`); });
+    if (s.words.length > 30) W(i, `${s.words.length} words: a cloud reads best with 12–30`);
+    if (s.rotate != null && typeof s.rotate !== 'boolean') E(i, '"rotate" must be true or false');
+  },
   table(s, i, E, W) {
     if (!isArr(s.headers) || s.headers.length < 2) return E(i, '"headers" must be an array with at least 2 columns');
     if (!isArr(s.rows) || !s.rows.length) return E(i, '"rows" must be a non-empty array');
@@ -216,6 +233,14 @@ const custom = {
     im.forEach((k, j) => { if (!isStr(k?.image)) E(i, `images[${j}].image is required`); else if (!isUrl(k.image) && !isLocal(k.image)) W(i, `images[${j}].image "${k.image}" is neither an http(s) URL nor an existing file`); });
     if ((s.points ?? []).length > 5) W(i, `"points" has ${s.points.length} items (max 5)`);
     (s.points ?? []).forEach((p, k) => { if (!isStr(p?.title)) E(i, `points[${k}].title is required`); });
+  },
+  embed(s, i, E, W) {
+    const u = String(s.src ?? '');
+    if (!/^embeds\/(?:[\w-]+\/)*[\w-][\w.-]*\.html?(?:#[\w\/.-]*)?$/.test(u)) return E(i, `"src" must be a local page under embeds/ ending in .html (got "${u}"); URLs and ".." are not allowed`);
+    if (!existsSync(resolve(ROOT, u.split('#')[0]))) E(i, `"src" "${u}" does not exist`);
+    if (s.full && (s.subtitle || s.caption)) W(i, '"full": true hides the header and caption; "subtitle"/"caption" will not be shown');
+    if (!s.title) W(i, 'Add a "title": it names the slide in the overview, the placeholder and screen readers');
+    if (s.poster && !isUrl(s.poster) && !isLocal(s.poster)) W(i, `"poster" "${s.poster}" is neither an http(s) URL nor an existing file`);
   },
   video(s, i, E, W) { if (!s.src && !s.poster) W(i, 'Video has neither "src" nor "poster": it will show an empty placeholder'); },
   animation(s, i, E, W) {

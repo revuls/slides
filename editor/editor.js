@@ -23,7 +23,7 @@
   const debounce = (fn, ms) => { let t; const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; d.flush = (...a) => { clearTimeout(t); t = null; fn(...a); }; d.cancel = () => { clearTimeout(t); t = null; }; return d; };
   const typeOf = s => S.types[s?.type];
 
-  const state = { open: false, tab: 'slide', raw: false, past: [], future: [], snapshot: '', coalesce: null, coalesceAt: 0, closed: new Set(), issues: [], source: null };
+  const state = { open: false, pick: false, tab: 'slide', raw: false, past: [], future: [], snapshot: '', coalesce: null, coalesceAt: 0, closed: new Set(), issues: [], source: null };
   const save = { mode: 'none', hash: '', dirty: false, busy: false, again: false, handle: null, backedUp: false, status: 'saved', animations: [] };
   const refs = {};
   let thumbObserver = null;
@@ -48,19 +48,19 @@
     const i = G.cur; if (!G.source || !slides()[i]) return;
     G.deck.slides[i] = G.untrusted ? sanitizeDeck(slides()[i]) : slides()[i];
     const node = refreshSlide(i); if (node) node.classList.add('static');
-    drawThumb(i); updateSlideNotice();
+    drawThumb(i); updateSlideNotice(); drawBuild();
   }, 140);
   // Deck text (title, date…) appears on every slide: re-render them all but leave the form, which is being typed in, alone
   const softRebuild = debounce(() => {
     renderDeck(G.source, { untrusted: G.untrusted, animOK: G.animOK, share: G.share, slide: G.cur });
-    markStatic(); buildRail(); updateCounter(); updateTitle();
+    markStatic(); buildRail(); updateCounter(); updateTitle(); drawBuild();
   }, 400);
   const updateTitle = () => { refs.title.textContent = plain(G.source.meta?.title || slides()[0]?.title || fileName()); };
   // Whole deck re-render: after adding, removing or moving slides, and for deck settings
   function rebuild(newStyle = false, slide = G.cur) {
     livePreview.cancel(); softRebuild.cancel();
     const n = Math.max(0, Math.min(slide, slides().length - 1));
-    const done = () => { markStatic(); buildRail(); buildPanel(); updateCounter(); updateTitle(); };
+    const done = () => { markStatic(); buildRail(); buildPanel(); updateCounter(); updateTitle(); drawBuild(); };
     const opts = { untrusted: G.untrusted, animOK: G.animOK, share: G.share, slide: n };
     if (newStyle) {
       const u = new URL(location.href);
@@ -77,7 +77,7 @@
     state.raw = false;
     $$('.ve-th', refs.rail).forEach((t, k) => t.classList.toggle('on', k === i));
     $$('.ve-th', refs.rail)[i]?.scrollIntoView({ block: 'nearest' });
-    updateCounter(); buildPanel();
+    updateCounter(); buildPanel(); drawBuild();
   }
   function restore(snap, pushTo) {
     pushTo.push(state.snapshot);
@@ -428,10 +428,78 @@
     if (T) frag.append(...fieldsFor(T.fields, s, ''));
     else frag.append(el('p', { class: 've-empty' }, `El tipo «${s.type}» no tiene formulario. Edítalo como JSON.`));
     frag.append(CONTROLS.area({ k: 'notes', label: 'Notas del orador', rows: 3 }, s, '/notes'));
+    frag.append(buildForm(s));
     frag.append(el('details', { class: 've-group', ontoggle: e => toggleClosed('!look', e.target.open), open: state.closed.has('!look') }, el('summary', {}, 'Aspecto'), fieldsFor(S.common, s, '')));
     frag.append(el('button', { type: 'button', class: 've-btn ve-rawbtn', onclick: () => { state.raw = true; buildPanel(); } }, icon('brackets-curly'), 'Ver como JSON'));
     return frag;
   }
+  /* ---------- build steps: elements that appear one click at a time (slide.build, see buildSteps() in index.html) ---------- */
+  // The slide's steps as arrays of element indexes, whatever form slide.build has (true, numbers, groups)
+  const buildIndexes = (s, node = G.els[G.cur]) => { const all = buildables(node); return buildSteps(node, s).map(g => g.map(n => all.indexOf(n))); };
+  function setBuild(s, steps) {
+    steps = steps.filter(g => g.length).map(g => (g.length === 1 ? g[0] : g));
+    if (steps.length) s.build = steps; else delete s.build;
+    commit('slide'); buildPanel();
+  }
+  const elLabel = n => plain(n.textContent).slice(0, 60) || ($('img', n) ? 'Imagen' : $('canvas', n) ? 'Gráfico' : 'Elemento');
+  function togglePick(on = !state.pick) {
+    state.pick = on; document.body.classList.toggle('ve-picking', on);
+    if (state.open) { buildPanel(); drawBuild(); }
+  }
+  function buildForm(s) {
+    const node = G.els[G.cur], all = node ? buildables(node) : [], steps = node ? buildIndexes(s, node) : [];
+    const body = [el('small', { class: 've-lead' }, 'Como en PowerPoint: los elementos elegidos aparecen uno a uno al pulsar → o espacio. ← los vuelve a ocultar.')];
+    body.push(el('div', { class: 've-row' },
+      el('button', { type: 'button', class: 've-btn' + (state.pick ? ' primary' : ''), onclick: () => togglePick() }, icon(state.pick ? 'check' : 'cursor-click'), state.pick ? 'Terminar' : 'Elegir en el slide'),
+      el('button', { type: 'button', class: 've-btn', disabled: s.build === true, title: 'Todo el contenido (sin el título), un elemento o grupo por clic', onclick: () => { s.build = true; commit('slide'); buildPanel(); } }, icon('list-numbers'), 'Todo, uno a uno'),
+      s.build ? el('button', { type: 'button', class: 've-btn', onclick: () => setBuild(s, []) }, icon('x'), 'Quitar') : null));
+    // build: N → the automatic sequence, N elements appearing together on each click
+    const per = Number.isInteger(s.build) ? s.build : s.build === true ? 1 : '';
+    body.push(el('label', { class: 've-row ve-per' }, el('span', {}, 'Elementos a la vez por clic'),
+      el('input', { type: 'number', min: 1, max: 12, value: per, placeholder: '—', title: 'Automático: todo el contenido, de N en N', onchange: e => {
+        const n = Math.round(+e.target.value); if (n >= 1) s.build = n === 1 ? true : n; else delete s.build; commit('slide'); buildPanel(); } })));
+    if (state.pick) body.push(el('small', { class: 've-lead ve-pickhint' }, 'Haz clic en los elementos del slide en el orden en que deben aparecer. Mayús+clic: aparece a la vez que el anterior. Clic en uno numerado: lo quita. Esc para terminar.'));
+    if (s.build === true || Number.isInteger(s.build)) body.push(el('small', { class: 've-lead' }, `Automático: ${steps.length} clics. Sigue funcionando si añades o quitas puntos. Elige en el slide para personalizar el orden.`));
+    if (steps.length) body.push(el('ol', { class: 've-steps' }, steps.map((g, k) => el('li', {},
+      el('b', {}, k + 1),
+      el('span', { title: g.map(i => elLabel(all[i])).join(' + ') }, g.map(i => elLabel(all[i])).join(' + ')),
+      el('span', { class: 've-tools' },
+        k > 0 ? btn('link', 'Que aparezca a la vez que el anterior', () => { const a = buildIndexes(s); a[k - 1].push(...a[k]); a.splice(k, 1); setBuild(s, a); }) : null,
+        g.length > 1 ? btn('link-break', 'Separar: un clic por elemento', () => { const a = buildIndexes(s); a.splice(k, 1, ...a[k].map(i => [i])); setBuild(s, a); }) : null,
+        btn('caret-up', 'Antes', () => { const a = buildIndexes(s); [a[k - 1], a[k]] = [a[k], a[k - 1]]; setBuild(s, a); }, { disabled: k === 0 }),
+        btn('caret-down', 'Después', () => { const a = buildIndexes(s); [a[k + 1], a[k]] = [a[k], a[k + 1]]; setBuild(s, a); }, { disabled: k === steps.length - 1 }),
+        btn('x', 'Quitar de la secuencia', () => { const a = buildIndexes(s); a.splice(k, 1); setBuild(s, a); }))))));
+    const open = !!s.build || state.pick || state.closed.has('!build');
+    return el('details', { class: 've-group', open, ontoggle: e => toggleClosed('!build', e.target.open) },
+      el('summary', {}, 'Aparición al hacer clic', steps.length ? el('span', { class: 've-badge' }, `${steps.length} clic${steps.length > 1 ? 's' : ''}`) : null), body);
+  }
+  // Click on the preview while picking: add the element as the next click (Shift: with the previous one) or take it out
+  function pick(e) {
+    e.preventDefault();
+    const s = current(), node = G.els[G.cur], all = buildables(node), hit = all.find(n => n.contains(e.target));
+    if (!hit) return toast('Ese elemento no puede aparecer por separado');
+    const k = all.indexOf(hit), a = buildIndexes(s), at = a.findIndex(g => g.includes(k));
+    if (at >= 0) a[at] = a[at].filter(x => x !== k);
+    else if (e.shiftKey && a.length) a[a.length - 1].push(k);
+    else a.push([k]);
+    setBuild(s, a);
+  }
+  // Numbered boxes over the preview: which element appears on which click (and, while picking, what can be picked)
+  function drawBuild() {
+    $$('.ve-bl', stage).forEach(n => n.remove());
+    const node = G.els[G.cur], s = current(); if (!state.open || !node || !s) return;
+    const all = buildables(node), steps = buildSteps(node, s);
+    if (!steps.length && !state.pick) return;
+    const r0 = node.getBoundingClientRect(), z = r0.width / 1920 || 1, layer = el('div', { class: 've-bl' }), on = new Map();
+    steps.forEach((g, k) => g.forEach(n => on.set(n, k + 1)));
+    all.forEach(n => {
+      if (!on.has(n) && !state.pick) return;
+      const r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
+      layer.append(el('div', { class: 've-bx' + (on.has(n) ? ' on' : ''), style: `left:${(r.left - r0.left) / z}px;top:${(r.top - r0.top) / z}px;width:${r.width / z}px;height:${r.height / z}px` }, on.has(n) ? el('b', {}, on.get(n)) : null));
+    });
+    node.append(layer);
+  }
+
   function rawForm() {
     const msg = el('small', { class: 've-err', hidden: true });
     const t = el('textarea', { class: 've-mono ve-raw', spellcheck: false, value: JSON.stringify(current(), null, 2), oninput: e => {
@@ -612,6 +680,7 @@
 
   /* ---------- click on the preview → jump to that field ---------- */
   function locate(e) {
+    if (state.open && state.pick) return pick(e);
     if (!state.open || e.target.closest('button,a,video,iframe,.cmp')) return;
     e.preventDefault();
     if (state.raw || state.tab !== 'slide') { state.raw = false; state.tab = 'slide'; buildPanel(); }
@@ -634,7 +703,7 @@
     if (mod && key === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
     if (mod && key === 'y' && !inField) { e.preventDefault(); redo(); return; }
     if (mod && key === 'd') { e.preventDefault(); duplicateSlide(); return; }
-    if (e.key === 'Escape') { if (closeModal()) return; if (inField) { e.target.blur(); return; } close(); return; }
+    if (e.key === 'Escape') { if (closeModal()) return; if (state.pick && !inField) { togglePick(false); return; } if (inField) { e.target.blur(); return; } close(); return; }
     if (inField || refs.modal || mod) return;
     if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); moveSlide(G.cur, G.cur - 1); return; }
     if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); moveSlide(G.cur, G.cur + 1); return; }
@@ -688,6 +757,7 @@
     updateTitle();
     fit(); markStatic(); resetCharts(false);
     buildRail(); buildPanel(); updateCounter(); updateUndo();
+    (document.fonts?.ready || Promise.resolve()).then(() => requestAnimationFrame(drawBuild));
     setStatus(save.dirty ? 'dirty' : 'saved', !save.dirty && save.mode !== 'server' ? 'Sin cambios' : undefined);
     if (save.mode !== 'server' && !hintShown()) toast(G.untrusted ? 'Este deck no viene de data/: al terminar, guárdalo en un archivo' : 'Sin servidor de edición: abre con npm run serve para guardar automáticamente');
   }
@@ -698,8 +768,9 @@
     if (state.tab === 'deck') softRebuild.flush();
     if (save.dirty && (save.mode === 'server' || save.handle)) { autosave.cancel(); saveNow(); }
     else if (save.dirty) toast('Hay cambios sin guardar: guárdalos antes de cerrar la pestaña', true);
-    state.open = false;
-    document.body.classList.remove('editing');
+    state.open = false; state.pick = false;
+    document.body.classList.remove('editing', 've-picking');
+    $$('.ve-bl', stage).forEach(n => n.remove());
     thumbObserver?.disconnect();
     $$('.ve-tv', refs.rail).forEach(killThumb);
     G.els.forEach(n => n.classList.remove('static'));
