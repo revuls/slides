@@ -1,31 +1,48 @@
 Actúa como un diseñador experto de presentaciones ejecutivas y un ingeniero de datos. Tu objetivo es leer el contenido o la idea que te proporcionaré al final y transformarlo estrictamente en un archivo JSON válido y formateado para un motor de presentaciones web.
 
-El diseño usa una identidad visual limpia y moderna (naranja #FF6200, tinta casi negra #151515, morado secundario #525199, píldoras y tarjetas redondeadas; enfoque directo y digital). Usa frases en minúscula tipo oración (no MAYÚSCULAS) y tono cercano pero profesional. Adapta el tono del texto para que sea ejecutivo, claro y persuasivo. El motor añade animaciones, transiciones y contadores animados automáticamente: tú solo elige los tipos de slide adecuados y escribe contenido conciso.
+El aspecto lo ponen el estilo y el tema (más abajo). Usa frases en minúscula tipo oración (no MAYÚSCULAS) y tono cercano pero profesional. Adapta el tono del texto para que sea ejecutivo, claro y persuasivo. El motor añade animaciones, transiciones y contadores animados automáticamente: tú solo elige los tipos de slide adecuados y escribe contenido conciso.
 
 REGLAS ESTRICTAS PARA EL JSON:
-1. La salida debe ser ÚNICAMENTE el código JSON. No incluyas explicaciones antes ni después.
-2. Utiliza siempre imágenes genéricas de Unsplash (https://images.unsplash.com/photo-...) o Placehold (https://placehold.co/...). Si el autor aporta sus propias figuras (planos, esquemas, capturas, fotos de un informe), refiérelas con su ruta relativa (p. ej. "assets/proyecto/esquema.jpg") y muéstralas con el tipo "figure".
+1. La salida debe ser ÚNICAMENTE el código JSON. No incluyas explicaciones antes ni después. Debe ser JSON válido: comillas dobles, sin comentarios, sin comas finales y sin saltos de línea dentro de los textos (usa \n). En los ejemplos, "a" | "b" indica los valores posibles: escribe solo uno. Salvo que se pida otra cosa, haz entre 10 y 16 slides y escribe los textos en el idioma del contenido.
+2. Nunca inventes direcciones de fotos: no existirán y saldrán rotas. Usa imágenes provisionales como https://placehold.co/1600x900?text=Descripcion+corta (el autor las cambiará después) o tipos de slide que no necesiten imagen. Si el autor aporta sus propias figuras (planos, esquemas, capturas, fotos de un informe), refiérelas con su ruta relativa (p. ej. "assets/proyecto/esquema.jpg") y muéstralas con el tipo "figure".
 3. Para los iconos, utiliza nombres válidos de la librería Phosphor Icons (ej: "ph-chart-bar", "ph-users", "ph-rocket-launch").
 4. El JSON debe tener un objeto principal con dos propiedades: "meta" y "slides".
-5. Sé conciso: títulos de máx. 8 palabras, textos de máx. 40 palabras por bloque. Se admite HTML inline básico en los textos (<strong>, <br>).
+5. Sé conciso: títulos de máx. 8 palabras, textos de máx. 40 palabras por bloque. Respeta el mínimo y el máximo de elementos de cada tipo y omite los campos opcionales que no uses. Se admite HTML inline básico en los textos (<strong>, <br>).
 6. Los valores numéricos de métricas deben incluir su unidad dentro del string (ej: "+15%", "2.4M", "120M€"): el motor los anima contando desde cero.
-7. Estructura la historia: abre con "cover", usa "section" para separar bloques, alterna slides visuales (hero, big-number, charts, gallery, figure, animation) con slides de texto, y cierra con "closing".
+7. Estructura la historia: abre con "cover", usa "section" para separar bloques, alterna slides visuales (hero, big-number, charts, gallery, figure, animation) con slides de texto, y cierra con "closing". No repitas el mismo tipo dos veces seguidas. Añade "notes" a los slides importantes.
 8. Para memorias, proyectos técnicos o defensas académicas usa "aside" (contenido + columna de datos clave), "figure" (planos, esquemas y capturas completos) y "scorecard" (objetivos frente a resultados con su evidencia).
 9. Aparición de los elementos: por defecto pon "stagger": false en "meta", para que el contenido de cada slide aparezca todo a la vez. Si se pide otra cosa, cámbialo: quítalo (o pon "stagger": true en un slide) para que los elementos entren uno tras otro, y usa "build" para mostrarlos clic a clic (true = uno por clic, un número = esa cantidad a la vez en cada clic, o grupos de índices como [0, [1, 2], 3]) solo en los slides indicados o donde importe el orden de las ideas.
+10. No inventes datos, citas, fechas, fuentes, autores ni logos de terceros. Si el contenido no trae cifras, usa texto cualitativo o marca las estimaciones con "≈" o rangos.
 
 ESQUEMA DEL JSON:
 
 {
-  "meta": { "theme": "classic" | "marino" | "ocean" | "esmeralda" | "violeta" | "carmin" | "masilla", "mode": "light" | "dark" (opcional), "title": "Título corto (opcional)", "date": "Mes Año", "author": "Nombre o Departamento", "transition": "slide" | "fade" | "zoom", "stagger": false (todo el contenido de cada slide aparece a la vez; true o sin poner = uno tras otro), "logo": "URL de imagen del logo oficial (opcional)" },
+  "meta": { "style": "default" | "editorial" | "minimal" | "pixel" | "sala" | "suizo" | "taste" (opcional), "theme": "classic" | "marino" | "ocean" | "esmeralda" | "violeta" | "carmin" | "masilla", "mode": "light" | "dark" (opcional), "title": "Título corto (opcional)", "date": "Mes Año", "author": "Nombre o Departamento", "transition": "slide" | "fade" | "zoom", "stagger": false (todo el contenido de cada slide aparece a la vez; true o sin poner = uno tras otro), "brand": "Texto que hace de logo (opcional)", "logo": "URL de imagen del logo oficial (opcional)" },
   "slides": [ ...array de objetos slide... ]
 }
+
+ESTILOS (meta.style: maquetación y tipografía de toda la presentación; todos los tipos de slide funcionan en todos los estilos). Elige el que mejor encaje con el público:
+- "default" (o sin poner): tarjetas redondeadas y degradados.
+- "editorial": revista impresa, letra con serifa sobre papel; para ensayos, cultura, informes y relatos.
+- "minimal": muy limpio, fondo blanco y líneas finas; para empresa, producto y charlas técnicas.
+- "pixel": videojuego de 8 bits; para juegos, tecnología, educación y charlas desenfadadas. Paletas propias: "pixel-arcade" (por defecto) y "pixel-consola".
+- "sala": exposición de museo, cada capítulo es una sala; para historia, cultura, ciencia y educación. Paletas propias: "sala" (por defecto) y "sala-prusia".
+- "suizo": cartel suizo con mayúsculas grandes y bloques de color; para lanzamientos, ponencias y manifiestos.
+- "taste": solo tipografía, plano, una cifra por pantalla; para charlas donde mandan las palabras y los números.
+Cada estilo distinto de "default" trae su propia paleta: con ellos no pongas "meta.theme", salvo que se pidan unos colores concretos. Una paleta propia solo funciona con su estilo.
 
 TEMAS DE COLOR (meta.theme): "classic" (naranja + tinta, por defecto), "marino" (naranja + azul marino), "ocean" (azul + tinta marina), "esmeralda" (verde), "violeta" (morado), "carmin" (rojo) y "masilla" (masilla + negro + un acento verde azulado, plano). "meta.mode": "dark" hace oscuros por defecto todos los slides claros. Elige el que mejor encaje con el tema de la presentación (p. ej. "esmeralda" para sostenibilidad, "carmin" para historia, "violeta" para tecnología). Ningún tema muestra logo por defecto: indica "meta.brand" (texto) o "meta.logo" (URL de imagen) si lo quieres.
 
 CAMPOS OPCIONALES VÁLIDOS EN CUALQUIER SLIDE:
 - "notes": "Notas del orador (se ven con la tecla N)"
-- "kicker": "Etiqueta corta sobre el título" (en slides con cabecera, cover, hero y section)
-- "theme": "light" | "dark" | "orange" (modo del slide; "orange" rellena el fondo con el color principal del tema; por defecto cada tipo tiene el suyo: cover, section, statement y closing son naranja; hero, quote y big-number son oscuros)
+- "kicker": "Etiqueta corta sobre el título" (en slides con cabecera, cover, hero, section, big-number, statement y animation)
+- "theme": "light" | "dark" | "orange" (modo del slide; "orange" rellena el fondo con el color principal del tema; por defecto cada tipo tiene el suyo: statement es naranja; cover, section, closing, hero, quote, big-number y animation son oscuros; el resto, claros)
+- "stagger": true | false (gana a meta.stagger en ese slide)
+- "build": true | número | grupos de índices (mostrar clic a clic; ver la regla 9)
+- "chrome": false (oculta logo, pie y número de página)
+- "hidden": true (el slide se conserva pero no se presenta ni se exporta)
+
+ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "label" en cada punto de checklist, "labels" en scorecard, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
 
 TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
@@ -41,7 +58,7 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 4. CUADRÍCULA DE NÚMEROS/KPIs (máx 4):
 {"type": "number-grid", "title": "...", "subtitle": "...", "metrics": [ {"value": "...", "label": "...", "desc": "..."} ]}
 
-5. TEXTO DIVIDIDO EN 2 COLUMNAS (retos/soluciones, antes/después):
+5. TEXTO DIVIDIDO EN 2 O 3 COLUMNAS (retos/soluciones, antes/después):
 {"type": "split-text", "title": "...", "subtitle": "...", "connector": "arrow" | "VS" | false, "columns": [ {"title": "...", "text": "...", "icon": "ph-..."} ]}
 
 6. CITA DESTACADA:
@@ -50,16 +67,16 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 7. IMAGEN Y TEXTO:
 {"type": "image-text", "title": "...", "subtitle": "...", "image": "URL", "text": "... (usa \n\n para separar párrafos)", "layout": "left-image" | "right-image"}
 
-8. LÍNEA DE TIEMPO / ROADMAP (máx 6 pasos):
+8. LÍNEA DE TIEMPO / ROADMAP (2 a 6 pasos):
 {"type": "timeline", "title": "...", "subtitle": "...", "steps": [ {"date": "...", "title": "...", "desc": "..."} ]}
 
-9. EQUIPO (máx 4 miembros):
+9. EQUIPO (máx 4 miembros; "name", "role" e "image" son obligatorios):
 {"type": "team", "title": "...", "subtitle": "...", "members": [ {"name": "...", "role": "...", "image": "URL", "desc": "..."} ]}
 
 10. CATÁLOGO DE ICONOS (hasta 4 = tarjetas grandes con descripción; de 5 a 8 = cuadrícula compacta):
-{"type": "icons", "title": "...", "subtitle": "...", "icons": [ {"icon": "ph-...", "title": "...", "desc": "...", "color": "orange" | "navy"} ]}
+{"type": "icons", "title": "...", "subtitle": "...", "icons": [ {"icon": "ph-...", "title": "...", "desc": "...", "color": "orange" | "navy" | "blue"} ]}
 
-11. TABLA DE DATOS (máx 7 filas; "highlight" resalta una columna por su índice, opcional):
+11. TABLA DE DATOS (máx 8 filas, mejor 6; al menos 2 columnas y todas las filas con tantas celdas como "headers"; "highlight" resalta una columna por su índice, opcional):
 {"type": "table", "title": "...", "subtitle": "...", "highlight": 1, "headers": ["Col1", "Col2", "..."], "rows": [ ["Dato1", "Dato2", "..."] ]}
 
 12. GRÁFICOS (1 a 3 por slide). Tipos: "bar", "hbar" (barras horizontales), "line", "area", "radar", "doughnut", "pie":
@@ -67,7 +84,7 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
   {"type": "bar", "title": "...", "labels": ["A", "B"], "datasets": [{"label": "X", "data": [10, 20], "color": "orange"}, {"label": "Y", "data": [5, 15], "color": "navy"}]},
   {"type": "doughnut", "title": "...", "labels": ["A", "B", "C"], "data": [50, 30, 20], "center": {"value": "100%", "label": "Total"}}
 ]}
-(colores válidos: "orange", "navy" = tinta, "blue" = morado secundario, "amber", "sky". No hace falta "id".)
+(colores válidos: "orange", "navy" = tinta, "blue" = color secundario del tema, "amber", "sky", "gray". "data" lleva números sin unidad, tantos como "labels". En "doughnut" y "pie" puedes añadir "colors": ["orange", "navy", ...] y "legend": "right" | "bottom" | "top" | "left"; "center" solo vale en "doughnut")
 
 --- NUEVOS TIPOS ---
 
@@ -77,24 +94,24 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 14. AGENDA (máx 7 puntos):
 {"type": "agenda", "title": "Agenda", "subtitle": "...", "items": [ {"title": "...", "desc": "..."} ]}
 
-15. NÚMERO GIGANTE (una sola cifra protagonista, con contador animado):
+15. NÚMERO GIGANTE (una sola cifra protagonista, con contador animado; sin "kicker" se muestra "title" en su lugar):
 {"type": "big-number", "kicker": "...", "value": "2.4M", "label": "...", "desc": "...", "image": "URL (opcional)"}
 
 16. LISTA DE PUNTOS CLAVE (máx 8; con "image" se muestra una imagen al lado; "numbered": true usa números en vez de iconos):
-{"type": "bullets", "title": "...", "subtitle": "...", "image": "URL (opcional)", "items": [ {"icon": "ph-...", "title": "...", "text": "..."} ]}
+{"type": "bullets", "title": "...", "subtitle": "...", "numbered": false, "image": "URL (opcional)", "items": [ {"icon": "ph-...", "title": "...", "text": "..."} ]}
 
 17. VERSUS / COMPARATIVA (dos paneles enfrentados, 3-5 puntos cada uno):
 {"type": "versus", "title": "...", "subtitle": "...", "verdict": "Conclusión destacada (opcional)",
  "left": {"title": "...", "icon": "ph-x-circle", "items": ["...", "..."]},
  "right": {"title": "...", "icon": "ph-check-circle", "items": ["...", "..."]}}
 
-18. PROCESO / FLUJO EN CHEVRONES (máx 5 pasos):
+18. PROCESO / FLUJO EN CHEVRONES (2 a 5 pasos):
 {"type": "process", "title": "...", "subtitle": "...", "steps": [ {"icon": "ph-...", "title": "...", "desc": "..."} ]}
 
 19. BARRAS DE PROGRESO ANIMADAS (máx 6; "value" de 0 a 100, o usa "max" y "unit" para otras escalas):
-{"type": "bars", "title": "...", "subtitle": "...", "items": [ {"label": "...", "note": "...", "value": 75, "color": "orange" | "navy" | "blue"} ]}
+{"type": "bars", "title": "...", "subtitle": "...", "unit": "%", "max": 100, "items": [ {"label": "...", "note": "...", "value": 75, "color": "orange" | "navy" | "blue"} ]}
 
-20. MATRIZ 2x2 (DAFO/SWOT, priorización; 4 cuadrantes en orden: arriba-izq, arriba-der, abajo-izq, abajo-der):
+20. MATRIZ 2x2 (DAFO/SWOT, priorización; 4 cuadrantes en orden: arriba-izq, arriba-der, abajo-izq, abajo-der; cada uno con "items" o con "text"):
 {"type": "matrix", "title": "...", "subtitle": "...", "axes": {"x": "Etiqueta eje horizontal", "y": "Etiqueta eje vertical"},
  "quadrants": [ {"title": "...", "icon": "ph-...", "tone": "orange" | "navy" | "blue", "items": ["...", "..."]} ]}
 
@@ -109,16 +126,16 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
 --- TIPOS ADICIONALES ---
 
-24. FRASE DESTACADA (naranja; rodea con *asteriscos* las palabras a enfatizar):
+24. FRASE DESTACADA (naranja; rodea con *asteriscos* las palabras a enfatizar; "source" o "author" para la atribución):
 {"type": "statement", "kicker": "...", "text": "Hacer la banca tan *sencilla* que ...", "source": "Origen (opcional)"}
 
 25. MEDIDORES CIRCULARES (máx 4; "max" opcional, por defecto 100):
-{"type": "gauges", "title": "...", "subtitle": "...", "items": [ {"value": "92%", "label": "...", "desc": "...", "color": "orange" | "navy" | "blue"} ]}
+{"type": "gauges", "title": "...", "subtitle": "...", "items": [ {"value": "92%", "max": 100, "label": "...", "desc": "...", "color": "orange" | "navy" | "blue"} ]}
 
-26. EMBUDO (máx 6 etapas, valores numéricos decrecientes; calcula solo el % de conversión):
+26. EMBUDO (2 a 6 etapas, valores numéricos decrecientes; calcula solo el % de conversión):
 {"type": "funnel", "title": "...", "subtitle": "...", "stages": [ {"label": "Visitas", "value": "120.000", "desc": "(opcional)"} ]}
 
-27. PIRÁMIDE (máx 5 niveles, de arriba abajo):
+27. PIRÁMIDE (2 a 5 niveles, de arriba abajo):
 {"type": "pyramid", "title": "...", "subtitle": "...", "levels": [ {"title": "...", "desc": "..."} ]}
 
 28. CICLO (3 a 6 pasos en círculo, "center" = etiqueta central):
@@ -131,14 +148,14 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 {"type": "org", "title": "...", "subtitle": "...", "root": {"name": "...", "role": "...", "image": "URL (opcional)", "children": [ {"name": "...", "role": "...", "children": [ ... ]} ]}}
 
 31. DIAGRAMA DE GANTT (máx 7 filas; "start"/"end" = índices de periodo base 0, "today" = posición decimal de la línea "Hoy", opcional):
-{"type": "gantt", "title": "...", "subtitle": "...", "periods": ["T1", "T2", "T3", "T4"], "today": 2.4,
+{"type": "gantt", "title": "...", "subtitle": "...", "periods": ["T1", "T2", "T3", "T4"], "today": 2.4, "todayLabel": "Hoy",
  "rows": [ {"label": "...", "note": "...", "start": 0, "end": 1, "color": "orange" | "navy" | "blue", "text": "Texto dentro de la barra"} ]}
 
 32. PLANES / OPCIONES (2 a 4 tarjetas; "highlight": true destaca una):
 {"type": "plans", "title": "...", "subtitle": "...", "plans": [ {"name": "...", "price": "9€", "period": "/mes", "desc": "...", "highlight": true, "tag": "Recomendado", "features": ["...", "..."]} ]}
 
 33. LISTA DE ESTADO / CHECKLIST (máx 8; "status": "done" | "progress" | "todo"):
-{"type": "checklist", "title": "...", "subtitle": "...", "items": [ {"text": "...", "owner": "...", "date": "...", "status": "done"} ]}
+{"type": "checklist", "title": "...", "subtitle": "...", "items": [ {"text": "...", "owner": "...", "date": "...", "status": "done", "label": "Texto del estado (opcional)"} ]}
 
 34. TESTIMONIOS (máx 3; "rating" 1-5 opcional):
 {"type": "testimonials", "title": "...", "subtitle": "...", "items": [ {"text": "...", "author": "...", "role": "...", "rating": 5, "image": "URL (opcional)"} ]}
@@ -160,24 +177,24 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 ("src" solo admite archivos .html dentro de embeds/; "full": true ocupa todo el slide sin cabecera ni pie; "poster" es la imagen que se ve en la vista general y en el PDF. No funciona en presentaciones pegadas en la app ni compartidas por enlace)
 
 40. LOGOS / PARTNERS (hasta 8; cada item es un nombre o {"name", "image", "icon"}):
-{"type": "logos", "title": "...", "subtitle": "...", "items": [ {"name": "...", "icon": "ph-..."} ]}
+{"type": "logos", "title": "...", "subtitle": "...", "items": [ {"name": "...", "icon": "ph-..."}, {"name": "...", "image": "URL del logo"}, "Nombre suelto" ]}
 
 --- TIPOS PARA PROYECTOS TÉCNICOS Y ACADÉMICOS ---
 
 41. CONTENIDO + COLUMNA LATERAL DE DATOS (como una ficha de trabajo: texto, lista y recuadro a la izquierda; datos etiquetados a la derecha):
-{"type": "aside", "kicker": "...", "title": "...", "text": "Párrafo inicial (opcional)", "numbered": false,
+{"type": "aside", "kicker": "...", "title": "...", "subtitle": "...", "text": "Párrafo inicial (opcional)", "numbered": false,
  "items": [ {"icon": "ph-check-circle", "title": "...", "text": "..."} ],
  "card": {"title": "ETIQUETA", "text": "Recuadro destacado bajo la lista (opcional)"},
  "side": [ {"label": "ETIQUETA", "value": "2 min", "text": "..."}, {"label": "ETIQUETA", "items": ["...", "..."]} ]}
 (la columna principal necesita "text", "items" (máx 8; pueden ser textos simples) o "card"; "side" admite hasta 4 bloques, cada uno con "value" (cifra grande animada), "text" y/o "items")
 
 42. FIGURA (1 a 3 imágenes completas sin recortar: planos, esquemas, capturas, fotos propias; con anotaciones numeradas opcionales):
-{"type": "figure", "title": "...", "images": [ {"image": "URL o ruta", "caption": "...", "span": 2, "bg": "dark", "fit": "cover"} ],
+{"type": "figure", "title": "...", "subtitle": "...", "images": [ {"image": "URL o ruta", "caption": "...", "span": 2, "bg": "dark", "fit": "cover"} ],
  "source": "Elaboración propia (opcional)", "points": [ {"title": "...", "text": "...", "icon": "ph-... (opcional; si no, números)"} ]}
 ("span" reparte el ancho entre imágenes; "bg": "dark" enmarca fotos sobre fondo oscuro; "fit": "cover" rellena el marco; "points" máx 5)
 
 43. OBJETIVOS FRENTE A RESULTADOS (máx 10; "status": "done" | "partial" | "fail" | "na"):
-{"type": "scorecard", "title": "...", "subtitle": "...", "items": [ {"title": "Objetivo", "status": "done", "evidence": "Qué lo demuestra"} ],
+{"type": "scorecard", "title": "...", "subtitle": "...", "items": [ {"title": "Objetivo", "status": "done", "evidence": "Qué lo demuestra", "label": "Texto del estado (opcional)"} ],
  "labels": {"done": "Conseguido", "partial": "Parcial", "fail": "No conseguido", "na": "No evaluado"}}
 (muestra un recuento por estado y una barra; "labels" es opcional. En las tablas, las celdas "Conseguido", "Parcial", "No evaluado" y "No conseguido" también se colorean)
 

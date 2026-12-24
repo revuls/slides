@@ -20,8 +20,8 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 {
   "meta": {
     "title": "Short title (footer and browser tab)", "date": "Month Year", "author": "Name or team",
-    "style": "optional layout style: a file name in styles/, e.g. editorial | suizo | minimal",
-    "theme": "classic | marino | ocean | esmeralda | violeta | carmin | masilla",
+    "style": "optional layout style: a file name in styles/, e.g. editorial | suizo | minimal (omit for the default look)",
+    "theme": "classic | marino | ocean | esmeralda | violeta | carmin | masilla (omit it to keep the palette of the chosen style)",
     "mode": "light | dark (optional: default mode of every light slide; T toggles)",
     "transition": "slide | fade | zoom",
     "stagger": "false = the content of every slide appears at once (true or omitted: one element after another); a slide's own stagger wins",
@@ -32,6 +32,10 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 ```
 
 **Writing rules (apply to every type)**: titles ≤ 8 words, text blocks ≤ 40 words, sentence case. Numeric values carry their unit inside the string (`"+15%"`, `"2.4M"`, `"120M€"`, `"≈27M"`) because the engine animates them counting up from zero. Icons are [Phosphor](https://phosphoricons.com) names with or without the `ph-` prefix (`"ph-rocket-launch"`). Images are absolute `https://` URLs (Unsplash `https://images.unsplash.com/photo-…` or `https://placehold.co/…`) or the author's own files under `assets/<deck>/`, relative to `index.html` (the validator checks they exist); a failing image is replaced by a placeholder automatically. Colors by keyword: `orange` (brand), `navy` (ink), `blue` (secondary), plus `amber`, `sky`, `gray` in charts.
+
+**Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
+
+**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `label` of each `checklist` item, `labels` of `scorecard`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
 
 **Default modes**: `cover`, `section`, `closing` → dark · `statement` → orange · `hero`, `quote`, `big-number`, `animation` → dark · everything else → light.
 
@@ -71,7 +75,7 @@ Items may also be plain strings.
 
 ### `statement` — one big sentence on the brand color
 ```json
-{"type":"statement","kicker":"…","text":"Make banking so *simple* that people stop *noticing* it.","source":"Optional attribution"}
+{"type":"statement","kicker":"…","text":"Make banking so *simple* that people stop *noticing* it.","source":"Optional attribution (`author` also works)"}
 ```
 Wrap words in `*asterisks*` to emphasize them.
 
@@ -79,6 +83,7 @@ Wrap words in `*asterisks*` to emphasize them.
 ```json
 {"type":"big-number","kicker":"…","value":"2.4M","label":"new customers","desc":"One or two sentences of context.","image":"https://… (optional faded background)"}
 ```
+Without `kicker`, an optional `title` is shown in its place.
 
 ### `quote` — highlighted quotation
 ```json
@@ -187,7 +192,7 @@ Every row must have as many cells as `headers`. `highlight` is an optional colum
  {"type":"doughnut","title":"…","labels":["A","B","C"],"data":[50,30,20],"center":{"value":"100%","label":"Total"}}
 ]}
 ```
-Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every dataset's `data` length must equal `labels` length. Doughnut/pie take a flat `data` array (and optional `colors`).
+Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every dataset's `data` length must equal `labels` length. Doughnut/pie take a flat `data` array, and optionally `colors` (one keyword per slice) and `legend` (`"right"` by default, `"bottom"`, `"top"`, `"left"`). `center` is only for `doughnut`. `data` holds plain numbers, without units.
 
 ## Processes, time and structure
 
@@ -211,7 +216,7 @@ Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every da
 {"type":"gantt","title":"…","subtitle":"…","periods":["Q1","Q2","Q3","Q4"],"today":2.4,
  "rows":[{"label":"Cloud migration","note":"Platform","start":0,"end":1,"color":"orange","text":"60% done"}]}
 ```
-A row may use `"span"` instead of `"end"`.
+A row may use `"span"` instead of `"end"`. `"todayLabel"` changes the marker text (default `Hoy`).
 
 ### `pyramid` — hierarchy (2–5 levels, top to bottom)
 ```json
@@ -234,6 +239,7 @@ A row may use `"span"` instead of `"end"`.
 ```json
 {"type":"team","title":"…","subtitle":"…","members":[{"name":"…","role":"…","image":"https://…","desc":"…"}]}
 ```
+`name`, `role` and `image` are required for each member.
 
 ### `image-text` — image beside text
 ```json
@@ -282,7 +288,7 @@ Use text names or generic icons; never fabricate real third-party logos.
 
 ### `aside` — main content + labelled side column (template-style brief)
 ```json
-{"type":"aside","kicker":"…","title":"…","text":"Lead paragraph (optional)","numbered":false,
+{"type":"aside","kicker":"…","title":"…","subtitle":"…","text":"Lead paragraph (optional)","numbered":false,
  "items":[{"icon":"ph-check-circle","title":"…","text":"…"}],
  "card":{"title":"LABEL","text":"Highlighted box under the list (optional)"},
  "side":[{"label":"LABEL","value":"2 min","text":"…"},{"label":"LABEL","items":["…","…"]}]}
@@ -291,14 +297,14 @@ Main column needs `text`, `items` (≤ 8; strings allowed; two columns above 4 w
 
 ### `figure` — 1–3 whole images (plans, schematics, screenshots, own photos) + numbered annotations
 ```json
-{"type":"figure","title":"…","images":[{"image":"assets/deck/plan.jpg","caption":"…","span":2,"bg":"dark","fit":"cover"}],
+{"type":"figure","title":"…","subtitle":"…","images":[{"image":"assets/deck/plan.jpg","caption":"…","span":2,"bg":"dark","fit":"cover"}],
  "source":"Own work · scale 1:1","points":[{"title":"…","text":"…","icon":"ph-lightning (optional; numbers otherwise)"}]}
 ```
 Images are shown whole (`object-fit: contain`) on a white frame; `bg:"dark"` uses a panel frame for photos, `fit:"cover"` fills the frame. `span` weights the width of each image. `points` (≤ 5) form a side column. A single `"image"` + `"caption"` also works.
 
 ### `scorecard` — objectives vs results with status and evidence (≤ 10)
 ```json
-{"type":"scorecard","title":"…","items":[{"title":"Stable flight","status":"done | partial | fail | na","evidence":"…","label":"optional custom pill"}],
+{"type":"scorecard","title":"…","subtitle":"…","items":[{"title":"Stable flight","status":"done | partial | fail | na","evidence":"…","label":"optional custom pill"}],
  "labels":{"done":"Conseguido","partial":"Parcial","fail":"No conseguido","na":"No evaluado"}}
 ```
 Shows a tally per status and a stacked bar; more than 5 items flow in two columns (top to bottom). Default labels are Spanish; override them with `labels`.

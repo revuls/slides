@@ -57,7 +57,7 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 4. **Static/print**: verify the overview thumbnail and print preview.
 5. **Validator**: add the type to `scripts/validate-deck.mjs` (`R` table, plus a `custom` function for cross-field rules).
 6. **Docs**: add the type to `.agents/skills/create-presentation/references/slide-types.md` and the selection table in the `create-presentation` skill; update `README.md` counts; update `prompt.md` (Spanish chat prompt) only if asked.
-7. **Editor**: add the type's form and a `sample` to `editor/schema.js` (`npm run check:editor` checks it against the validator).
+7. **Editor**: add the type's form and a `sample` to `editor/schema.js` (`npm run check:editor` checks it against the validator), and to the hand-written Spanish `prompt.md` (the same command fails if a prompt misses a type, field or style).
 8. **Demo**: add an example slide to a deck in `data/` (or a new one) and, if useful, to `defaultJSON`.
 9. **Test**: `npm run validate`; `npm run serve`; `await Slides.audit()`; overview (`G`), dark mode (`T`), every theme (`C`), a narrow window and a phone-landscape viewport (812×375), PDF export.
 10. Regenerate agent files if you touched `.agents/` (`npm run sync`), then `npm run check`.

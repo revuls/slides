@@ -14,7 +14,7 @@ npm run export:pdf -- data/<deck>.json  # PDF via headless Chrome, no print dial
 npm run validate           # validate every data/*.json   (node scripts/validate-deck.mjs [file…] [--json] [--strict])
 npm run sync               # regenerate agent files from .agents/ (Claude, Copilot, Codex) + prompt files + styles/index.js
 npm run check              # verify .agents/ sources are valid and generated files are in sync
-npm run check:editor       # verify editor/schema.js covers every slide type with the validator's rules
+npm run check:editor       # verify editor/schema.js and the chat prompts cover every slide type
 npm test                   # check + check:editor + validate
 ```
 Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `{ ok, issues[] }` (render errors, overflow, broken images, animation errors).
@@ -34,7 +34,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 | `.agents/skills/` | **Skills** (Agent Skills standard): the knowledge. Source of truth. |
 | `.agents/agents/` | **Agents** (neutral definitions): the roles. Source of truth. |
 | `.claude/`, `.github/agents/`, `.codex/agents/` | Generated per-tool agent files (+ `.claude/skills` symlink). **Do not edit.** |
-| `prompt.md` / `prompt.en.md` / `prompt-animations.en.md` | Paste-into-any-chat prompts (Spanish original, may lag / generated English without animations / generated English with animation rules). The app's *Copiar prompt* button serves `prompt.en.md`. |
+| `prompt.md` / `prompt.en.md` / `prompt-animations.en.md` | Paste-into-any-chat prompts (Spanish, hand-written / generated English without animations / generated English with animation rules). The app's *Copiar prompt* button serves `prompt.en.md`. |
 
 ## Skills (load the one that matches the task)
 
