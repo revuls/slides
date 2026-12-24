@@ -1272,7 +1272,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const strip = h => String(h ?? '').replace(/<[^>]+>/g, '');
 const rt = t => String(t ?? '').replace(/\n/g, '<br>');
 const pad = n => String(n).padStart(2, '0');
-const FB = t => `this.onerror=null;this.src='https://placehold.co/1200x800/151515/FFFFFF?text=${t}'`;
+const FB = t => `this.onerror=null;this.dataset.failed=this.getAttribute('src');this.src='https://placehold.co/1200x800/151515/FFFFFF?text=${t}'`;
 
 const ic = (name, w = '') => {
   const n = !name ? 'ph-circle' : (String(name).startsWith('ph-') ? name : 'ph-' + name);
@@ -1566,10 +1566,10 @@ const TYPES = {
         ${k.desc ? `<p class="pdesc">${rt(k.desc)}</p>` : ''}<ul>${(k.features || []).map(f => `<li>${ic('check-circle', 'fill')}<span>${f}</span></li>`).join('')}</ul></div>`)).join('')}</div></div>`; } },
 
   checklist: { render: (s) => {
-    const it = (s.items || []).slice(0, 8), st = { done: ['check-circle', 'Hecho'], progress: ['circle-notch', 'En curso'], todo: ['circle', 'Pendiente'] };
+    const it = (s.items || []).slice(0, 8), L = s.labels || {}, st = { done: ['check-circle', L.done || 'Hecho'], progress: ['circle-notch', L.progress || 'En curso'], todo: ['circle', L.todo || 'Pendiente'] };
     const done = it.filter(k => k.status === 'done').length, pct = it.length ? Math.round(done / it.length * 100) : 0;
     return `<div class="inner">${hd(s)}<div class="body clb">
-      <div class="cl-sum" data-a="up"><span>${done} de ${it.length} completadas</span><div class="b-track"><div class="b-fill" style="--w:${pct}%"></div></div><b>${pct}%</b></div>
+      <div class="cl-sum" data-a="up"><span>${String(L.summary || '{done} de {total} completadas').replaceAll('{done}', done).replaceAll('{total}', it.length)}</span><div class="b-track"><div class="b-fill" style="--w:${pct}%"></div></div><b>${pct}%</b></div>
       <ul class="cl-list ${it.length > 4 ? 'two' : ''}">${it.map(k => { const [i, l] = st[k.status] || st.todo;
         return `<li data-a="up" class="${st[k.status] ? k.status : 'todo'}"><span class="cl-ic">${ic(i, k.status === 'done' ? 'fill' : 'bold')}</span><div><h4>${k.text || k.title}</h4>${k.owner || k.date ? `<small>${[k.owner, k.date].filter(Boolean).join(' · ')}</small>` : ''}</div><em>${k.label || l}</em></li>`; }).join('')}</ul>
     </div></div>`; } },
@@ -2828,7 +2828,7 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
     }
     const b = G.deck.slides[i]?.build;
     if (Array.isArray(b)) { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
-    $$('img', el).forEach(im => { if (im.complete && /placehold\.co/.test(im.currentSrc || im.src) && !/placehold\.co/.test(G.deck.slides[i]?.image || '')) add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + (G.deck.slides[i]?.image || '(see slide)')); });
+    $$('img[data-failed]', el).forEach(im => add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + im.dataset.failed));   // set by FB()
   });
   for (const [i, sl] of G.deck.slides.entries()) if (sl?.type === 'embed' && SAFE_EMBED.test(String(sl.src || '')) && !G.untrusted) {
     const ok = window.SLIDES_PAGES?.[sl.src.split('#')[0]] != null || await fetch(String(sl.src).split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);

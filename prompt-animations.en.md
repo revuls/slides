@@ -61,7 +61,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 
 **Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
 
-**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `label` of each `checklist` item, `labels` of `scorecard`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
+**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist` and `scorecard`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
 
 **Default modes**: `cover`, `section`, `closing` → dark · `statement` → orange · `hero`, `quote`, `big-number`, `animation` → dark · everything else → light.
 
@@ -172,9 +172,10 @@ A quadrant may use `"text"` instead of `"items"`.
 
 ### `checklist` — task list with status (≤ 8; two columns above 4)
 ```json
-{"type":"checklist","title":"…","subtitle":"…","items":[{"text":"…","status":"done | progress | todo","owner":"…","date":"…","label":"optional custom pill"}]}
+{"type":"checklist","title":"…","subtitle":"…","items":[{"text":"…","status":"done | progress | todo","owner":"…","date":"…","label":"optional custom pill"}],
+ "labels":{"done":"Hecho","progress":"En curso","todo":"Pendiente","summary":"{done} de {total} completadas"}}
 ```
-Shows "N de M completadas" with a progress bar computed from the `done` items. `title` is accepted instead of `text`. Default pills are Spanish (`Hecho`, `En curso`, `Pendiente`); override one with `label`.
+Shows a summary line and a progress bar computed from the `done` items. `title` is accepted instead of `text`. Default texts are Spanish; override them with `labels` (`{done}` and `{total}` become the numbers, e.g. `"{done} of {total} completed"`), or one pill with `label`.
 
 ## Numbers and data
 

@@ -42,7 +42,7 @@ CAMPOS OPCIONALES VÁLIDOS EN CUALQUIER SLIDE:
 - "chrome": false (oculta logo, pie y número de página)
 - "hidden": true (el slide se conserva pero no se presenta ni se exporta)
 
-ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "label" en cada punto de checklist, "labels" en scorecard, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
+ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "labels" en checklist y scorecard, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
 
 TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
@@ -155,7 +155,9 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 {"type": "plans", "title": "...", "subtitle": "...", "plans": [ {"name": "...", "price": "9€", "period": "/mes", "desc": "...", "highlight": true, "tag": "Recomendado", "features": ["...", "..."]} ]}
 
 33. LISTA DE ESTADO / CHECKLIST (máx 8; "status": "done" | "progress" | "todo"):
-{"type": "checklist", "title": "...", "subtitle": "...", "items": [ {"text": "...", "owner": "...", "date": "...", "status": "done", "label": "Texto del estado (opcional)"} ]}
+{"type": "checklist", "title": "...", "subtitle": "...", "items": [ {"text": "...", "owner": "...", "date": "...", "status": "done", "label": "Texto del estado (opcional)"} ],
+ "labels": {"done": "Hecho", "progress": "En curso", "todo": "Pendiente", "summary": "{done} de {total} completadas"}}
+("labels" es opcional; {done} y {total} se cambian por los números)
 
 34. TESTIMONIOS (máx 3; "rating" 1-5 opcional):
 {"type": "testimonials", "title": "...", "subtitle": "...", "items": [ {"text": "...", "author": "...", "role": "...", "rating": 5, "image": "URL (opcional)"} ]}
