@@ -65,12 +65,15 @@ With `npm run serve` and no `?src=` you get **your decks**: every file in `data/
 | `S` | Cycle presentation styles (the palette button opens the gallery) |
 | `C` | Cycle color themes |
 | `N` | Speaker notes |
+| `P` | Presenter view in a second window |
 | `M` | Mute / unmute animation sound (remembered in this browser) |
 | `?` | Shortcut help · `Esc` closes panels |
 
 The control dock stays out of the way while you navigate: move the mouse to the bottom edge to reveal it (Load JSON, PDF, themes, full screen…).
 
 **On a phone**: use landscape. Swipe or tap the left/right quarter of the slide to change slide, and the ≡ button at the top opens the menu (overview, themes, paste JSON, share link…). The slide fills the screen (no frame, notch-safe); in portrait a banner suggests rotating, since a 1920×1080 canvas is too small to read in portrait. On iPhone, *Share → Add to Home Screen* gives a full-screen app (Safari has no Fullscreen API). Heavy effects (glass blur) are turned off on touch devices.
+
+**Presenter view** (`P`, or its button in the dock): a second window with the slide on screen, what the next click brings, your notes (adjustable text size), the elapsed time and the clock. Move with the keyboard, a clicker or the buttons from either window. Put the deck on the projector and press `F` there; keep the other window on your screen. The browser must allow pop-ups for the page. Not available on phones or in a deck exported to one HTML file.
 
 **Style gallery** (palette button in the dock, or *Presentación → Estilo y colores* in the editor): every style drawn with the slide you are at, with its colors. *Solo probar* changes only what you see; *Usar en esta presentación* writes `meta.style` and `meta.theme` to the deck's file (with `npm run serve`). Links and exports always carry the style, colors and mode you are viewing.
 

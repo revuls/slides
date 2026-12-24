@@ -22,7 +22,7 @@ The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). Ex
 | `4. ESTADO + RENDER` | `THEMES`, global state `G`, styles (`registerStyle`, `loadStyle`, `applyStyle`, `G.types`), `slideHTML()`, `fitSlide()` (auto-shrink), `buildPresentation()` (loads the style, may be async) and `renderDeck()`. |
 | `5–6b` | Counters, particles (`FX`), full-screen animations (`Anim`, `registerAnimation`). |
 | `editor/` (separate files) | Visual editor, loaded on demand by `openEditor()`; shares the engine's globals. Edits `G.source` (never the sanitized `G.deck`), re-renders one slide with `refreshSlide(i)`, and saves through the API in `scripts/serve.mjs`. Any new field in a renderer needs a form field in `editor/schema.js`. |
-| `ui/` (separate files) | `openUI(name)` loads `ui.js` + `ui.css` and then `gallery.js`, `home.js` or `export-html.js`. Miniatures are this same page in an iframe (`?preview`), which draws the slide posted to it; only a same-origin parent is trusted. |
+| `ui/` (separate files) | `openUI(name)` loads `ui.js` + `ui.css` and then `gallery.js`, `home.js`, `presenter.js` or `export-html.js`. Miniatures are this same page in an iframe (`?preview`), which draws the slide posted to it; only a same-origin parent is trusted. |
 | `7. GRÁFICOS` | Chart.js wrappers (palette read from CSS variables). |
 | `8. NAVEGACIÓN`, `9. CARGA DE JSON`, `10. INICIO`, `11. AUDITORÍA` | Navigation, overview, shortcuts, loading (file/drag-drop/paste/`#d=` link/`?src=`), trust model + `SAFE_SRC`/`SAFE_EMBED` + `sanitizeDeck()`, share links, `Slides.audit()`. |
 
@@ -39,6 +39,7 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 - **Chart.js loads `async`** so the first paint never waits for the CDN: `makeChart()` returns `null` until it arrives and `window.__chartReady` then mounts the charts. Anything new that needs `Chart` must tolerate it being undefined.
 - **App UI is keyboard-operable**: dock buttons get their `aria-label` from `data-tip`, controls show a `:focus-visible` ring, and Space/Enter on a focused control must not also change slide (see the `keydown` handler).
 - **Hidden slides** (`slide.hidden`): move with `beside(±1)`, number with `G.num[i]` / `G.shown` (what `chrome` gets as `c.i` / `c.total`), never with the raw index.
+- **Presenter view** (`ui/presenter.js`): built and driven from this page, in a window opened by `openPresenter()`. It follows the deck through `G.onMove`, called by `setStep()`, `setTheme()` and `toggleTheme()`: anything else that changes what is on screen must call it too.
 - **Single-file export** (`ui/export-html.js`) rewrites `index.html`: every external stylesheet or script tag must stay in the form it recognizes, and engine code that loads a file at run time must first look for its embedded copy (`ownFile()`, `animReg`, `SLIDES_PAGES`). After touching either, export a deck and open it offline.
 - **Chart.js** canvases are sized in layout pixels (not CSS-scaled) and re-created when the stage scale changes.
 - Colors only via tokens (`var(--brand)`, `var(--ink)`, `rgba(var(--brand-rgb), .2)`); text on `--brand` is white.

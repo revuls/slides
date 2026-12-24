@@ -25,7 +25,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 |---|---|
 | `index.html` | The engine. Section banners map the code (themes, stage, TYPES, `Anim`, charts, navigation, `Slides.audit`). |
 | `editor/` | Visual editor, loaded on demand (`E` key, pencil in the dock, `?edit`): `schema.js` (form of each slide type), `editor.js`, `editor.css`. |
-| `ui/` | Screens loaded on demand by `openUI()`: `gallery.js` (style and colors), `home.js` (list of decks), `export-html.js` (single-file export), `ui.js` (shared: dialog, live miniatures), `ui.css`. |
+| `ui/` | Screens loaded on demand by `openUI()`: `gallery.js` (style and colors), `home.js` (list of decks), `presenter.js` (presenter view in a second window), `export-html.js` (single-file export), `ui.js` (shared: dialog, live miniatures), `ui.css`. |
 | `data/*.json` | Decks (`meta` + `slides`). `data/plantilla-animacion.json` is a starter. |
 | `embeds/<folder>/` | Local HTML pages shown by `embed` slides (sandboxed iframe). `embeds/ejemplo/` is a sample; `data/demo-embed.json` uses it. |
 | `animations/*.js` | Full-screen animations, each wrapped in `registerAnimation(function (api) { … })`. `_plantilla.js` is the template. |

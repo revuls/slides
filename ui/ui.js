@@ -1,4 +1,4 @@
-/* ui.js — shared pieces of the on-demand screens in ui/ (style gallery, home, HTML export) and of the editor's version history.
+/* ui.js — shared pieces of the on-demand screens in ui/ (style gallery, home, presenter view, HTML export) and of the editor's version history.
    Loaded by loadUI() in index.html; it uses the engine's globals (G, THEMES, loadStyle…). Class prefix: "ui-". */
 window.UI = (function () {
   const el = (tag, attrs = {}, ...kids) => {
@@ -26,11 +26,13 @@ window.UI = (function () {
 
   /* A live miniature: this same page in an iframe (?preview), which draws the slide it is sent. Each one has its own style and theme. */
   const ready = new WeakMap();
-  addEventListener('message', e => { if (e.data?.slidesPreviewReady) ready.get(e.source)?.(); });
-  function preview(cls = '') {
+  const hear = e => { if (e.data?.slidesPreviewReady) ready.get(e.source)?.(); };
+  addEventListener('message', hear);
+  // post: how to send, for a miniature that lives in another window (presenter.js)
+  function preview(cls = '', post = (win, m, origin) => win.postMessage(m, origin)) {
     const f = el('iframe', { class: 'ui-frame', tabIndex: -1, 'aria-hidden': 'true' }), box = el('div', { class: 'ui-prev ' + cls }, f);
     let on = false, last = null;
-    const send = () => { if (on && last) f.contentWindow.postMessage({ slidesPreview: last }, location.protocol === 'file:' ? '*' : location.origin); };
+    const send = () => { if (on && last) post(f.contentWindow, { slidesPreview: last }, location.protocol === 'file:' ? '*' : location.origin); };
     const start = () => { if (f.src) return; f.addEventListener('load', () => { ready.set(f.contentWindow, () => { on = true; send(); }); }, { once: true }); f.src = location.pathname + '?preview'; };
     // the frame says "ready" from its own load event, just before ours: register as soon as its window exists
     const show = msg => { last = msg; if (!f.src) { start(); if (f.contentWindow) ready.set(f.contentWindow, () => { on = true; send(); }); } send(); };
@@ -49,5 +51,5 @@ window.UI = (function () {
   };
   const sendDeck = (method, query, deck) => api('deck?' + new URLSearchParams(query), { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(deck, null, 2) + '\n' });
 
-  return { el, icon, button, dialog, preview, lazy, api, sendDeck };
+  return { el, icon, button, dialog, preview, hear, lazy, api, sendDeck };
 })();

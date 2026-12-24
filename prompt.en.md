@@ -32,7 +32,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 
 | Field | Meaning |
 |---|---|
-| `notes` | Speaker notes (shown with the `N` key). |
+| `notes` | Speaker notes (shown with the `N` key and in the presenter view, `P`). |
 | `kicker` | Short label above the title (slides with a header, `cover`, `hero`, `section`). |
 | `theme` | Slide mode: `"light"`, `"dark"` or `"orange"` (filled with the deck's brand color). Each type has a default (see *Default modes*). |
 | `chrome` | `false` hides the logo, footer and page number. |

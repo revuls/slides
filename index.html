@@ -178,6 +178,7 @@ body.fs #stage{border-radius:0;box-shadow:none}
 }
 .slide.is-active:not(.enter) [data-b]{transition-delay:calc(var(--bd,0)*1ms)}
 .slide.static [data-a],.slide.static *{transition:none!important;animation:none!important}
+.slide.static.steps [data-b]:not(.b-on){opacity:0}   /* presenter view: a still slide at a given click */
 
 /* word-by-word title reveal */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
@@ -897,7 +898,9 @@ body.compact #bg{display:none}
   #dock button[data-tip]::after{display:none}
   .slide *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
+@media (max-width:1060px){ #dock{gap:2px} #dock button{width:42px} #dock .sep{margin:0 3px} }
 @media (max-width:900px),(pointer:coarse){
+  #dock button[data-act=presenter]{display:none}
   #dock{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;bottom:max(10px,env(safe-area-inset-bottom));padding:6px 8px;border-radius:18px}
   #dock::-webkit-scrollbar{display:none}
   #dock button{flex:none;width:42px;height:42px;font-size:21px}
@@ -933,7 +936,7 @@ body.preview #stage{border-radius:0;box-shadow:none;animation:none}
 body.home :is(#viewport,#dock,#fab,#rotate,#notes){display:none!important}
 body:not(.has-api) #dock [data-act=home]{display:none}
 /* a deck exported to one file (ui/export-html.js) has no editor, gallery or other files beside it */
-html[data-export] #dock :is([data-act=home],[data-act=edit],[data-act=palette],[data-act=load],[data-act=paste],[data-act=share],[data-act=html]){display:none}
+html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit],[data-act=palette],[data-act=load],[data-act=paste],[data-act=share],[data-act=html]){display:none}
 
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -988,6 +991,7 @@ html[data-export] #dock :is([data-act=home],[data-act=edit],[data-act=palette],[
   <button data-act="edit" data-tip="Editar (E)"><i class="ph ph-pencil-simple"></i></button>
   <button data-act="overview" data-tip="Vista general (G)"><i class="ph ph-squares-four"></i></button>
   <button data-act="notes" data-tip="Notas (N)"><i class="ph ph-note-pencil"></i></button>
+  <button data-act="presenter" data-tip="Vista de presentador (P)"><i class="ph ph-presentation-chart"></i></button>
   <button data-act="palette" data-tip="Estilo y colores"><i class="ph ph-palette"></i></button>
   <button data-act="theme" data-tip="Modo oscuro (T)"><i class="ph ph-moon-stars"></i></button>
   <button data-act="fs" data-tip="Pantalla completa (F)"><i class="ph ph-corners-out"></i></button>
@@ -1023,6 +1027,7 @@ html[data-export] #dock :is([data-act=home],[data-act=edit],[data-act=palette],[
     <dt><kbd>C</kbd></dt><dd>Cambiar tema de color</dd>
     <dt><kbd>T</kbd></dt><dd>Alternar modo oscuro</dd>
     <dt><kbd>N</kbd></dt><dd>Mostrar notas del orador</dd>
+    <dt><kbd>P</kbd></dt><dd>Vista de presentador en otra ventana: notas, siguiente slide y tiempo</dd>
     <dt><kbd>M</kbd></dt><dd>Activar / silenciar el sonido de las animaciones</dd>
     <dt><kbd>Ctrl/⌘</kbd><kbd>V</kbd></dt><dd>Pegar un JSON y abrirlo</dd>
     <dt><kbd>L</kbd></dt><dd>Copiar enlace para compartir la presentación</dd>
@@ -1785,7 +1790,7 @@ const THEMES = {
   carmin:    { label: 'Carmín',    a: '#D81B4A', b: '#1C0B12' },
   masilla:   { label: 'Masilla',   a: '#256F82', b: '#0A0A0A' }
 };
-const G = { hid: [], num: [], shown: 0, at: null, exported: false, theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, step: 0, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
+const G = { hid: [], num: [], shown: 0, at: null, exported: false, theme: 'classic', style: null, styleId: 'default', onMove: null, styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, step: 0, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
 
 const baseDecor = () => '<div class="blob"></div><div class="orb o1"></div><div class="orb o2"></div>';
 const baseChrome = (s, c) => `${c.logo ? `<div class="logo">${c.logo}</div>` : ''}${c.nofoot ? '' : `<div class="foot"><span>${c.deckTitle}</span>${c.meta.date ? `<s></s><span>${c.meta.date}</span>` : ''}</div><div class="pg"><b>${pad(c.i + 1)}</b> / ${pad(c.total)}</div>`}`;
@@ -1979,7 +1984,7 @@ function setStep(n, k) {
   k = Math.max(0, Math.min(st.length, k));
   const was = n === G.cur ? G.step : 0;
   st.forEach((g, i) => g.forEach(x => x.classList.toggle('b-on', i < k)));
-  if (n === G.cur) G.step = k;
+  if (n === G.cur) { G.step = k; G.onMove?.(); }
   if (n === G.cur && k > was && el.classList.contains('is-active')) st.slice(was, k).flat().forEach(x => runCounters(x, n, 150));
 }
 const frameOn = f => { const page = window.SLIDES_PAGES?.[f.dataset.src.split('#')[0]]; if (page != null) f.srcdoc = page; else f.src = f.dataset.src; };
@@ -2464,7 +2469,7 @@ $('#overview').addEventListener('click', e => { if (e.target.id === 'overview') 
 /* ---------- acciones ---------- */
 function setTheme(name, quiet) {
   if (!THEMES[name]) name = THEMES[G.style?.theme] ? G.style.theme : 'classic';
-  G.theme = name; document.documentElement.dataset.theme = name;
+  G.theme = name; document.documentElement.dataset.theme = name; G.onMove?.();
   if (!quiet && G.els.length) { G.fx.get(G.cur)?.stop(); G.fx.get(G.cur)?.start(); G.anims.get(G.cur)?.start(); resetCharts(false); }
   if (!quiet) toast('Tema: ' + THEMES[name].label);
 }
@@ -2474,7 +2479,7 @@ function toggleTheme() {
   G.els.forEach(el => el.classList.toggle('dark', el.dataset.mode === 'dark' || (G.forceDark && el.dataset.mode === 'light')));
   $('#dock [data-act=theme]').classList.toggle('on', G.forceDark);
   $('#dock [data-act=theme] i').className = 'ph ' + (G.forceDark ? 'ph-sun' : 'ph-moon-stars');
-  resetCharts(true); G.anims.get(G.cur)?.start();
+  resetCharts(true); G.anims.get(G.cur)?.start(); G.onMove?.();
 }
 function toggleFS() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
 document.addEventListener('fullscreenchange', () => {
@@ -2516,7 +2521,7 @@ addEventListener('afterprint', printDone);
 $('#dock').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   ({ prev, next, edit: openEditor, overview: () => document.body.classList.contains('ov') ? closeOverview() : openOverview(),
-     home: goHome, palette: () => openUI('gallery'), html: () => openUI('exportHTML'), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
+     home: goHome, presenter: openPresenter, palette: () => openUI('gallery'), html: () => openUI('exportHTML'), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
      load: () => $('#file').click(), paste: openPaste, share: copyLink, print: doPrint, help: () => document.body.classList.add('help') })[b.dataset.act]?.();
 });
 $('#help').addEventListener('click', () => document.body.classList.remove('help'));
@@ -2543,6 +2548,7 @@ addEventListener('keydown', e => {
     case 't': case 'T': toggleTheme(); break;
     case 'm': case 'M': toggleSound(); break;
     case 'n': case 'N': document.body.classList.toggle('notes'); $('#dock [data-act=notes]').classList.toggle('on'); break;
+    case 'p': case 'P': if (!G.exported) openPresenter(); break;
     case '?': case 'h': case 'H': document.body.classList.toggle('help'); break;
     case 'Escape': if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
   }
@@ -2743,7 +2749,7 @@ addEventListener('drop', e => { e.preventDefault(); dragN = 0; document.body.cla
 const addScript = src => new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); });
 const addCSS = href => new Promise((ok, ko) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = () => ko(new Error(href)); document.head.appendChild(l); });
 // ui/: gallery of styles, home and HTML export, each in its own file and loaded the first time it is used
-const UI_FILES = { gallery: 'ui/gallery.js', home: 'ui/home.js', exportHTML: 'ui/export-html.js' };
+const UI_FILES = { gallery: 'ui/gallery.js', home: 'ui/home.js', exportHTML: 'ui/export-html.js', presenter: 'ui/presenter.js' };
 const uiLoads = {};
 const once = (key, fn) => uiLoads[key] || (uiLoads[key] = fn().catch(e => { delete uiLoads[key]; throw e; }));
 const loadUI = () => once('base', () => Promise.all([addCSS('ui/ui.css'), addScript('ui/ui.js')]));
@@ -2751,6 +2757,12 @@ async function openUI(name, ...args) {
   try { await loadUI(); await once(name, () => addScript(UI_FILES[name])); }
   catch (e) { console.error(e); toast('No se pudo cargar ' + e.message, true); return; }
   return window.UI[name](...args);
+}
+// The window opens here, inside the click or key press: after loading a file the browser would block it
+function openPresenter() {
+  const w = window.open('', 'slides-presenter', 'popup,width=1180,height=760');
+  if (!w) return toast('El navegador ha bloqueado la ventana de presentador: permite las ventanas emergentes de esta página', true);
+  return openUI('presenter', w).then(() => { if (!window.UI?.presenter) w.close(); });
 }
 function goHome() { location.href = location.pathname; }
 
@@ -2774,7 +2786,7 @@ if (PREVIEW) {
     const untrusted = m.untrusted || e.origin !== location.origin;
     G.at = m.at || null;
     await buildPresentation(m.deck, { untrusted, animOK: !untrusted, slide: m.slide || 0 });
-    G.els.forEach((el, i) => setStep(i, Infinity));
+    G.els.forEach((el, i) => { setStep(i, m.step ?? Infinity); el.classList.toggle('steps', m.step != null); });
     if (m.still) { G.els.forEach(el => { el.classList.add('static'); settleCounters(el); }); G.fx.forEach(f => f.stop()); G.anims.get(G.cur)?.start({ static: true }); }
   });
 }
@@ -2842,7 +2854,7 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
   if (animations) Slides.go(prev >= 0 ? prev : 0);
   return { ok: !issues.some(x => x.severity === 'error'), slides: G.els.length, theme: G.theme, style: G.styleId, issues };
 }
-window.Slides = { load: (deck, opts) => buildPresentation(deck, { srcPath: '', ...opts }), edit: openEditor, gallery: () => openUI('gallery'), exportHTML: o => openUI('exportHTML', o), go, next, prev, audit: auditDeck, setStyle, styles: () => styleList().map(x => x.id) };
+window.Slides = { load: (deck, opts) => buildPresentation(deck, { srcPath: '', ...opts }), edit: openEditor, gallery: () => openUI('gallery'), presenter: openPresenter, exportHTML: o => openUI('exportHTML', o), go, next, prev, audit: auditDeck, setStyle, styles: () => styleList().map(x => x.id) };
 </script>
 </body>
 </html>
