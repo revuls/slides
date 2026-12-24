@@ -25,6 +25,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 |---|---|
 | `index.html` | The engine. Section banners map the code (themes, stage, TYPES, `Anim`, charts, navigation, `Slides.audit`). |
 | `editor/` | Visual editor, loaded on demand (`E` key, pencil in the dock, `?edit`): `schema.js` (form of each slide type), `editor.js`, `editor.css`. |
+| `ui/` | Screens loaded on demand by `openUI()`: `gallery.js` (style and colors), `home.js` (list of decks), `export-html.js` (single-file export), `ui.js` (shared: dialog, live miniatures), `ui.css`. |
 | `data/*.json` | Decks (`meta` + `slides`). `data/plantilla-animacion.json` is a starter. |
 | `embeds/<folder>/` | Local HTML pages shown by `embed` slides (sandboxed iframe). `embeds/ejemplo/` is a sample; `data/demo-embed.json` uses it. |
 | `animations/*.js` | Full-screen animations, each wrapped in `registerAnimation(function (api) { … })`. `_plantilla.js` is the template. |
@@ -69,7 +70,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 - **Style vs theme**: a new look goes in `styles/<id>.js` (see `create-style`), never in `index.html`. Replace built-in slide types rather than adding style-only ones, so decks keep working in every style. Decks choose a style by id only: do not let deck data load a style from a URL.
 - **Colors** come from theme tokens (`var(--brand)`…) in CSS and `api.colors` in animations; never hard-code a palette.
 - **No new dependencies** (the engine uses Chart.js, Phosphor Icons and Google Fonts from CDNs). A 3D library was evaluated and removed: do not re-add it without a clear need.
-- **Editor saves**: `scripts/serve.mjs` writes only existing `data/*.json` decks and images under `assets/<deck>/`, only for requests from this machine (loopback peer, loopback `Host`, same `Origin`). Do not widen this, and do not let an untrusted deck reach it: `sanitizeDeck()` output must never be saved.
+- **Editor saves**: `scripts/serve.mjs` writes only `data/*.json` decks (saving an existing one, or creating one that never overwrites a file) and images under `assets/<deck>/`, only for requests from this machine (loopback peer, loopback `Host`, same `Origin`). Do not widen this, and do not let an untrusted deck reach it: `sanitizeDeck()` output must never be saved.
 - **Generated files**: edit `.agents/skills/**`, `.agents/agents/*.md` or `scripts/prompt-header.en.md`, then run `npm run sync`. CI fails if they drift.
 - **Git**: do not commit, push or open pull requests unless asked. Never commit secrets.
 - Keep changes small and focused; match the existing style (2-space indent, single quotes in JS).

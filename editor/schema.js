@@ -93,6 +93,7 @@
   // Fields that every slide has, shown together at the end of the form
   const common = [
     select('theme', 'Fondo', [['', 'Automático'], ['light', 'Claro'], ['dark', 'Oscuro'], ['orange', 'Color de marca']]),
+    bool('hidden', 'Ocultar al presentar', { def: false, deck: true, hint: 'Tampoco sale en el PDF ni en el HTML' }),
     bool('chrome', 'Mostrar logo, pie y número', { def: true }),
     select('stagger', 'Al entrar, los elementos aparecen', [['', 'Como el resto del deck'], [false, 'Todos a la vez'], [true, 'Uno tras otro']]),
     bool('fx', 'Partículas de fondo', { def: true, when: (o, T) => !!T?.fx })

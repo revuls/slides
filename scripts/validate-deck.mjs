@@ -123,6 +123,7 @@ export function validateDeck(deck, file) {
     if (!T) return E(i, `Unknown slide type "${s.type}". Known types: ${Object.keys(rules).join(', ')}`);
     if (s.theme && !MODES.includes(s.theme)) E(i, `theme "${s.theme}" must be one of: ${MODES.join(', ')}`);
     if (s.type !== 'animation' && s.type !== 'section' && s.type !== 'cover' && s.type !== 'closing' && !s.notes) { /* notes optional */ }
+    if (s.hidden != null && typeof s.hidden !== 'boolean') E(i, '"hidden" must be true or false (true: the slide is skipped when presenting and exporting)');
     if (s.stagger != null && typeof s.stagger !== 'boolean') E(i, '"stagger" must be true or false (false: all the content appears at once)');
     if (Number.isInteger(s.build)) { if (s.build < 1) E(i, '"build" as a number is how many elements appear per click: use 1 or more'); }
     else if (s.build != null && s.build !== false && s.build !== true) {

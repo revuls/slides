@@ -24,8 +24,8 @@ Opening `index.html` **without a server** (`file://`) also works, with one limit
 | `G` | Overview grid (click a thumbnail to jump) |
 | `F` | Full screen |
 | `T` | Toggle dark mode for all light slides |
-| `S` | Cycle presentation styles (the palette button opens a picker) |
-| `C` | Cycle color themes (same picker) |
+| `S` | Cycle presentation styles (the palette button opens the gallery, which shows each style on the current slide and can save the choice) |
+| `C` | Cycle color themes |
 | `N` | Speaker notes panel |
 | `M` | Mute / unmute animation sound (also a speaker button in the dock; remembered per browser) |
 | `E` | Visual editor (also the pencil in the dock, or `&edit` in the URL). With `npm run serve` and `?src=data/<deck>.json` it autosaves to that file; elsewhere it saves to a chosen file or a download |
@@ -44,7 +44,11 @@ The control dock stays hidden while you navigate; it appears when the mouse appr
 ```bash
 npm run export:pdf -- data/<deck>.json [out.pdf] [--theme=ocean] [--style=editorial]   # default output: next to the deck
 ```
-It serves the repo on a random port and runs headless Chrome/Edge/Chromium against `?src=…&print`, which puts every slide in its final state. Set `CHROME_PATH` if the browser is not found; `--wait=<ms>` raises the virtual-time budget for very large decks. Needs network for fonts/icons. Check the result with `pdfinfo` (pages = slides).
+It serves the repo on a random port and runs headless Chrome/Edge/Chromium against `?src=…&print`, which puts every slide in its final state. Set `CHROME_PATH` if the browser is not found; `--wait=<ms>` raises the virtual-time budget for very large decks. Needs network for fonts/icons. Check the result with `pdfinfo` (pages = slides without `"hidden": true`).
+
+## Export to one HTML file
+
+Dock → *Descargar en un solo HTML*: a single `.html` that works offline with a double click (engine, style, animations, images, fonts, icons and Chart.js inside). Speaker notes and hidden slides are left out unless ticked. From the console or a script: `const { html, missing } = await Slides.exportHTML({ silent: true })`; `missing` lists what still needs the internet. Needs the app open over HTTP.
 
 ## Share / publish (GitHub Pages)
 

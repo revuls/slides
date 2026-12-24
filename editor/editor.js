@@ -23,7 +23,7 @@
   const debounce = (fn, ms) => { let t; const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; d.flush = (...a) => { clearTimeout(t); t = null; fn(...a); }; d.cancel = () => { clearTimeout(t); t = null; }; return d; };
   const typeOf = s => S.types[s?.type];
 
-  const state = { open: false, pick: false, tab: 'slide', raw: false, past: [], future: [], snapshot: '', coalesce: null, coalesceAt: 0, closed: new Set(), issues: [], source: null };
+  const state = { sel: new Set(), anchor: 0, inline: null, open: false, pick: false, tab: 'slide', raw: false, past: [], future: [], snapshot: '', coalesce: null, coalesceAt: 0, closed: new Set(), issues: [], source: null };
   const save = { mode: 'none', hash: '', dirty: false, busy: false, again: false, handle: null, backedUp: false, status: 'saved', animations: [] };
   const refs = {};
   let thumbObserver = null;
@@ -45,13 +45,14 @@
     else livePreview();
   }
   const livePreview = debounce(() => {
-    const i = G.cur; if (!G.source || !slides()[i]) return;
+    const i = G.cur; if (state.inline || !G.source || !slides()[i]) return;   // the text being typed on the slide is that preview: rendering would drop the caret
     G.deck.slides[i] = G.untrusted ? sanitizeDeck(slides()[i]) : slides()[i];
     const node = refreshSlide(i); if (node) node.classList.add('static');
     drawThumb(i); updateSlideNotice(); drawBuild();
   }, 140);
   // Deck text (title, date…) appears on every slide: re-render them all but leave the form, which is being typed in, alone
   const softRebuild = debounce(() => {
+    if (state.inline) return softRebuild();
     renderDeck(G.source, { untrusted: G.untrusted, animOK: G.animOK, share: G.share, slide: G.cur });
     markStatic(); buildRail(); updateCounter(); updateTitle(); drawBuild();
   }, 400);
@@ -70,16 +71,20 @@
     renderDeck(G.source, opts); done();
   }
   const markStatic = () => G.els.forEach(n => { n.classList.add('static'); settleCounters(n); });
-  function goTo(i) {
-    if (i < 0 || i >= slides().length || i === G.cur) return;
+  function goTo(i, keepSel) {
+    if (i < 0 || i >= slides().length) return;
+    endInline(true);
+    if (!keepSel) { state.sel.clear(); state.anchor = i; }
+    if (i === G.cur) return paintSel();
     livePreview.flush();
     go(i, true); G.els[i].classList.add('static');
     state.raw = false;
-    $$('.ve-th', refs.rail).forEach((t, k) => t.classList.toggle('on', k === i));
+    paintSel();
     $$('.ve-th', refs.rail)[i]?.scrollIntoView({ block: 'nearest' });
     updateCounter(); buildPanel(); drawBuild();
   }
   function restore(snap, pushTo) {
+    endInline(true); state.sel.clear();
     pushTo.push(state.snapshot);
     const style = G.source.meta?.style;
     state.snapshot = snap; G.source = JSON.parse(snap); G.json = snap; state.source = G.source; state.coalesce = null;
@@ -96,23 +101,96 @@
     commit('deck');
     setTimeout(() => { const first = $('input[type=text],textarea', refs.form); first?.focus(); first?.select(); }, 60);
   }
-  function duplicateSlide(i = G.cur) { slides().splice(i + 1, 0, clone(slides()[i])); G.cur = i + 1; commit('deck'); }
-  function deleteSlide(i = G.cur) {
-    if (slides().length <= 1) return toast('La presentación necesita al menos un slide', true);
-    slides().splice(i, 1); if (G.cur >= slides().length) G.cur = slides().length - 1; else if (i < G.cur) G.cur--;
-    commit('deck'); toast('Slide eliminado · ⌘/Ctrl+Z para deshacer');
+  // Operations act on the selected slides: several (⌘/Ctrl or Shift + click in the rail) or just the current one
+  const picked = () => (state.sel.size > 1 ? [...state.sel].filter(i => i < slides().length).sort((a, b) => a - b) : [G.cur]);
+  const many = (n, one, more) => (n === 1 ? one : `${n} ${more}`);
+  function select(i, e) {
+    if (e?.shiftKey) { const [a, b] = [Math.min(state.anchor, i), Math.max(state.anchor, i)]; state.sel = new Set(Array.from({ length: b - a + 1 }, (_, k) => a + k)); return goTo(i, true); }
+    if (e?.metaKey || e?.ctrlKey) {
+      if (!state.sel.size) state.sel.add(G.cur);
+      if (state.sel.has(i) && state.sel.size > 1) { state.sel.delete(i); return goTo(i === G.cur ? picked()[0] : G.cur, true); }
+      state.sel.add(i); state.anchor = i; return goTo(i, true);
+    }
+    goTo(i);
   }
-  function moveSlide(from, to) {
-    if (to < 0 || to >= slides().length || from === to) return;
-    const [s] = slides().splice(from, 1); slides().splice(to, 0, s);
-    G.cur = G.cur === from ? to : G.cur + (from < G.cur && to >= G.cur ? -1 : from > G.cur && to <= G.cur ? 1 : 0);
+  function selectAll() { state.sel = new Set(slides().map((_, i) => i)); paintSel(); }
+  function paintSel() {
+    const on = picked();
+    $$('.ve-th', refs.rail).forEach((t, k) => { t.classList.toggle('on', k === G.cur); t.classList.toggle('sel', on.length > 1 && on.includes(k)); t.setAttribute('aria-pressed', on.includes(k)); });
+    updateCounter();
+  }
+  // Puts copies of the given slides after the selection, and leaves them selected
+  function insertSlides(list) {
+    endInline(true);
+    const at = picked().at(-1) + 1; slides().splice(at, 0, ...list);
+    G.cur = at; state.anchor = at; state.sel = new Set(list.length > 1 ? list.map((_, k) => at + k) : []);
     commit('deck');
   }
+  const duplicateSlides = () => insertSlides(picked().map(i => clone(slides()[i])));
+  function deleteSlides() {
+    const gone = picked(); endInline(true);
+    if (gone.length >= slides().length) return toast('La presentación necesita al menos un slide', true);
+    const keep = slides().filter((_, i) => !gone.includes(i)), next = Math.min(gone[0], keep.length - 1);
+    slides().splice(0, slides().length, ...keep); G.cur = next; state.sel.clear(); state.anchor = next;
+    commit('deck'); toast(many(gone.length, 'Slide eliminado', 'slides eliminados') + ' · ⌘/Ctrl+Z para deshacer');
+  }
+  // before: position in the current order (0 … length) where the slides go
+  function moveSlides(list, before) {
+    endInline(true);
+    const cur = slides()[G.cur], group = list.map(i => slides()[i]), rest = slides().filter((_, i) => !list.includes(i));
+    const at = slides().filter((_, i) => i < before && !list.includes(i)).length;
+    rest.splice(at, 0, ...group); slides().splice(0, rest.length, ...rest);
+    G.cur = slides().indexOf(cur); state.anchor = G.cur; state.sel = new Set(list.length > 1 ? list.map((_, k) => at + k) : []);
+    commit('deck');
+  }
+  function nudge(d) {
+    const l = picked(); if (d < 0 ? l[0] === 0 : l.at(-1) === slides().length - 1) return;
+    moveSlides(l, d < 0 ? l[0] - 1 : l.at(-1) + 2);
+  }
+  function toggleHidden() {
+    const l = picked().map(i => slides()[i]), hide = l.some(s => s.hidden !== true);
+    if (hide && slides().every(s => s.hidden === true || l.includes(s))) return toast('Tiene que quedar al menos un slide visible', true);
+    endInline(true);
+    l.forEach(s => { if (hide) s.hidden = true; else delete s.hidden; });
+    commit('deck'); toast(hide ? many(l.length, 'Slide oculto', 'slides ocultos') + ' al presentar y en el PDF' : many(l.length, 'Slide visible', 'slides visibles'));
+  }
+
+  /* Copy and paste slides, also between decks and tabs. They travel as {"slides":[…]}, the same JSON a chat returns.
+     localStorage says which text this app copied from a trusted deck: only that is pasted as is, anything else is sanitized first,
+     because what is pasted gets saved and will then be trusted. */
+  const CLIP = 'slides-clip';
+  function copySlides() {
+    const l = picked(), text = JSON.stringify({ slides: l.map(i => slides()[i]) }, null, 2);
+    try { localStorage.setItem(CLIP, JSON.stringify({ text, trusted: !G.untrusted })); } catch (e) { try { localStorage.removeItem(CLIP); } catch (x) { /* storage unavailable */ } }
+    toast(many(l.length, 'Slide copiado', 'slides copiados') + ' · pégalo aquí o en otra presentación');
+    return text;
+  }
+  const readClip = () => { try { return JSON.parse(localStorage.getItem(CLIP)); } catch (e) { return null; } };
+  function pasteSlides(text) {
+    let list; try { list = parseDeckText(text).slides; } catch (e) { return false; }
+    if (!Array.isArray(list)) return false;
+    list = list.filter(s => s && typeof s === 'object' && typeof s.type === 'string'); if (!list.length) return false;
+    const clip = readClip();
+    if (!(clip?.trusted && clip.text.trim() === text.replace(/\r\n/g, '\n').trim())) {
+      list = sanitizeDeck(list);
+      list.forEach(s => { if (s.type !== 'animation') return; delete s.code; if (!SAFE_SRC.test(String(s.src))) delete s.src; });
+    }
+    insertSlides(list); toast(many(list.length, 'Slide pegado', 'slides pegados'));
+    return true;
+  }
+  function onClipboard(e) {
+    if (!state.open || refs.modal || $('dialog[open]') || e.target.closest?.('input,textarea,select,[contenteditable=true]')) return;
+    if (e.type === 'paste') { if (pasteSlides(e.clipboardData.getData('text'))) e.preventDefault(); return; }
+    if (String(getSelection())) return;
+    e.preventDefault(); e.clipboardData.setData('text/plain', copySlides());
+    if (e.type === 'cut') deleteSlides();
+  }
+  const copyButton = () => navigator.clipboard?.writeText(copySlides()).catch(() => {});
   // Keeps what both types share: header, notes and the items of the main list
   function changeType(type) {
     const old = current(), T = S.types[type], next = clone(T.sample);
     const hasField = k => T.fields.some(f => f.k === k);
-    ['notes', 'theme', 'chrome'].forEach(k => { if (old[k] != null) next[k] = old[k]; });
+    ['notes', 'theme', 'chrome', 'hidden'].forEach(k => { if (old[k] != null) next[k] = old[k]; });
     ['kicker', 'title', 'subtitle', 'image', 'text'].forEach(k => { if (old[k] != null && hasField(k)) next[k] = old[k]; });
     if (old.title && !hasField('title') && hasField('text')) next.text = old.title;
     if (old.text && !old.title && hasField('title')) next.title = plain(old.text);
@@ -140,7 +218,7 @@
     if (v === undefined || v === '' || v === null || v === f.def) { if (f.req && v !== f.def) o[k] = ''; else delete o[k]; }
     else o[k] = v;
   }
-  const change = (f, o, v, key) => { setValue(o, f, v); commit('slide', key); if (f.redraw) buildPanel(); };
+  const change = (f, o, v, key) => { setValue(o, f, v); commit(f.deck ? 'deck' : 'slide', key); if (f.redraw) buildPanel(); };
   // Keeps numbers as numbers when a text box edits them (e.g. "number": 3)
   const keepType = (old, raw) => (typeof old === 'number' && raw.trim() !== '' && !isNaN(Number(raw.replace(',', '.'))) ? Number(raw.replace(',', '.')) : raw);
   const fieldId = { n: 0 };
@@ -514,8 +592,18 @@
   function deckForm() {
     if (!G.source.meta) G.source.meta = {};
     const m = G.source.meta;
-    const form = el('div', { class: 've-deckform' }, S.meta.map(f => CONTROLS[f.kind](f, m, `/meta/${f.k}`)));
+    const form = el('div', { class: 've-deckform' }, lookCard(), S.meta.filter(f => !['style', 'theme'].includes(f.k)).map(f => CONTROLS[f.kind](f, m, `/meta/${f.k}`)));
     return el('div', {}, el('p', { class: 've-lead' }, 'Estos ajustes se aplican a toda la presentación.'), form, deckStats());
+  }
+  // Style and colours are chosen by looking at them (ui/gallery.js)
+  function lookCard() {
+    const style = styleList().find(x => x.id === G.styleId)?.label, t = THEMES[G.theme];
+    return el('button', { type: 'button', class: 've-look', onclick: () => openUI('gallery', { onUse: ({ style, theme }) => {
+      const m = G.source.meta = G.source.meta || {};
+      if (style === 'default') delete m.style; else m.style = style;
+      if (theme) m.theme = theme; else delete m.theme;
+      commit('style');
+    } }) }, el('i', { class: 've-lookdot', style: `--a:${t.a};--b:${t.b}` }), el('span', {}, el('small', {}, 'Estilo y colores'), `${style} · ${t.label}`), icon('caret-right'));
   }
   function deckStats() {
     const n = slides().length, an = slides().filter(s => s.type === 'animation').length;
@@ -528,7 +616,12 @@
     if (zoom) lines.unshift(el('div', { class: 'warning' }, icon('warning'), 'El contenido no cabe y se ha reducido: acorta el texto o divide el slide.'));
     refs.notice.replaceChildren(...lines); refs.notice.hidden = !lines.length;
   }
-  function updateCounter() { refs.counter.textContent = `Slide ${G.cur + 1} de ${slides().length}`; refs.moveUp.disabled = G.cur === 0; refs.moveDown.disabled = G.cur === slides().length - 1; refs.del.disabled = slides().length <= 1; }
+  function updateCounter() {
+    const l = picked(), n = slides().length, hid = l.every(i => slides()[i]?.hidden === true);
+    refs.counter.textContent = l.length > 1 ? `${l.length} slides seleccionados` : `Slide ${G.cur + 1} de ${n}`;
+    refs.moveUp.disabled = l[0] === 0; refs.moveDown.disabled = l.at(-1) === n - 1; refs.del.disabled = refs.cut.disabled = l.length >= n;
+    const t = hid ? 'Volver a mostrar (H)' : 'Ocultar al presentar (H)'; refs.hide.title = t; refs.hide.setAttribute('aria-label', t); refs.hide.replaceChildren(icon(hid ? 'eye' : 'eye-slash'));
+  }
   function updateUndo() { refs.undo.disabled = !state.past.length; refs.redo.disabled = !state.future.length; }
 
   /* ---------- thumbnails ---------- */
@@ -562,9 +655,10 @@
     refs.railList.replaceChildren(...slides().map((s, i) => {
       const tv = el('div', { class: 've-tv' }); tv._paint = () => paintThumb(tv, G.deck.slides[i], i);
       thumbObserver.observe(tv);
-      return el('div', { class: 've-th' + (i === G.cur ? ' on' : ''), role: 'button', tabIndex: 0, 'aria-label': thumbLabel(s, i), onclick: () => goTo(i), onkeydown: e => { if (e.key === 'Enter') goTo(i); } },
-        el('div', { class: 've-thbox', draggable: true }, tv, el('span', { class: 've-no' }, i + 1)), el('span', { class: 've-thlab' }, thumbLabel(s, i)));
+      return el('div', { class: 've-th' + (s.hidden === true ? ' hid' : ''), role: 'button', tabIndex: 0, 'aria-label': thumbLabel(s, i) + (s.hidden === true ? ' (oculto)' : ''), onclick: e => select(i, e), onkeydown: e => { if (e.key === 'Enter') select(i, e); } },
+        el('div', { class: 've-thbox', draggable: true }, tv, el('span', { class: 've-no' }, i + 1), s.hidden === true && el('span', { class: 've-hid' }, icon('eye-slash'))), el('span', { class: 've-thlab' }, thumbLabel(s, i)));
     }));
+    paintSel();
     setTimeout(() => $('.ve-th.on', refs.railList)?.scrollIntoView({ block: 'nearest' }), 30);
   }
 
@@ -678,38 +772,131 @@
     } catch (e) { /* no editor API here (static hosting, file://): fall back to file or download */ }
   }
 
-  /* ---------- click on the preview → jump to that field ---------- */
+  /* ---------- click on a text of the preview → write there; its field in the form follows ---------- */
+  const norm = v => plain(v).replace(/[\s*]/g, '');
   function locate(e) {
     if (state.open && state.pick) return pick(e);
-    if (!state.open || e.target.closest('button,a,video,iframe,.cmp')) return;
-    e.preventDefault();
+    if (!state.open || state.inline?.host.contains(e.target) || e.target.closest('button,a,video,iframe,.cmp,.chrome')) return;
+    e.preventDefault(); endInline();
     if (state.raw || state.tab !== 'slide') { state.raw = false; state.tab = 'slide'; buildPanel(); }
-    for (let n = e.target; n && n !== G.els[G.cur]; n = n.parentElement) {
-      const txt = plain(n.textContent); if (!txt || txt.length > 400) continue;
-      const hit = $$('input[type=text],textarea', refs.form).find(i => plain(i.value) === txt) || $$('input[type=text],textarea', refs.form).find(i => plain(i.value).replace(/\*/g, '') === txt);
-      if (!hit) continue;
+    const slide = G.els[G.cur], fields = $$('input[type=text],textarea', refs.form).filter(i => !i.closest('.ve-img') && i.value);
+    for (let n = e.target; n && n !== slide; n = n.parentElement) {
+      const txt = norm(n.textContent); if (!txt || txt.length > 1500) continue;
+      const hits = fields.filter(i => norm(i.value) === txt); if (!hits.length) continue;
+      // The same text may be in several fields: pair them with its appearances on the slide, in order
+      const same = $$('*', slide).filter(x => norm(x.textContent) === txt && !x.closest('.chrome') && ![...x.children].some(c => norm(c.textContent) === txt));
+      const hit = hits[Math.min(Math.max(0, same.findIndex(x => n.contains(x))), hits.length - 1)];
       for (let d = hit.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
-      hit.scrollIntoView({ block: 'center', behavior: 'smooth' }); hit.focus(); hit.select?.();
+      hit.scrollIntoView({ block: 'center' });
       const f = hit.closest('.ve-field,.ve-str,td,th'); f?.classList.add('ve-flash'); setTimeout(() => f?.classList.remove('ve-flash'), 1100);
+      if (!startInline(n, hit, e)) { hit.focus(); hit.select?.(); }
       return;
     }
+  }
+  const INLINE = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'MARK', 'SMALL', 'SUB', 'SUP', 'BR', 'SPAN', 'CODE', 'KBD']);
+  // Only text with basic formatting is edited on the slide; richer HTML (links, inline styles…) stays in its field, so nothing is lost
+  function startInline(n, input, e) {
+    const value = input.value, doc = new DOMParser().parseFromString(value, 'text/html').body;
+    if ([...doc.querySelectorAll('*')].some(x => !INLINE.has(x.tagName) || [...x.attributes].some(a => a.name !== 'class'))) return false;
+    for (;;) {                                           // the innermost box that holds the whole text (not its icon, nor a single word of an animated title)
+      const c = [...n.children].find(x => norm(x.textContent) === norm(n.textContent));
+      if (!c || c.matches('.w') || (INLINE.has(c.tagName) && c.tagName !== 'SPAN')) break;
+      n = c;
+    }
+    const lines = value.includes('\n') && !/<br/i.test(value) ? '\n' : '<br>', nbsp = /\u00a0|&nbsp;/.test(value);
+    const read = box => [...box.childNodes].map((c, k) => {
+      if (c.nodeType === 3) return (nbsp ? c.nodeValue : c.nodeValue.replace(/\u00a0/g, ' ')).replace(/&(?=#?\w+;)/g, '&amp;').replace(/</g, '&lt;');
+      if (c.nodeType !== 1) return '';
+      if (c.tagName === 'BR') return lines;
+      if (/^(DIV|P)$/.test(c.tagName)) return (k ? lines : '') + read(c);
+      const t = { B: 'strong', I: 'em' }[c.tagName] || c.tagName.toLowerCase(), cls = c.getAttribute('class');
+      return INLINE.has(c.tagName) && (t !== 'span' || cls) ? `<${t}${cls ? ` class="${cls.replace(/"/g, '')}"` : ''}>${read(c)}</${t}>` : read(c);
+    }).join('');
+    doc.querySelectorAll('*').forEach(x => { if (x.hasAttribute('class') && !x.className) x.removeAttribute('class'); });
+    n.innerHTML = doc.innerHTML.replace(/\n/g, '<br>');
+    n.contentEditable = 'true'; n.spellcheck = false; n.classList.add('ve-live');
+    n.setAttribute('role', 'textbox'); n.setAttribute('aria-label', 'Texto del slide');
+    const on = {
+      input: () => { const v = read(n); input.value = v.endsWith(lines) && !value.endsWith(lines) ? v.slice(0, -lines.length) : v; input.dispatchEvent(new Event('input', { bubbles: true })); },
+      keydown: k => {
+        const mod = k.metaKey || k.ctrlKey; if (mod && k.key.toLowerCase() === 's') return;
+        k.stopPropagation();
+        if (mod && k.key.toLowerCase() === 'a') { k.preventDefault(); getSelection().selectAllChildren(n); return; }
+        if (k.key === 'Escape' || (k.key === 'Enter' && !k.shiftKey && !k.isComposing)) { k.preventDefault(); endInline(true); }
+        else if (k.key === 'Enter' && !k.isComposing) { k.preventDefault(); document.execCommand('insertLineBreak'); }
+      },
+      paste: p => { p.preventDefault(); p.stopPropagation(); document.execCommand('insertText', false, p.clipboardData.getData('text/plain').replace(/\s*\n\s*/g, ' ')); },
+      drop: d => d.preventDefault(),
+      blur: () => endInline()
+    };
+    Object.entries(on).forEach(([k, f]) => n.addEventListener(k, f));
+    state.inline = { host: n, on };
+    n.focus({ preventScroll: true });
+    const at = document.caretRangeFromPoint?.(e.clientX, e.clientY) || (p => { if (!p) return null; const q = document.createRange(); q.setStart(p.offsetNode, p.offset); return q; })(document.caretPositionFromPoint?.(e.clientX, e.clientY));
+    const g = getSelection(), end = document.createRange(); end.selectNodeContents(n); end.collapse(false);
+    g.removeAllRanges(); g.addRange(at && n.contains(at.startContainer) ? at : end);
+    return true;
+  }
+  // now: render at once. Otherwise a little later, so that a click that goes from one text straight to another still finds it in place
+  function endInline(now) {
+    const x = state.inline; if (!x) return; state.inline = null;
+    Object.entries(x.on).forEach(([k, f]) => x.host.removeEventListener(k, f));
+    x.host.removeAttribute('contenteditable'); x.host.classList.remove('ve-live');
+    if (now) { x.host.blur(); livePreview.flush(); } else setTimeout(livePreview, 300);
+  }
+
+  /* ---------- version history: the copies of data/.backups/ (one per editing session) ---------- */
+  async function showHistory() {
+    if (save.mode !== 'server') return toast('El historial está disponible con npm run serve y una presentación de data/', true);
+    const { el: h, button, dialog, preview, api } = UI, q = 'backups?path=' + encodeURIComponent(G.srcPath);
+    let versions; try { versions = (await api(q)).versions; } catch (e) { return toast('No se pudo leer el historial: ' + e.message, true); }
+    const day = d => new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(d));
+    const p = preview(), pos = h('span', {}), list = h('ol', {});
+    let deck = null, at = 0, asked = 0;
+    const show = () => { p.show({ deck, slide: at, still: true }); pos.textContent = `Slide ${at + 1} de ${deck.slides.length}`; };
+    const step = d => { if (!deck) return; at = Math.max(0, Math.min(deck.slides.length - 1, at + d)); show(); };
+    const use = button('Restaurar esta versión', 'clock-counter-clockwise', () => {
+      d.close(); endInline(true); state.sel.clear();
+      G.source = clone(deck); state.source = G.source; G.cur = 0; state.raw = false;
+      save.backedUp = false;                             // the version being replaced is kept too
+      commit('style'); toast('Versión restaurada · ⌘/Ctrl+Z para deshacer');
+    }, 'primary');
+    const pickVersion = async (v, b) => {
+      const n = ++asked; $$('button', list).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      try { const r = await api(q + '&id=' + encodeURIComponent(v.id)); if (n !== asked) return; deck = r.deck; at = Math.min(at, deck.slides.length - 1); show(); }
+      catch (e) { toast('No se pudo abrir esa versión: ' + e.message, true); }
+    };
+    list.append(...versions.map(v => { const b = h('button', { type: 'button', onclick: () => pickVersion(v, b) }, day(v.date)); return h('li', {}, b); }));
+    const keep = button('Guardar una versión ahora', 'floppy-disk', async () => {
+      d.close(); autosave.cancel(); await saveNow();     // first the pending changes, then a copy of the result
+      save.backedUp = false; await saveNow({ force: true });
+      if (save.status === 'saved') toast('Versión guardada en el historial');
+    });
+    const body = versions.length
+      ? h('div', { class: 'ui-hist' }, h('div', {}, list, keep), h('div', {}, p.node, h('div', { class: 'ui-histbar' }, button('Anterior', 'caret-left', () => step(-1)), pos, button('Siguiente', 'caret-right', () => step(1)), use)))
+      : h('div', { class: 'ui-ask' }, h('p', {}, 'Todavía no hay versiones. Se guarda una al empezar cada sesión de edición, y se conservan las 10 últimas.'), keep);
+    const d = dialog('Historial de versiones', body, { cls: versions.length ? 'ui-history' : '' });
+    if (versions.length) $('button', list).click();
   }
 
   /* ---------- shortcuts ---------- */
   function onKey(e) {
     if (!state.open) return;
-    const mod = e.metaKey || e.ctrlKey, inField = e.target.closest?.('input,textarea,select'), key = e.key.toLowerCase();
+    const mod = e.metaKey || e.ctrlKey, inField = e.target.closest?.('input,textarea,select,[contenteditable=true]'), key = e.key.toLowerCase();
     if (mod && key === 's') { e.preventDefault(); autosave.cancel(); saveNow(); return; }
     if (mod && key === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
     if (mod && key === 'y' && !inField) { e.preventDefault(); redo(); return; }
-    if (mod && key === 'd') { e.preventDefault(); duplicateSlide(); return; }
-    if (e.key === 'Escape') { if (closeModal()) return; if (state.pick && !inField) { togglePick(false); return; } if (inField) { e.target.blur(); return; } close(); return; }
+    if (mod && key === 'd') { e.preventDefault(); duplicateSlides(); return; }
+    if (mod && key === 'a' && !inField && !refs.modal) { e.preventDefault(); selectAll(); return; }
+    if (e.key === 'Escape') { if (closeModal()) return; if (state.pick && !inField) { togglePick(false); return; } if (inField) { e.target.blur(); return; } if (state.sel.size > 1) { goTo(G.cur); return; } close(); return; }
     if (inField || refs.modal || mod) return;
-    if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); moveSlide(G.cur, G.cur - 1); return; }
-    if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); moveSlide(G.cur, G.cur + 1); return; }
+    if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); nudge(-1); return; }
+    if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); nudge(1); return; }
+    if (e.shiftKey && ['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); const to = G.cur + (e.key === 'ArrowDown' ? 1 : -1); if (slides()[to]) select(to, { shiftKey: true }); return; }
     if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); goTo(G.cur + 1); }
     else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(G.cur - 1); }
-    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSlide(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSlides(); }
+    else if (key === 'h') { e.preventDefault(); toggleHidden(); }
     else if (key === 'n') { e.preventDefault(); typePicker(); }
   }
 
@@ -723,18 +910,22 @@
     refs.title = el('b', { class: 've-title' });
     const bar = el('header', { class: 've-bar' },
       el('button', { type: 'button', class: 've-btn', onclick: close, title: 'Salir del editor (Esc)' }, icon('play'), 'Presentar'),
+      document.body.classList.contains('has-api') && btn('house', 'Tus presentaciones', async () => { livePreview.flush(); autosave.cancel(); await saveNow(); goHome(); }),
       refs.title, refs.counter, el('i', { class: 've-sp' }),
-      refs.status, refs.saveBtn, refs.undo, refs.redo,
+      refs.status, refs.saveBtn, refs.undo, refs.redo, btn('clock-counter-clockwise', 'Historial de versiones', showHistory),
       btn('download-simple', 'Descargar una copia del JSON', () => { const dirty = save.dirty, status = save.status; saveDownload(); save.dirty = dirty; setStatus(status); }));
-    refs.moveUp = btn('caret-up', 'Subir slide (Alt+↑)', () => moveSlide(G.cur, G.cur - 1));
-    refs.moveDown = btn('caret-down', 'Bajar slide (Alt+↓)', () => moveSlide(G.cur, G.cur + 1));
-    refs.del = btn('trash', 'Eliminar slide (Supr)', () => deleteSlide());
+    refs.moveUp = btn('caret-up', 'Subir (Alt+↑)', () => nudge(-1));
+    refs.moveDown = btn('caret-down', 'Bajar (Alt+↓)', () => nudge(1));
+    refs.del = btn('trash', 'Eliminar (Supr)', () => deleteSlides());
+    refs.hide = btn('eye-slash', 'Ocultar al presentar (H)', toggleHidden);
+    refs.cut = btn('scissors', 'Cortar (⌘/Ctrl+X)', () => { copyButton(); deleteSlides(); });
     refs.railList = el('div', { class: 've-thumbs' });
-    sortable(refs.railList, '.ve-th', '.ve-thbox', (from, to) => moveSlide(from, to));
+    sortable(refs.railList, '.ve-th', '.ve-thbox', (from, to) => { const l = picked().includes(from) ? picked() : [from]; moveSlides(l, to > from ? to + 1 : to); });
     refs.rail = el('aside', { class: 've-rail', 'aria-label': 'Slides' },
       el('button', { type: 'button', class: 've-btn primary ve-new', onclick: typePicker, title: 'Añadir slide (N)' }, icon('plus'), 'Añadir slide'),
       refs.railList,
-      el('div', { class: 've-railtools' }, refs.moveUp, refs.moveDown, btn('copy', 'Duplicar slide (⌘/Ctrl+D)', () => duplicateSlide()), refs.del));
+      el('div', { class: 've-railtools' }, refs.moveUp, refs.moveDown, btn('stack-plus', 'Duplicar (⌘/Ctrl+D)', duplicateSlides), refs.del,
+        refs.hide, btn('copy', 'Copiar (⌘/Ctrl+C)', copyButton), refs.cut, btn('clipboard', 'Pegar (⌘/Ctrl+V)', () => { const c = readClip(); if (!c || !pasteSlides(c.text)) toast('Copia antes uno o varios slides', true); })));
     refs.form = el('div', { id: 've-form', class: 've-form' });
     const tab = (id, label) => el('button', { type: 'button', class: 've-tab', 'data-tab': id, onclick: () => { state.tab = id; state.raw = false; buildPanel(); } }, label);
     refs.panel = el('aside', { class: 've-panel', 'aria-label': 'Propiedades' }, el('nav', { class: 've-tabs' }, tab('slide', 'Este slide'), tab('deck', 'Presentación')), refs.form);
@@ -742,6 +933,7 @@
     document.body.append(refs.root);
     document.addEventListener('keydown', onKey);
     stage.addEventListener('click', locate);
+    ['copy', 'cut', 'paste'].forEach(k => document.addEventListener(k, onClipboard));
     addEventListener('beforeunload', e => { if (save.dirty) { e.preventDefault(); e.returnValue = ''; } });
   }
   async function open() {
@@ -763,7 +955,7 @@
   }
   function hintShown() { try { if (sessionStorage.getItem('ve-hint')) return true; sessionStorage.setItem('ve-hint', '1'); } catch (e) { /* storage unavailable */ } return false; }
   function close() {
-    closeModal();
+    closeModal(); endInline(); state.sel.clear();
     livePreview.flush(); drawThumb.cancel();
     if (state.tab === 'deck') softRebuild.flush();
     if (save.dirty && (save.mode === 'server' || save.handle)) { autosave.cancel(); saveNow(); }
@@ -777,5 +969,7 @@
     fit(); resetCharts(false);
   }
 
-  window.Editor = { open, close, unsaved: () => save.dirty };
+  // The gallery saved a new style from outside the editor: take that file version as the known one
+  function synced(hash) { if (state.source === G.source) { state.snapshot = G.json = JSON.stringify(G.source); save.hash = hash; } }
+  window.Editor = { open, close, synced, unsaved: () => save.dirty };
 })();

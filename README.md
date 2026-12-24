@@ -49,7 +49,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/coaches.json` | From great coaches to great engineering managers (English) | 29 | 0 | `classic` |
 | `data/bloque-ii-materiales-fabricacion.json` | Materials and manufacturing, Bloque II (full course unit) | 102 | 41 | `classic` |
 
-With no `?src=` the engine shows a built-in demo deck.
+With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck, also at `?demo`.
 
 ---
 
@@ -62,8 +62,8 @@ With no `?src=` the engine shows a built-in demo deck.
 | `G` | Overview grid |
 | `F` | Full screen |
 | `T` | Dark mode for light slides |
-| `S` | Cycle presentation styles (the palette button opens a picker) |
-| `C` | Cycle color themes (same picker) |
+| `S` | Cycle presentation styles (the palette button opens the gallery) |
+| `C` | Cycle color themes |
 | `N` | Speaker notes |
 | `M` | Mute / unmute animation sound (remembered in this browser) |
 | `?` | Shortcut help · `Esc` closes panels |
@@ -72,12 +72,18 @@ The control dock stays out of the way while you navigate: move the mouse to the 
 
 **On a phone**: use landscape. Swipe or tap the left/right quarter of the slide to change slide, and the ≡ button at the top opens the menu (overview, themes, paste JSON, share link…). The slide fills the screen (no frame, notch-safe); in portrait a banner suggests rotating, since a 1920×1080 canvas is too small to read in portrait. On iPhone, *Share → Add to Home Screen* gives a full-screen app (Safari has no Fullscreen API). Heavy effects (glass blur) are turned off on touch devices.
 
+**Style gallery** (palette button in the dock, or *Presentación → Estilo y colores* in the editor): every style drawn with the slide you are at, with its colors. *Solo probar* changes only what you see; *Usar en esta presentación* writes `meta.style` and `meta.theme` to the deck's file (with `npm run serve`). Links and exports always carry the style, colors and mode you are viewing.
+
 ## Edit a presentation
 
 Press `E` (or the pencil in the dock) to edit the open deck: slides on the left, live preview in the middle, a form with every field of the slide on the right.
 
 - **Slides**: add from a gallery of all types (`N`), duplicate (`Ctrl/Cmd+D`), delete (`Del`), drag to reorder (or `Alt+↑/↓`), change a slide's type keeping its text.
-- **Content**: lists with add, remove, duplicate and drag; spreadsheet-style grids for tables and chart data; icon picker; image upload (click or drop). Click any text in the preview to jump to its field. `Ctrl/Cmd+B` makes the selection bold.
+- **Several slides at once**: `Ctrl/Cmd` or `Shift` + click (or `Shift+↑/↓`, `Ctrl/Cmd+A`) selects them; then move, duplicate, delete, hide, copy or cut. `Ctrl/Cmd+C` and `Ctrl/Cmd+V` also work between decks and tabs, and pasting slides as JSON from a chat works too.
+- **Hidden slides** (`H`): kept in the deck but skipped when presenting, in the page numbers and in the PDF.
+- **Write on the slide**: click any text in the preview and type; `Enter` finishes, `Shift+Enter` breaks the line. Its field in the form follows. Text with links or inline styles is edited in the form.
+- **Version history** (clock button): look at the previous versions in `data/.backups/`, restore one, or save one now.
+- **Content**: lists with add, remove, duplicate and drag; spreadsheet-style grids for tables and chart data; icon picker; image upload (click or drop). `Ctrl/Cmd+B` makes the selection bold.
 - **Click-by-click reveal** (*Aparición al hacer clic*, like PowerPoint builds): *Elegir en el slide*, then click the elements in the order they should appear (`Shift`+click: together with the previous one; click a numbered one to take it out), or *Todo, uno a uno* for every content element. *Elementos a la vez por clic* makes the automatic sequence reveal several at once (`build: 2`), and *Aparición de los elementos* in the Presentation tab (`meta.stagger: false`, overridable per slide in *Aspecto*) shows each slide's content all at once on entry. While presenting, `→`/space reveals the next one before moving on and `←` hides it again. Stored as the slide's `build` field.
 - **Presentation** tab: title, date, author, style, colors, mode, transition, logo.
 - `Ctrl/Cmd+Z` undoes, and anything without a form (a field added by a style) can be edited with *Ver como JSON*.
@@ -89,6 +95,8 @@ URL options: `?src=data/x.json` · `&edit` (open in the editor) · `&style=edito
 **Open a deck without a server** (e.g. from an AI chat): press `Ctrl/Cmd+V` anywhere on the page, or use the clipboard button in the dock, and paste the JSON (a ```json fenced block copied from a chat works). Everything happens in the browser; nothing is uploaded.
 
 **Share a deck as a link**: `L` (or the link button) copies `…/index.html#d=<compressed deck>`: no server or account needed, the recipient just opens it (a 100-slide deck is ~20 KB). Very long links (>30 KB) may be cut by chat apps; host the JSON and share `?src=<url>` instead.
+
+**Export to one HTML file**: the HTML button in the dock downloads the deck as a single `.html` that opens with a double click, offline and without a server: engine, style, animations, images, fonts, icons and charts included (usually 1.5–4 MB). Speaker notes and hidden slides are left out unless you tick them. It tells you what still needs the internet (YouTube, images that refuse to be copied). It needs the app open over HTTP.
 
 **Export to PDF**: open the deck in Chrome/Edge → printer button in the dock (or `Ctrl/Cmd+P`) → *Save as PDF* → Landscape, margins *None*, *Background graphics* on. One 1920×1080 page per slide; animation slides print as a still frame.
 

@@ -14,6 +14,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 /* ---------- Editor API: lets the visual editor save decks. Only for this machine ---------- */
 const DECK_PATH = /^data\/[\w-][\w.-]*\.json$/, DECK_SLUG = /^[\w-][\w.-]*$/;
 const IMAGE_TYPES = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'image/gif': '.gif', 'image/avif': '.avif' };   // no SVG: it could run scripts from this origin
+const BACKUP_ID = /^\d{4}-\d\d-\d\dT[\d-]+Z\.json$/;
 const MAX_DECK = 32 << 20, MAX_IMAGE = 25 << 20, KEEP_BACKUPS = 10;
 const hashOf = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
 const sendJSON = (res, code, obj) => res.writeHead(code, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' }).end(JSON.stringify(obj));
@@ -48,10 +49,40 @@ const checkDeck = (deck, rel) => { try { return validateDeck(deck, rel); } catch
 async function handleApi(req, res, url) {
   if (!isLocal(req)) return sendJSON(res, 403, { error: 'The editor API only accepts requests from this machine' });
   const route = url.pathname.replace(/^\/api\//, '');
+  if (route === 'ping') return sendJSON(res, 200, { ok: true });
+  if (route === 'decks') {                               // home page: every deck with its first visible slide
+    const names = (await readdir(join(ROOT, 'data'))).filter(f => DECK_PATH.test('data/' + f));
+    const list = await Promise.all(names.map(async f => {
+      const file = join(ROOT, 'data', f), path = 'data/' + f, mtime = (await stat(file)).mtimeMs;
+      try {
+        const deck = JSON.parse(await readFile(file, 'utf8')), shown = deck.slides.filter(s => s.hidden !== true);
+        const cover = shown[0] || deck.slides[0];
+        return { path, mtime, count: shown.length || deck.slides.length, meta: deck.meta || {}, cover };
+      } catch (e) { return { path, mtime, error: e.message }; }
+    }));
+    return sendJSON(res, 200, { decks: list.sort((a, b) => b.mtime - a.mtime) });
+  }
+  if (route === 'backups') {                             // version history: ?path= lists them, &id= returns one
+    const rel = url.searchParams.get('path') || '', id = url.searchParams.get('id');
+    if (!DECK_PATH.test(rel)) return sendJSON(res, 400, { error: 'Invalid deck' });
+    const dir = join(ROOT, 'data', '.backups'), name = basename(rel, '.json');
+    const all = (await readdir(dir).catch(() => [])).filter(f => f.startsWith(name + '.') && BACKUP_ID.test(f.slice(name.length + 1))).sort().reverse();
+    if (id == null) return sendJSON(res, 200, { versions: all.map(f => ({ id: f, date: f.slice(name.length + 1, -5).replace(/T(\d\d)-(\d\d)-(\d\d)-(\d+)Z$/, 'T$1:$2:$3.$4Z') })) });
+    if (!all.includes(id)) return sendJSON(res, 404, { error: 'Version not found' });
+    return sendJSON(res, 200, { deck: JSON.parse(await readFile(join(dir, id), 'utf8')) });
+  }
   if (route === 'deck') {
     const rel = url.searchParams.get('path') || '';
     if (!DECK_PATH.test(rel)) return sendJSON(res, 400, { error: 'Only data/*.json decks can be edited' });
     const file = join(ROOT, rel);
+    if (req.method === 'POST') {                         // new deck (create, duplicate): never overwrites a file
+      if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return sendJSON(res, 415, { error: 'Expected application/json' });
+      const text = (await readBody(req, MAX_DECK)).toString('utf8');
+      let deck; try { deck = JSON.parse(text); } catch (e) { return sendJSON(res, 400, { error: 'Invalid JSON: ' + e.message }); }
+      if (!Array.isArray(deck?.slides) || !deck.slides.length) return sendJSON(res, 400, { error: '"slides" must be a non-empty array' });
+      try { await writeFile(file, text, { flag: 'wx' }); } catch (e) { if (e.code === 'EEXIST') return sendJSON(res, 409, { error: 'A deck with that name already exists' }); throw e; }
+      return sendJSON(res, 201, { path: rel });
+    }
     const current = await readFile(file, 'utf8').catch(() => null);
     if (current == null) return sendJSON(res, 404, { error: 'Deck not found' });
     if (req.method === 'GET') { const deck = JSON.parse(current); return sendJSON(res, 200, { hash: hashOf(current), deck, issues: checkDeck(deck, rel), animations: await listAnimations() }); }

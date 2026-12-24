@@ -708,21 +708,6 @@ strong{color:var(--fg);font-weight:700}
 .an-err button{display:block;margin:20px auto 0;padding:12px 26px;border:0;border-radius:999px;background:var(--brand);color:#fff;font:600 20px 'Inter',sans-serif;pointer-events:auto;cursor:pointer}
 .an-err button:hover{background:var(--brand-l)}
 
-/* ---------- selector de temas ---------- */
-#themes{position:fixed;left:50%;bottom:96px;translate:-50% 12px;z-index:101;display:flex;gap:8px;padding:12px;border-radius:22px;background:rgba(var(--ink-rgb),.9);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px -10px rgba(0,0,0,.65);
-  opacity:0;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
-body.themes #themes{opacity:1;translate:-50% 0;pointer-events:auto}
-#themes button{display:grid;justify-items:center;gap:9px;width:88px;padding:14px 6px 11px;border-radius:15px;border:2px solid transparent;background:rgba(255,255,255,.05);color:#fff;font-size:13px;font-weight:600;transition:background .2s,border-color .2s,scale .2s}
-#themes button:hover{background:rgba(255,255,255,.13);scale:1.04}
-#themes button.on{border-color:var(--brand);background:rgba(255,255,255,.1)}
-#themes{flex-direction:column}
-#themes .pk-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#themes .pk-row+.pk-row{padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}
-#themes button[data-y]{width:auto;min-width:88px;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:8px}
-#themes i.ph{width:auto;height:auto;background:none;box-shadow:none;border-radius:0;font-size:18px}
-#themes i{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 3px rgba(255,255,255,.2)}
-
 /* ---------- tema naranja ---------- */
 .orange .orb,.orange .blob{display:none}
 .orange .mv{background:none;color:#fff}
@@ -827,8 +812,8 @@ html[data-theme="masilla"] .mv,html[data-theme="masilla"] .bn-v span{background:
   background:rgba(var(--ink-rgb),.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.14);
   box-shadow:0 20px 50px -10px rgba(0,0,0,.6);transition:opacity .4s,translate .4s var(--ease);
   opacity:0;translate:-50% 24px;pointer-events:none}
-body:is(.dock-on,.dock-pin,.ov,.help,.themes) #dock,#dock:has(:focus-visible){opacity:1;translate:-50% 0;pointer-events:auto}
-:is(#dock,#themes,#paste,#rotate,.an-err) button:focus-visible,#fab:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body:is(.dock-on,.dock-pin,.ov,.help) #dock,#dock:has(:focus-visible){opacity:1;translate:-50% 0;pointer-events:auto}
+:is(#dock,#paste,#rotate,.an-err) button:focus-visible,#fab:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .thumb:focus-visible{outline:none}
 .thumb:focus-visible .tv{outline-color:#fff;scale:1.04}
 body.idle{cursor:none}
@@ -860,7 +845,7 @@ body.ov .thumb{opacity:1;translate:0 0;transition-delay:calc(var(--k)*28ms)}
 #notes{position:fixed;left:50%;translate:-50% 0;bottom:30px;z-index:95;width:min(820px,90vw);padding:22px 28px;border-radius:18px;background:rgba(var(--ink-rgb),.92);backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.14);color:#fff;font-size:18px;line-height:1.55;box-shadow:0 30px 60px -20px #000;opacity:0;pointer-events:none;transition:opacity .3s,bottom .3s}
 body.notes #notes{opacity:1}
-body:is(.dock-on,.dock-pin,.ov,.themes) #notes{bottom:96px}
+body:is(.dock-on,.dock-pin,.ov) #notes{bottom:96px}
 #notes b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
 
 #help{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:rgba(12,12,12,.7);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -918,8 +903,6 @@ body.compact #bg{display:none}
   #dock button{flex:none;width:42px;height:42px;font-size:21px}
   #dock .sep{flex:none;margin:0 3px}
   #counter{flex:none;min-width:70px}
-  #themes{bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px));max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
-  #themes button{width:76px}
   #help>div{max-height:90vh;overflow:auto}
 }
 @media (max-width:640px),(max-height:520px){
@@ -940,6 +923,18 @@ body.compact #bg{display:none}
 /* ============================================================
    PRINT / PDF
    ============================================================ */
+/* hidden slides (slide.hidden): skipped while presenting and in the PDF, dimmed in the overview */
+.thumb.off>.tv{opacity:.35}
+.thumb.off>span::after{content:"Oculto";margin-left:8px;padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.16);font-size:11px}
+/* ?preview: this page inside an iframe, showing one slide (gallery, home, version history) */
+body.preview :is(#bg,#dock,#fab,#rotate,#notes,#toast,#drop,#help,#paste){display:none!important}
+body.preview{background:#222}
+body.preview #stage{border-radius:0;box-shadow:none;animation:none}
+body.home :is(#viewport,#dock,#fab,#rotate,#notes){display:none!important}
+body:not(.has-api) #dock [data-act=home]{display:none}
+/* a deck exported to one file (ui/export-html.js) has no editor, gallery or other files beside it */
+html[data-export] #dock :is([data-act=home],[data-act=edit],[data-act=palette],[data-act=load],[data-act=paste],[data-act=share],[data-act=html]){display:none}
+
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{overflow:visible!important;height:auto!important;background:#fff!important}
@@ -947,7 +942,9 @@ body.compact #bg{display:none}
   #viewport{position:static!important}
   #stage{position:static!important;transform:none!important;width:1920px!important;height:auto!important;border-radius:0!important;box-shadow:none!important;animation:none!important;overflow:visible!important}
   .slide{position:relative!important;opacity:1!important;visibility:visible!important;width:1920px!important;height:1080px!important;break-after:page;page-break-after:always;animation:none!important;translate:none!important;filter:none!important}
-  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide:last-child,.slide:not(:has(~ .slide:not(.is-hid))){break-after:auto;page-break-after:auto}
+  .slide.is-hid{display:none!important}
+  #home,dialog{display:none!important}
   .slide *{transition:none!important;animation:none!important}
   /* texto con degradado (background-clip:text) deja un recuadro visible en el PDF: color sólido */
   .em>iframe{display:none!important}   /* PDF: se imprime la portada (poster) del embed */
@@ -962,7 +959,7 @@ body.compact #bg{display:none}
   .slide:is(.is-active,.is-leaving) [data-a]{transition-duration:.01ms!important;transition-delay:0s!important}
   #bg i,#stage{animation:none}
   .thumb{translate:none;transition:opacity .2s!important;transition-delay:0s!important}
-  #dock,#themes,#toast,#notes{transition-duration:.01ms}
+  #dock,#toast,#notes{transition-duration:.01ms}
 }
 </style>
 <style id="style-css"></style>
@@ -987,10 +984,11 @@ body.compact #bg{display:none}
   <span id="counter">01 <small>/ 01</small></span>
   <button data-act="next" class="next" data-tip="Siguiente (→)"><i class="ph ph-caret-right"></i></button>
   <i class="sep"></i>
+  <button data-act="home" data-tip="Tus presentaciones"><i class="ph ph-house"></i></button>
   <button data-act="edit" data-tip="Editar (E)"><i class="ph ph-pencil-simple"></i></button>
   <button data-act="overview" data-tip="Vista general (G)"><i class="ph ph-squares-four"></i></button>
   <button data-act="notes" data-tip="Notas (N)"><i class="ph ph-note-pencil"></i></button>
-  <button data-act="palette" data-tip="Estilos y colores (S · C)"><i class="ph ph-palette"></i></button>
+  <button data-act="palette" data-tip="Estilo y colores"><i class="ph ph-palette"></i></button>
   <button data-act="theme" data-tip="Modo oscuro (T)"><i class="ph ph-moon-stars"></i></button>
   <button data-act="fs" data-tip="Pantalla completa (F)"><i class="ph ph-corners-out"></i></button>
   <button data-act="sound" data-tip="Sonido (M)"><i class="ph ph-speaker-high"></i></button>
@@ -999,11 +997,11 @@ body.compact #bg{display:none}
   <button data-act="paste" data-tip="Pegar JSON (Ctrl/⌘+V)"><i class="ph ph-clipboard-text"></i></button>
   <button data-act="share" data-tip="Copiar enlace (L)"><i class="ph ph-link"></i></button>
   <button data-act="print" data-tip="Exportar PDF"><i class="ph ph-printer"></i></button>
+  <button data-act="html" data-tip="Descargar en un solo HTML"><i class="ph ph-file-html"></i></button>
   <button data-act="help" data-tip="Atajos (?)"><i class="ph ph-question"></i></button>
 </nav>
 <input type="file" id="file" accept=".json,application/json" hidden>
 
-<div id="themes"></div>
 <div id="overview"><div id="ov-grid"></div></div>
 <div id="notes"><b>Notas del orador</b><span></span></div>
 <div id="paste" role="dialog" aria-modal="true" aria-labelledby="paste-h"><div>
@@ -1269,6 +1267,7 @@ const defaultJSON = {
    ============================================================ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const PREVIEW = window !== window.parent && new URLSearchParams(location.search).has('preview');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const strip = h => String(h ?? '').replace(/<[^>]+>/g, '');
 const rt = t => String(t ?? '').replace(/\n/g, '<br>');
@@ -1786,7 +1785,7 @@ const THEMES = {
   carmin:    { label: 'Carmín',    a: '#D81B4A', b: '#1C0B12' },
   masilla:   { label: 'Masilla',   a: '#256F82', b: '#0A0A0A' }
 };
-const G = { theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, step: 0, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
+const G = { hid: [], num: [], shown: 0, at: null, exported: false, theme: 'classic', style: null, styleId: 'default', styleErr: '', styleThemes: [], types: null, source: null, build: 0, anims: new Map(), thumbAnims: [], deck: null, els: [], cur: -1, step: 0, forceDark: false, scale: .6, secNo: [], charts: new Map(), thumbCharts: [], fx: new Map(), timers: [], untrusted: false, animOK: true, json: '', share: '', srcPath: '' };
 
 const baseDecor = () => '<div class="blob"></div><div class="orb o1"></div><div class="orb o2"></div>';
 const baseChrome = (s, c) => `${c.logo ? `<div class="logo">${c.logo}</div>` : ''}${c.nofoot ? '' : `<div class="foot"><span>${c.deckTitle}</span>${c.meta.date ? `<s></s><span>${c.meta.date}</span>` : ''}</div><div class="pg"><b>${pad(c.i + 1)}</b> / ${pad(c.total)}</div>`}`;
@@ -1795,22 +1794,25 @@ const baseChrome = (s, c) => `${c.logo ? `<div class="logo">${c.logo}</div>` : '
    Un estilo (styles/<id>.js) cambia la maquetación, no solo los colores: CSS propio, fuentes, cabecera, chrome,
    decoración y renderers por tipo de slide. Los tipos que no redefine usan los de TYPES.
    Lo que no es fiable (deck subido, enlace…) solo puede elegir un archivo de styles/ por su id: nunca una URL. */
+const ownFile = () => document.currentScript?.getAttribute('src') || document.currentScript?.dataset.file;   // data-file: scripts embedded in an exported HTML
 const STYLE_ID = /^[a-z0-9][a-z0-9-]*$/;
 const styleFactories = new Map(), styleDefs = new Map(), styleLoads = new Map();
-window.registerStyle = fn => { const id = document.currentScript?.getAttribute('src')?.match(/([^/]+)\.js$/)?.[1]; if (id) styleFactories.set(id, fn); };
+window.registerStyle = fn => { const id = ownFile()?.match(/([^/]+)\.js$/)?.[1]; if (id) styleFactories.set(id, fn); };
 const styleAPI = () => ({ ic, words, stmtWords, hd, cell, rt, pad, strip, ramp, numOf, initials, rings, hl, tone, FB, base: { types: TYPES, header: baseHd, chrome: baseChrome, decor: baseDecor } });
 function loadStyle(id) {
   if (styleDefs.has(id)) return Promise.resolve(styleDefs.get(id));
   if (!STYLE_ID.test(String(id))) return Promise.reject(new Error(`Nombre de estilo no válido: "${id}"`));
   if (!styleLoads.has(id)) styleLoads.set(id, new Promise((ok, ko) => {
     const sc = document.createElement('script'); sc.src = `styles/${id}.js`;
-    sc.onload = () => {
+    const ready = () => {
       try {
         const def = styleFactories.get(id)?.(styleAPI());
         if (!def) throw new Error(`styles/${id}.js debe llamar a registerStyle(function (api) { ... return { ... }; })`);
         styleDefs.set(id, def); ok(def);
       } catch (e) { ko(e); }
     };
+    if (styleFactories.has(id)) return ready();
+    sc.onload = ready;
     sc.onerror = () => ko(new Error(`No se encontró styles/${id}.js`));
     document.head.appendChild(sc);
   }).finally(() => styleLoads.delete(id)));
@@ -1826,9 +1828,8 @@ function applyStyle(id, def) {
   const vars = Object.entries(own).map(([k, t]) => `html[data-theme="${k}"]{${Object.entries(t.vars || {}).map(([n, v]) => `${n}:${v}`).join(';')}}`).join('\n');
   $('#style-css').textContent = vars + '\n' + (def?.css || '');
   document.documentElement.dataset.style = id;
-  renderPicker();
   $('#style-fonts')?.remove();
-  if (!def?.fonts?.length) return null;
+  if (!def?.fonts?.length || G.exported) return null;
   return new Promise(ok => {
     const l = document.createElement('link'); l.id = 'style-fonts'; l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?' + def.fonts.map(x => 'family=' + encodeURI(x).replace(/%20/g, '+')).join('&') + '&display=swap';
@@ -1847,13 +1848,13 @@ function cycleStyle() { const l = styleList(), k = l.findIndex(x => x.id === G.s
 function slideHTML(s, i, isStatic = false) {
   const T = (G.types || TYPES)[s.type];
   const meta = G.deck.meta || {};
-  const total = G.deck.slides.length;
-  const c = { i, meta, total, sec: G.secNo[i], static: isStatic, nofoot: !!(T && T.nofoot),
+  const total = G.at?.total ?? G.shown;
+  const c = { i, meta, total, sec: G.at?.sec ?? G.secNo[i], static: isStatic, nofoot: !!(T && T.nofoot),
     logo: meta.logo ? `<img src="${meta.logo}" alt="logo">` : (meta.brand || ''), deckTitle: strip(meta.title || G.deck.slides[0]?.title || '') };
   let body = '', decor = baseDecor(), chrome = '';
   try {
     if (G.style?.decor) decor = G.style.decor(s, c);
-    if (s.chrome !== false) chrome = (G.style?.chrome || baseChrome)(s, c);
+    if (s.chrome !== false) chrome = (G.style?.chrome || baseChrome)(s, { ...c, i: (G.at?.n ?? G.num[i] ?? i + 1) - 1 });   // page numbers skip hidden slides
     if (!T) throw new Error(`Tipo de slide no soportado: "${s.type}"`);
     body = T.render(s, c);
   } catch (e) {
@@ -1863,7 +1864,7 @@ function slideHTML(s, i, isStatic = false) {
   const mode = ['light', 'dark', 'orange'].includes(s.theme) ? s.theme : (T?.theme || 'light');
   const cls = mode === 'light' && G.forceDark ? 'dark' : mode === 'light' ? '' : mode;
   const fx = T && T.fx && s.fx !== false ? '<canvas class="fx"></canvas>' : '';
-  return `<section class="slide t-${s.type} ${cls} ${isStatic ? 'static' : ''}" data-i="${i}" data-mode="${mode}">
+  return `<section class="slide t-${s.type} ${cls} ${isStatic ? 'static' : ''} ${G.hid[i] ? 'is-hid' : ''}" data-i="${i}" data-mode="${mode}">
     ${decor}${fx}
     ${body}
     <div class="chrome">${chrome}</div>
@@ -1885,6 +1886,7 @@ function fitSlide(el) {
 // opts.untrusted → deck de origen no fiable: texto saneado y animaciones con código desactivadas (ver sección 9)
 function buildPresentation(data, opts = {}) {
   const build = ++G.build;
+  document.body.classList.remove('home'); $('#home')?.remove();
   G.source = data; G.styleErr = '';
   const id = opts.style || new URLSearchParams(location.search).get('style') || data.meta?.style || 'default';
   const start = (sid, def) => { const fonts = applyStyle(sid, def); return fonts ? fonts.then(() => { if (build === G.build) renderDeck(data, opts); }) : (renderDeck(data, opts), Promise.resolve()); };
@@ -1908,7 +1910,10 @@ function renderDeck(data, opts) {
   if (['dark', 'light'].includes(deckMode)) { G.forceDark = deckMode === 'dark'; G.deckMode = true; }
   else if (G.deckMode) { G.forceDark = false; G.deckMode = false; }
   let sec = 0;
-  G.secNo = data.slides.map(s => s.type === 'section' ? ++sec : 0);
+  const allHid = data.slides.every(s => s.hidden === true);
+  G.hid = data.slides.map(s => !allHid && s.hidden === true);
+  G.secNo = data.slides.map((s, i) => s.type !== 'section' ? 0 : G.hid[i] ? sec + 1 : ++sec);
+  let num = 0; G.num = G.hid.map(h => (h ? Math.max(1, num) : ++num)); G.shown = num;
   stage.dataset.tr = ['slide', 'fade', 'zoom'].includes(data.meta?.transition) ? data.meta.transition : G.style?.transition || 'slide';
   document.title = strip(data.meta?.title || data.slides[0]?.title || 'Presentación');
   slidesEl.innerHTML = data.slides.map((s, i) => slideHTML(s, i)).join('');
@@ -1918,7 +1923,7 @@ function renderDeck(data, opts) {
   G.cur = -1;
   (document.fonts?.ready || Promise.resolve()).then(() => G.els.forEach(fitSlide));
   const fromHash = opts.slide != null ? opts.slide + 1 : hashSlide();
-  go(fromHash > 0 && fromHash <= G.els.length ? fromHash - 1 : 0, true);
+  go(fromHash > 0 && fromHash <= G.els.length ? fromHash - 1 : G.hid.indexOf(false), true);
   $('#dock [data-act=theme]').classList.toggle('on', G.forceDark);
   $('#dock [data-act=theme] i').className = 'ph ' + (G.forceDark ? 'ph-sun' : 'ph-moon-stars');
 }
@@ -1977,6 +1982,7 @@ function setStep(n, k) {
   if (n === G.cur) G.step = k;
   if (n === G.cur && k > was && el.classList.contains('is-active')) st.slice(was, k).flat().forEach(x => runCounters(x, n, 150));
 }
+const frameOn = f => { const page = window.SLIDES_PAGES?.[f.dataset.src.split('#')[0]]; if (page != null) f.srcdoc = page; else f.src = f.dataset.src; };
 // Re-renders one slide in place, without touching the others (the editor calls it on every change)
 function refreshSlide(i) {
   const old = G.els[i]; if (!old) return;
@@ -1989,7 +1995,7 @@ function refreshSlide(i) {
   setStep(i, G.step);
   el.classList.add('is-active');
   G.fx.get(i)?.start(); G.anims.get(i)?.start();
-  $$('iframe[data-src]', el).forEach(f => { f.src = f.dataset.src; });
+  $$('iframe[data-src]', el).forEach(frameOn);
   G.charts.set(i, mountCharts(el, false));
   return el;
 }
@@ -2082,9 +2088,10 @@ class FX {
 let ptrDown = false;
 const animSrc = new Map(), animReg = new Map();
 // Los archivos de animación llaman a registerAnimation(function (api) {...}); se cargan con <script>, así funcionan también abriendo index.html sin servidor.
-window.registerAnimation = fn => { animReg.set(document.currentScript?.getAttribute('src') || '', fn); };
+window.registerAnimation = fn => { animReg.set(ownFile() || '', fn); };
 const compileAnim = code => new Function('api', `'use strict';\n${code}`);
 function loadAnimFile(path) {
+  if (animReg.has(path)) return Promise.resolve(animReg.get(path));
   if (!animSrc.has(path)) animSrc.set(path, new Promise((resolve, reject) => {
     const sc = document.createElement('script');
     sc.setAttribute('src', path);
@@ -2387,14 +2394,14 @@ function go(n, instant = false, built = false) {
     settleCounters(from); G.fx.get(prev)?.stop(); G.anims.get(prev)?.stop();   // charts stay drawn while the slide leaves
     $$('video', from).forEach(v => v.pause());
     $$('.cmp.drag', from).forEach(c => { c.classList.remove('drag'); c.style.removeProperty('--p'); });
-    clearTimeout(from._t); from._t = setTimeout(() => { from.classList.remove('is-leaving'); if (G.cur !== prev) { $$('iframe[data-src]', from).forEach(f => { f.src = 'about:blank'; }); killCharts(prev); G.fx.get(prev)?.release(); G.anims.get(prev)?.release(); } }, 1000);
+    clearTimeout(from._t); from._t = setTimeout(() => { from.classList.remove('is-leaving'); if (G.cur !== prev) { $$('iframe[data-src]', from).forEach(f => { f.removeAttribute('srcdoc'); f.src = 'about:blank'; }); killCharts(prev); G.fx.get(prev)?.release(); G.anims.get(prev)?.release(); } }, 1000);
   }
   clearTimeout(to._t); to.classList.remove('is-leaving', 'enter');
   if (!instant && prev >= 0) { void to.offsetWidth; to.classList.add('enter'); }
   to.classList.add('is-active');
   clearTimeout(to._e); to._e = setTimeout(() => to.classList.remove('enter'), 1200);
 
-  $$('iframe[data-src]', to).forEach(f => { if (!f.getAttribute('src') || f.src === 'about:blank') f.src = f.dataset.src; });
+  $$('iframe[data-src]', to).forEach(f => { if (!f.hasAttribute('srcdoc') && (!f.getAttribute('src') || f.src === 'about:blank')) frameOn(f); });
   G.fx.get(n)?.start();
   G.anims.get(n)?.start();
   runCounters(to, n);
@@ -2402,13 +2409,15 @@ function go(n, instant = false, built = false) {
   G.timers.push(t);
 
   stage.style.setProperty('--prog', (n + 1) / len);
-  $('#counter').innerHTML = `${pad(n + 1)} <small>/ ${pad(len)}</small>`;
+  $('#counter').innerHTML = `${pad(G.num[n])} <small>/ ${pad(G.shown)}</small>`;
   $('#notes span').textContent = G.deck.slides[n].notes || 'Sin notas para este slide.';
   history.replaceState(null, '', '#' + (G.share ? G.share + '&s=' : '') + (n + 1));
 }
 // → reveals the next build step of the slide before moving on; ← hides the last one, and lands on the previous slide fully built
-const next = () => { const st = G.els[G.cur]?._steps; if (st && G.step < st.length && !editing()) setStep(G.cur, G.step + 1); else go(G.cur + 1); };
-const prev = () => { if (G.step > 0 && !editing()) setStep(G.cur, G.step - 1); else go(G.cur - 1, false, true); };
+// Neighbouring slide that is not hidden (the current one when there is none)
+const beside = d => { let k = G.cur + d; while (G.hid[k]) k += d; return k in G.els ? k : G.cur; };
+const next = () => { const st = G.els[G.cur]?._steps; if (st && G.step < st.length && !editing()) setStep(G.cur, G.step + 1); else go(beside(1)); };
+const prev = () => { if (G.step > 0 && !editing()) setStep(G.cur, G.step - 1); else go(beside(-1), false, true); };
 
 function resetCharts(animate = false) {
   G.charts.forEach((_, i) => killCharts(i));
@@ -2424,7 +2433,7 @@ window.__chartReady = () => {
 function fit() {
   const small = innerWidth <= 900 || innerHeight <= 520;
   document.body.classList.toggle('compact', small);
-  const p = document.fullscreenElement || small ? 0 : 36, vp = $('#viewport');
+  const p = document.fullscreenElement || small || PREVIEW ? 0 : 36, vp = $('#viewport');
   G.scale = Math.min((vp.clientWidth - p * 2) / 1920, (vp.clientHeight - p * 2) / 1080);
   stage.style.setProperty('--s', G.scale);
   stage.style.setProperty('--x', Math.round((vp.clientWidth - 1920 * G.scale) / 2) + 'px');
@@ -2435,7 +2444,7 @@ let rz; addEventListener('resize', () => { fit(); clearTimeout(rz); rz = setTime
 /* ---------- overview ---------- */
 function openOverview() {
   const grid = $('#ov-grid');
-  grid.innerHTML = G.deck.slides.map((s, i) => `<div class="thumb ${i === G.cur ? 'here' : ''}" data-i="${i}" style="--k:${i}" role="button" tabindex="0" aria-label="Slide ${i + 1}"${i === G.cur ? ' aria-current="true"' : ''}><div class="tv">${slideHTML(s, i, true)}</div><span><b>${pad(i + 1)}</b>${strip(s.title || s.text || s.value || s.type).replace(/\*/g, '').slice(0, 40)}</span></div>`).join('');
+  grid.innerHTML = G.deck.slides.map((s, i) => `<div class="thumb ${i === G.cur ? 'here' : ''} ${G.hid[i] ? 'off' : ''}" data-i="${i}" style="--k:${i}" role="button" tabindex="0" aria-label="Slide ${i + 1}"${i === G.cur ? ' aria-current="true"' : ''}><div class="tv">${slideHTML(s, i, true)}</div><span><b>${pad(i + 1)}</b>${strip(s.title || s.text || s.value || s.type).replace(/\*/g, '').slice(0, 40)}</span></div>`).join('');
   document.body.classList.add('ov'); $('#dock [data-act=overview]').classList.add('on');
   G.charts.forEach((_, i) => killCharts(i)); G.fx.forEach(f => f.stop()); G.anims.forEach(a => a.stop());
   requestAnimationFrame(() => { $$('#ov-grid .slide').forEach(fitSlide);
@@ -2454,25 +2463,12 @@ $('#overview').addEventListener('click', e => { if (e.target.id === 'overview') 
 
 /* ---------- acciones ---------- */
 function setTheme(name, quiet) {
-  if (!THEMES[name]) name = 'classic';
+  if (!THEMES[name]) name = THEMES[G.style?.theme] ? G.style.theme : 'classic';
   G.theme = name; document.documentElement.dataset.theme = name;
-  $$('#themes button[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === name));
   if (!quiet && G.els.length) { G.fx.get(G.cur)?.stop(); G.fx.get(G.cur)?.start(); G.anims.get(G.cur)?.start(); resetCharts(false); }
   if (!quiet) toast('Tema: ' + THEMES[name].label);
 }
 function cycleTheme() { const k = Object.keys(THEMES); setTheme(k[(k.indexOf(G.theme) + 1) % k.length]); }
-function togglePalette(force) {
-  const on = force ?? !document.body.classList.contains('themes');
-  document.body.classList.toggle('themes', on); $('#dock [data-act=palette]').classList.toggle('on', on);
-}
-function renderPicker() {
-  const st = styleList();
-  $('#themes').innerHTML = (st.length > 1 ? `<div class="pk-row">${st.map(x => `<button data-y="${x.id}" class="${x.id === G.styleId ? 'on' : ''}">${ic('layout')}${x.label}</button>`).join('')}</div>` : '')
-    + `<div class="pk-row">${Object.entries(THEMES).map(([k, t]) => `<button data-t="${k}" class="${k === G.theme ? 'on' : ''}"><i style="--a:${t.a};--b:${t.b}"></i>${t.label}</button>`).join('')}</div>`;
-}
-$('#themes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.y ? setStyle(b.dataset.y) : setTheme(b.dataset.t); togglePalette(false); });
-document.addEventListener('pointerdown', e => { if (document.body.classList.contains('themes') && !e.target.closest('#themes,#dock')) togglePalette(false); });
-
 function toggleTheme() {
   G.forceDark = !G.forceDark;
   G.els.forEach(el => el.classList.toggle('dark', el.dataset.mode === 'dark' || (G.forceDark && el.dataset.mode === 'light')));
@@ -2492,7 +2488,7 @@ let printing = false;
 function printPrep() {
   if (printing) return; printing = true;
   if (document.body.classList.contains('ov')) closeOverview();
-  document.body.classList.remove('themes', 'help');
+  document.body.classList.remove('help');
   stopAll();
   G.els.forEach((el, i) => { el.classList.add('static'); settleCounters(el); if ($('canvas[data-ci]', el)) G.charts.set(i, mountCharts(el, false, 2)); });
   return Promise.all([...G.anims].map(([, a]) => a.start({ static: true })));
@@ -2520,14 +2516,14 @@ addEventListener('afterprint', printDone);
 $('#dock').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   ({ prev, next, edit: openEditor, overview: () => document.body.classList.contains('ov') ? closeOverview() : openOverview(),
-     palette: () => togglePalette(), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
+     home: goHome, palette: () => openUI('gallery'), html: () => openUI('exportHTML'), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
      load: () => $('#file').click(), paste: openPaste, share: copyLink, print: doPrint, help: () => document.body.classList.add('help') })[b.dataset.act]?.();
 });
 $('#help').addEventListener('click', () => document.body.classList.remove('help'));
 $$('#dock button[data-tip]').forEach(b => { b.type = 'button'; b.setAttribute('aria-label', b.dataset.tip.replace(/\s*\(.*\)$/, '')); b.firstElementChild?.setAttribute('aria-hidden', 'true'); });
 
 addEventListener('keydown', e => {
-  if (editing()) return;                               // the editor has its own shortcuts (editor/editor.js)
+  if (editing() || PREVIEW || !G.els.length || document.body.classList.contains('home')) return;   // the editor has its own shortcuts (editor/editor.js)
   if (e.target.closest?.('input,textarea')) return;
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); doPrint(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2536,25 +2532,25 @@ addEventListener('keydown', e => {
   switch (e.key) {
     case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': if (!ov) { e.preventDefault(); next(); } break;
     case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': if (!ov) { e.preventDefault(); prev(); } break;
-    case 'Home': if (!ov) go(0); break;
-    case 'End': if (!ov) go(G.els.length - 1); break;
-    case 'e': case 'E': openEditor(); break;
+    case 'Home': if (!ov) go(G.hid.indexOf(false)); break;
+    case 'End': if (!ov) go(G.hid.lastIndexOf(false)); break;
+    case 'e': case 'E': if (!G.exported) openEditor(); break;
     case 'g': case 'G': case 'o': case 'O': ov ? closeOverview() : openOverview(); break;
     case 'f': case 'F': toggleFS(); break;
     case 'c': case 'C': cycleTheme(); break;
     case 's': case 'S': cycleStyle(); break;
-    case 'l': case 'L': copyLink(); break;
+    case 'l': case 'L': if (!G.exported) copyLink(); break;
     case 't': case 'T': toggleTheme(); break;
     case 'm': case 'M': toggleSound(); break;
     case 'n': case 'N': document.body.classList.toggle('notes'); $('#dock [data-act=notes]').classList.toggle('on'); break;
     case '?': case 'h': case 'H': document.body.classList.toggle('help'); break;
-    case 'Escape': if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); togglePalette(false); break;
+    case 'Escape': if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
   }
 });
 
 /* ---------- touch: deslizar = cambiar de slide · tocar el 25 % lateral = anterior/siguiente · botón ≡ = menú ---------- */
 let tx = null, ty = 0, tt = 0, tel = null;
-const NOSWIPE = '#ve,.cmp,textarea,input,iframe,video,#paste,#help,#themes,#dock,#notes,#overview,[data-enable-anim]';
+const NOSWIPE = '#ve,.cmp,textarea,input,iframe,video,#paste,#help,#home,#dock,#notes,#overview,[data-enable-anim]';
 // embed: un clic dentro del iframe le da el teclado; al sacar el ratón se devuelve al deck para que ←/→ vuelvan a pasar slides
 slidesEl.addEventListener('mouseout', e => { const f = e.target; if (f.tagName === 'IFRAME' && f.closest('.em') && document.activeElement === f) { f.blur(); window.focus(); } });
 addEventListener('touchstart', e => { if (e.touches.length > 1) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tel = e.target; }, { passive: true });
@@ -2689,10 +2685,18 @@ async function loadFromHash() {
   catch (e) { console.error(e); toast('No se pudo abrir el enlace: ' + e.message, true); return false; }
 }
 addEventListener('hashchange', () => { const d = hashParams().get('d'); if (d && 'd=' + d !== G.share) loadFromHash(); });
+// The deck with the style, colours and mode it is being viewed with (they may differ from its own): for links and exports
+function viewedDeck() {
+  const deck = JSON.parse(JSON.stringify(G.source)), m = deck.meta = deck.meta || {};
+  if (G.styleId === 'default') delete m.style; else m.style = G.styleId;
+  if (G.theme !== (THEMES[m.theme] ? m.theme : G.style?.theme || 'classic')) m.theme = G.theme;
+  if (G.forceDark !== ((m.mode || G.style?.mode) === 'dark')) m.mode = G.forceDark ? 'dark' : 'light';
+  return deck;
+}
 async function copyLink() {
   if (!G.json) return;
   try {
-    const url = location.href.replace(/[#?].*$/, '') + '#d=' + await encodeDeck(G.json), kb = Math.ceil(url.length / 1024);
+    const url = location.href.replace(/[#?].*$/, '') + '#d=' + await encodeDeck(JSON.stringify(viewedDeck())), kb = Math.ceil(url.length / 1024);
     try { await navigator.clipboard.writeText(url); } catch (e) { prompt('Copia el enlace (Ctrl/⌘+C):', url); }
     if (location.protocol === 'file:') toast(`Enlace copiado (${kb} KB), pero apunta a un archivo local: aloja la app para compartirlo`, true);
     else if (url.length > 32000) toast(`Enlace copiado (${kb} KB): es muy largo y algunos chats lo cortan. Alternativa: aloja el JSON y usa ?src=`, true);
@@ -2723,37 +2727,65 @@ $('#paste').addEventListener('click', e => {
 });
 $('#paste textarea').addEventListener('keydown', e => { if (e.key === 'Escape') closePaste(); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('#paste [data-p=open]').click(); });
 addEventListener('paste', e => {                       // Ctrl/⌘+V con la presentación abierta: si es un deck, se abre
-  if (editing() || e.target.closest?.('input,textarea,[contenteditable]')) return;
+  if (editing() || G.exported || e.target.closest?.('input,textarea,[contenteditable]')) return;
   const t = e.clipboardData?.getData('text') || ''; if (!/"slides"\s*:/.test(t)) return;
   e.preventDefault(); loadFromText(t, 'pegado');
 });
 function readFile(f) { if (!f) return; const r = new FileReader(); r.onload = e => loadFromText(e.target.result, f.name); r.readAsText(f); }
 $('#file').addEventListener('change', e => { readFile(e.target.files[0]); e.target.value = ''; });
 let dragN = 0;
-addEventListener('dragenter', e => { e.preventDefault(); if (editing()) return; dragN++; document.body.classList.add('drag'); });
+addEventListener('dragenter', e => { e.preventDefault(); if (editing() || G.exported) return; dragN++; document.body.classList.add('drag'); });
 addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; document.body.classList.remove('drag'); } });
 addEventListener('dragover', e => e.preventDefault());
-addEventListener('drop', e => { e.preventDefault(); dragN = 0; document.body.classList.remove('drag'); if (!editing()) readFile(e.dataTransfer.files[0]); });
+addEventListener('drop', e => { e.preventDefault(); dragN = 0; document.body.classList.remove('drag'); if (!editing() && !G.exported) readFile(e.dataTransfer.files[0]); });
 
 /* ---------- editor visual (editor/): se carga solo al usarlo, para no pesar al presentar ---------- */
+const addScript = src => new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); });
+const addCSS = href => new Promise((ok, ko) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = () => ko(new Error(href)); document.head.appendChild(l); });
+// ui/: gallery of styles, home and HTML export, each in its own file and loaded the first time it is used
+const UI_FILES = { gallery: 'ui/gallery.js', home: 'ui/home.js', exportHTML: 'ui/export-html.js' };
+const uiLoads = {};
+const once = (key, fn) => uiLoads[key] || (uiLoads[key] = fn().catch(e => { delete uiLoads[key]; throw e; }));
+const loadUI = () => once('base', () => Promise.all([addCSS('ui/ui.css'), addScript('ui/ui.js')]));
+async function openUI(name, ...args) {
+  try { await loadUI(); await once(name, () => addScript(UI_FILES[name])); }
+  catch (e) { console.error(e); toast('No se pudo cargar ' + e.message, true); return; }
+  return window.UI[name](...args);
+}
+function goHome() { location.href = location.pathname; }
+
 let editorLoad = null;
 function openEditor() {
   if (document.body.classList.contains('ov')) closeOverview();
-  document.body.classList.remove('themes', 'help', 'notes');
-  if (!editorLoad) editorLoad = new Promise((ok, ko) => {
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'editor/editor.css'; document.head.appendChild(css);
-    const add = (src, next) => { const sc = document.createElement('script'); sc.src = src; sc.onload = next; sc.onerror = () => ko(new Error(src)); document.head.appendChild(sc); };
-    add('editor/schema.js', () => add('editor/editor.js', () => (css.sheet ? ok() : css.addEventListener('load', ok))));
-  }).catch(e => { editorLoad = null; console.error(e); toast('No se pudo cargar el editor: falta ' + e.message, true); throw e; });
+  document.body.classList.remove('help', 'notes');
+  if (!editorLoad) editorLoad = Promise.all([loadUI(), addCSS('editor/editor.css'), addScript('editor/schema.js').then(() => addScript('editor/editor.js'))])
+    .catch(e => { editorLoad = null; console.error(e); toast('No se pudo cargar el editor: falta ' + e.message, true); throw e; });
   return editorLoad.then(() => window.Editor.open(), () => {});
 }
 
 /* ============================================================
    10. INICIO
    ============================================================ */
+// ?preview: shows the slide its parent page sends (ui/ui.js). Only a same-origin parent is trusted; anything else goes through safe mode.
+if (PREVIEW) {
+  document.body.classList.add('preview'); Snd.muted = true;
+  addEventListener('message', async e => {
+    const m = e.data?.slidesPreview; if (!m || e.source !== parent || !Array.isArray(m.deck?.slides)) return;
+    const untrusted = m.untrusted || e.origin !== location.origin;
+    G.at = m.at || null;
+    await buildPresentation(m.deck, { untrusted, animOK: !untrusted, slide: m.slide || 0 });
+    G.els.forEach((el, i) => setStep(i, Infinity));
+    if (m.still) { G.els.forEach(el => { el.classList.add('static'); settleCounters(el); }); G.fx.forEach(f => f.stop()); G.anims.get(G.cur)?.start({ static: true }); }
+  });
+}
 addEventListener('load', async () => {
   fit();
+  if (PREVIEW) { parent.postMessage({ slidesPreviewReady: true }, '*'); return; }
+  const own = $('#deck-data');                          // deck exported to a single file
+  if (own) { G.exported = true; await buildPresentation(JSON.parse(own.textContent), { untrusted: own.dataset.untrusted != null }); return; }
   const params = new URLSearchParams(location.search), src = params.get('src');
+  const local = /^http/.test(location.protocol) && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // the server API only answers to this machine
+  const api = local ? fetch('api/ping').then(r => r.ok && document.body.classList.add('has-api'), () => {}) : null;
   if (src) {
     try {
       const r = await fetch(src); if (!r.ok) throw new Error(r.status);
@@ -2764,6 +2796,8 @@ addEventListener('load', async () => {
     catch (e) { toast('No se pudo cargar ' + src + ' (¿estás sirviendo la carpeta por HTTP?)', true); }
   }
   if (await loadFromHash()) { if (params.has('edit')) openEditor(); return; }
+  await api;
+  if (document.body.classList.contains('has-api') && !['demo', 'edit', 'print', 'style', 'theme'].some(k => params.has(k)) && await openUI('home')) return;
   await buildPresentation(defaultJSON);
   if (params.has('edit')) openEditor();
 });
@@ -2797,7 +2831,7 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
     $$('img', el).forEach(im => { if (im.complete && /placehold\.co/.test(im.currentSrc || im.src) && !/placehold\.co/.test(G.deck.slides[i]?.image || '')) add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + (G.deck.slides[i]?.image || '(see slide)')); });
   });
   for (const [i, sl] of G.deck.slides.entries()) if (sl?.type === 'embed' && SAFE_EMBED.test(String(sl.src || '')) && !G.untrusted) {
-    const ok = await fetch(String(sl.src).split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);
+    const ok = window.SLIDES_PAGES?.[sl.src.split('#')[0]] != null || await fetch(String(sl.src).split('#')[0], { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => false);
     if (!ok) add(i, 'error', `Embedded page not found: ${sl.src}`);
   }
   if (animations) for (const [i, a] of G.anims) {
@@ -2808,7 +2842,7 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
   if (animations) Slides.go(prev >= 0 ? prev : 0);
   return { ok: !issues.some(x => x.severity === 'error'), slides: G.els.length, theme: G.theme, style: G.styleId, issues };
 }
-window.Slides = { load: (deck, opts) => buildPresentation(deck, { srcPath: '', ...opts }), edit: openEditor, go, next, prev, audit: auditDeck, setStyle, styles: () => styleList().map(x => x.id) };
+window.Slides = { load: (deck, opts) => buildPresentation(deck, { srcPath: '', ...opts }), edit: openEditor, gallery: () => openUI('gallery'), exportHTML: o => openUI('exportHTML', o), go, next, prev, audit: auditDeck, setStyle, styles: () => styleList().map(x => x.id) };
 </script>
 </body>
 </html>

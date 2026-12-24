@@ -46,7 +46,18 @@ body.editing #stage,body.editing #stage *{cursor:default}
 .ve-tv{position:relative;width:186px;height:104.625px;overflow:hidden;background:#2a2a2a;pointer-events:none}
 .ve-tv>.slide{inset:auto;left:0;top:0;width:1920px;height:1080px;opacity:1;visibility:visible;transform-origin:0 0;transform:scale(.096875);pointer-events:none}
 .ve-tv>.slide .fx{display:none}
-.ve-railtools{display:flex;justify-content:space-around;padding:6px 12px 0;border-top:1px solid var(--ve-bd)}
+.ve-railtools{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:2px;padding:6px 12px 0;border-top:1px solid var(--ve-bd)}
+.ve-th.sel .ve-thbox{outline-color:var(--brand-l)}
+.ve-th.sel{background:rgba(255,255,255,.09)}
+.ve-th.hid .ve-tv{opacity:.35}
+.ve-hid{position:absolute;right:5px;top:5px;display:grid;place-items:center;width:22px;height:20px;border-radius:5px;background:rgba(0,0,0,.72);color:#fff;font-size:14px}
+.ve-look{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--ve-bd);background:var(--ve-bg2);text-align:left;font-weight:600}
+.ve-look:hover{background:#2c2c2c}
+.ve-look>span{flex:1;font-weight:600}
+.ve-look small{display:block;color:var(--ve-mut);font-size:12px;font-weight:500}
+.ve-lookdot{width:34px;height:34px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+body.editing #stage .ve-live,body.editing #stage .ve-live *{cursor:text;user-select:text;-webkit-user-select:text}
+#stage .ve-live{outline:3px solid var(--brand-l);outline-offset:8px;border-radius:4px;min-width:1ch}
 .ve-dragging{opacity:.4}
 .ve-before{border-top-color:var(--brand-l)!important}
 .ve-after{border-bottom-color:var(--brand-l)!important}
@@ -162,6 +173,7 @@ body.editing #stage,body.editing #stage *{cursor:default}
   body.editing #viewport,body.compact.editing #viewport{inset:48px 0 auto 0;height:32vh}
   .ve-bar{height:48px;gap:4px;padding:0 6px}
   .ve-title,.ve-count{display:none}
+  .ve-status{font-size:0;gap:0}
   .ve-rail{left:0;right:0;top:calc(48px + 32vh);bottom:auto;width:auto;height:86px;flex-direction:row;align-items:center;gap:6px;padding:4px 8px;border:0;border-block:1px solid var(--ve-bd)}
   #ve .ve-new{margin:0;padding:6px;flex:none;font-size:0;gap:0}
   .ve-new i{font-size:20px}
@@ -170,7 +182,7 @@ body.editing #stage,body.editing #stage *{cursor:default}
   .ve-thbox,.ve-rail .ve-tv{width:112px;height:63px}
   .ve-rail .ve-tv>.slide{transform:scale(.058333)}
   .ve-thlab{display:none}
-  .ve-railtools{flex:none;border:0;padding:0;display:grid;grid-template-columns:30px 30px}
+  .ve-railtools{flex:none;border:0;padding:0;grid-template-columns:repeat(4,30px)}
   .ve-railtools .ve-ib{height:30px}
   .ve-panel{left:0;right:0;width:auto;top:calc(48px + 32vh + 86px);border:0}
 }
