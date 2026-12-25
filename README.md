@@ -3,10 +3,11 @@
 A **JSON-driven web presentation engine**: write a deck as one JSON file and present it in the browser with animated transitions, charts, counters, interchangeable layout styles, color themes, speaker notes, PDF export and **full-screen JavaScript animations**. It ships with a complete set of **AI agents and skills** that work with **Claude Code, GitHub Copilot and Codex**, so an assistant can research, write, animate and review presentations for you.
 
 - **One HTML file, no build.** `index.html` is vanilla HTML/CSS/JS. Open it, or serve the folder.
-- **45 slide types** — covers, KPIs, charts, timelines, Gantt, funnels, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **55 slide types** — covers, interactive architecture diagrams from Mermaid code, long-read articles, quizzes, formulas, KPIs, charts, heatmaps, word clouds, timelines, roadmaps, Gantt, funnels, mind maps, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **To present or to read** — short slides for a talk, or full text in columns (`article`) for a handout or report in slide format.
 - **Animated by default** — directional transitions, staggered entrances, counters that count up, drawing charts, word-by-word titles, tilt cards.
 - **Looping canvas animations** that fill a whole slide, to explain processes, algorithms and systems visually.
-- **Layout styles** (`editorial`, `suizo`, `minimal`, `taste`, `pixel` or your own): one file in `styles/` changes the markup, grid, type and chrome of a whole deck, without touching its JSON.
+- **Layout styles** (`editorial`, `suizo`, `minimal`, `taste`, `pixel`, `sala` or your own): one file in `styles/` changes the markup, grid, type and chrome of a whole deck, without touching its JSON.
 - **7 themes** (`classic`, `marino`, `ocean`, `esmeralda`, `violeta`, `carmin`, `masilla`) switchable live.
 - **Agent-ready**: skills, agents, validator and an in-browser audit that any AI tool can run.
 
@@ -41,6 +42,9 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/llm-wiki-karpathy.json` | Karpathy's "LLM Wiki" pattern | 14 | 2 | `classic` |
 | `data/historia-ia-generativa.json` | History of generative AI | 26 | 0 | `violeta` |
 | `data/revolucion-francesa.json` | The French Revolution | 29 | 0 | `carmin` |
+| `data/catalogo-tipos.json` | **Catalogue**: one example of each of the 55 slide types, labelled with its `type` | 60 | 1 | `classic` |
+| `data/demo-lectura.json` | Reading and teaching slides (article, formula, quiz, glossary, references) | 9 | 0 | `ocean` |
+| `data/demo-diagramas.json` | Diagrams from Mermaid code: cloud, sequence, C4, infrastructure, data model, states, classes | 10 | 0 | `ocean` |
 | `data/demo-animaciones.json` | Animation showcase | 5 | 3 | `classic` |
 | `data/demo-embed.json` | Embedded HTML pages (`embed` slide, framed and full screen) | 5 | 0 | `classic` |
 | `data/demo-estilos.json` | Style showcase: press `S` to compare layouts | 11 | 0 | `papel` (`editorial` style) |
@@ -49,7 +53,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/coaches.json` | From great coaches to great engineering managers (English) | 29 | 0 | `classic` |
 | `data/bloque-ii-materiales-fabricacion.json` | Materials and manufacturing, Bloque II (full course unit) | 102 | 41 | `classic` |
 
-With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck, also at `?demo`.
+With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck (55 slides, 50 of the types), also at `?demo`.
 
 ---
 
@@ -82,6 +86,7 @@ The control dock stays out of the way while you navigate: move the mouse to the 
 Press `E` (or the pencil in the dock) to edit the open deck: slides on the left, live preview in the middle, a form with every field of the slide on the right.
 
 - **Slides**: add from a gallery of all types (`N`), duplicate (`Ctrl/Cmd+D`), delete (`Del`), drag to reorder (or `Alt+↑/↓`), change a slide's type keeping its text.
+- **Long text**: when an `article` does not fit, *Dividir en varios slides* spreads it over as many numbered slides as it needs (1/3, 2/3…), cutting between paragraphs or sentences.
 - **Several slides at once**: `Ctrl/Cmd` or `Shift` + click (or `Shift+↑/↓`, `Ctrl/Cmd+A`) selects them; then move, duplicate, delete, hide, copy or cut. `Ctrl/Cmd+C` and `Ctrl/Cmd+V` also work between decks and tabs, and pasting slides as JSON from a chat works too.
 - **Hidden slides** (`H`): kept in the deck but skipped when presenting, in the page numbers and in the PDF.
 - **Write on the slide**: click any text in the preview and type; `Enter` finishes, `Shift+Enter` breaks the line. Its field in the form follows. Text with links or inline styles is edited in the form.
@@ -101,7 +106,7 @@ URL options: `?src=data/x.json` · `&edit` (open in the editor) · `&style=edito
 
 **Export to one HTML file**: the HTML button in the dock downloads the deck as a single `.html` that opens with a double click, offline and without a server: engine, style, animations, images, fonts, icons and charts included (usually 1.5–4 MB). Speaker notes and hidden slides are left out unless you tick them. It tells you what still needs the internet (YouTube, images that refuse to be copied). It needs the app open over HTTP.
 
-**Export to PDF**: open the deck in Chrome/Edge → printer button in the dock (or `Ctrl/Cmd+P`) → *Save as PDF* → Landscape, margins *None*, *Background graphics* on. One 1920×1080 page per slide; animation slides print as a still frame.
+**Export to PDF**: open the deck in Chrome/Edge → printer button in the dock (or `Ctrl/Cmd+P`) → *Save as PDF* → Landscape, margins *None*, *Background graphics* on. One 1920×1080 page per slide; animation slides print as a still frame, and `quiz` slides show their answer.
 
 **Without the print dialog**: `npm run export:pdf -- data/<deck>.json [out.pdf]` (headless Chrome/Edge/Chromium, no dependencies; set `CHROME_PATH` if it is not found, `--theme=ocean` or `--style=editorial` to override them).
 
@@ -134,11 +139,26 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 |---|---|
 | Opening & structure | `cover` `section` `agenda` `closing` |
 | Impact | `hero` `statement` `big-number` `quote` |
-| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
-| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
-| Process & time | `timeline` `process` `cycle` `gantt` `pyramid` `venn` `org` |
+| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `comparison` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
+| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `heatmap` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
+| Process & time | `timeline` `roadmap` `process` `cycle` `gantt` `pyramid` `venn` `mindmap` `org` `diagram` |
+| Reading & teaching | `article` `glossary` `references` `quiz` `formula` |
 | People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `embed` `logos` `code` `figure` |
 | Motion | `animation` |
+
+**A deck to be read.** Use `article` for full text: a blank line starts a paragraph and, at the start of a line, `## ` is a subheading, `- ` a list item and `> ` a pull quote. About 260 words fit in one slide (190 with an image). Ask an agent, or the chat prompt, for a document "in slide format, with the full text" and it keeps the wording instead of summarizing it. See `data/demo-lectura.json`.
+
+**Diagrams from code** (`diagram`): paste [Mermaid](https://mermaid.js.org/) code as it is in your docs (`flowchart`, `sequenceDiagram`, `C4Container`, `architecture-beta`, `classDiagram`, `erDiagram`, `stateDiagram-v2`…) and the slide draws it in the colors of the theme:
+
+```json
+{ "type": "diagram", "title": "Orders",
+  "code": ["flowchart LR", "  user((User)) --> gw[API Gateway]", "  gw --> svc[Orders]", "  svc --> db[(PostgreSQL)]"],
+  "steps": [ { "show": "user, gw", "text": "Everything enters through the gateway." }, { "show": "svc, db", "text": "Orders checks and stores it." } ] }
+```
+
+While presenting: click an element to highlight its connections, zoom with the wheel, a pinch or the buttons, drag to move, and expand it to the whole slide (`Esc` returns). `steps` tells the diagram click by click (`"stepMode": "focus"` highlights parts of a diagram that is already visible); `"build": true` reveals it element by element, or message by message in a sequence. The PDF shows the whole diagram with the numbered explanations. A mistake in the code shows the line and column. Mermaid (≈ 2.7 MB, pinned version) is downloaded only by decks with diagrams; your code never leaves the browser. PlantUML is not supported.
+
+**Equations** (`formula`) use a subset of LaTeX (`\\frac{a}{b}`, `x^2`, `\\sqrt{x}`, Greek letters; every backslash doubled in JSON), drawn by the browser without extra libraries.
 
 **HTML presentations someone sent you.** Rebuilding the content as slides (ask an agent to convert the `.html` into a deck) gives you styles, themes, the editor and a real PDF. To show a page exactly as it is (an interactive demo, a talk you will not edit), copy it with its assets into `embeds/<folder>/` and add an `embed` slide:
 
@@ -157,7 +177,7 @@ node scripts/validate-deck.mjs data/my-deck.json
 
 ### Styles
 
-`meta.style` sets the layout of the whole deck: `editorial` (printed magazine, sidebar spreads) `suizo` (poster type on a hard grid) `minimal` (white page, square corners, hairlines), `taste` (black capitals in Red Hat, flat colour fields, one figure per screen; defaults to the `masilla` theme) or `pixel` (8-bit video game: bitmap type, stepped blocks with hard shadows, HUD footer; brings the `pixel-arcade` and `pixel-consola` themes). Without it, the deck uses the engine's own look. A style is one file that can replace the markup of any slide type, the header, the footer and the CSS; types it does not replace are inherited, so every deck works in every style.
+`meta.style` sets the layout of the whole deck: `editorial` (printed magazine, sidebar spreads) `suizo` (poster type on a hard grid) `minimal` (white page, square corners, hairlines), `taste` (black capitals in Red Hat, flat colour fields, one figure per screen; defaults to the `masilla` theme), `sala` (museum exhibition, each chapter is a room; brings the `sala` and `sala-prusia` themes) or `pixel` (8-bit video game: bitmap type, stepped blocks with hard shadows, HUD footer; brings the `pixel-arcade` and `pixel-consola` themes). Without it, the deck uses the engine's own look. A style is one file that can replace the markup of any slide type, the header, the footer and the CSS; types it does not replace are inherited, so every deck works in every style.
 
 To make one, copy the template and register it:
 
@@ -301,7 +321,7 @@ prompt.md prompt.en.md      chat prompts (ES / EN)
 
 ## Requirements and notes
 
-- A modern evergreen browser (developed and tested in Chromium). Fonts (Inter, JetBrains Mono), Phosphor Icons and Chart.js load from CDNs; the first load needs internet access.
+- A modern evergreen browser (developed and tested in Chromium). Fonts (Inter, JetBrains Mono), Phosphor Icons, Chart.js and (only in decks with diagrams) Mermaid load from CDNs; the first load needs internet access.
 - Node ≥ 18 only for the optional scripts (server, validator, sync); the engine itself needs no tooling.
 - Some built-in UI strings (toasts, tooltips) are still in Spanish; deck content can be in any language.
 - This repository does not include a license file yet.

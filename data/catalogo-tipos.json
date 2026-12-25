@@ -1,0 +1,1611 @@
+{
+  "meta": {
+    "title": "Catálogo de tipos de slide",
+    "date": "Diciembre 2026",
+    "stagger": false
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "cover",
+      "title": "Catálogo de tipos de slide",
+      "subtitle": "Un ejemplo de cada tipo. El nombre de arriba es el que se pone en \"type\"."
+    },
+    {
+      "type": "agenda",
+      "title": "Contenido",
+      "subtitle": "Tipo: agenda",
+      "items": [
+        {
+          "title": "Estructura e impacto"
+        },
+        {
+          "title": "Tarjetas y listas"
+        },
+        {
+          "title": "Datos"
+        },
+        {
+          "title": "Procesos y relaciones"
+        },
+        {
+          "title": "Imágenes y medios"
+        },
+        {
+          "title": "Lectura y enseñanza"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "number": "01",
+      "title": "Estructura e impacto",
+      "subtitle": "Tipo: section. También son de este grupo cover, agenda y closing"
+    },
+    {
+      "type": "hero",
+      "kicker": "hero",
+      "title": "Acelerando el Futuro",
+      "subtitle": "Impulsando el cambio hacia una economía digital y sostenible para más de 30 millones de clientes.",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "type": "statement",
+      "kicker": "statement",
+      "text": "Hacer la banca tan *sencilla* que el cliente deje de notar que está *usándola*.",
+      "source": "Principio rector H2"
+    },
+    {
+      "type": "big-number",
+      "kicker": "big-number",
+      "value": "2.4M",
+      "label": "nuevos clientes digitales",
+      "desc": "Cifra de ejemplo. Un número protagonista con una frase de contexto."
+    },
+    {
+      "type": "quote",
+      "text": "La digitalización no es el objetivo, es el medio para ofrecer una experiencia financiera invisible, segura y sin fricciones.",
+      "author": "Texto de muestra",
+      "role": "Ejemplo del tipo quote"
+    },
+    {
+      "type": "section",
+      "number": "02",
+      "title": "Tarjetas y listas",
+      "subtitle": "Conceptos, opciones, tareas y opiniones"
+    },
+    {
+      "type": "features",
+      "kicker": "features",
+      "title": "Nuestro Enfoque Estratégico",
+      "subtitle": "Tres principios que guían nuestra operativa diaria.",
+      "cards": [
+        {
+          "icon": "ph-rocket-launch",
+          "title": "Innovación Ágil",
+          "text": "Soluciones financieras que se adaptan al ritmo de vida de nuestros clientes.",
+          "style": "orange"
+        },
+        {
+          "icon": "ph-shield-check",
+          "title": "Seguridad Robusta",
+          "text": "Biometría avanzada y protocolos de cifrado de grado militar en cada transacción.",
+          "style": "navy"
+        },
+        {
+          "icon": "ph-leaf",
+          "title": "Impacto Sostenible",
+          "text": "Financiamos el futuro: nuestras carteras priorizan empresas con altos estándares ESG.",
+          "style": "orange"
+        }
+      ]
+    },
+    {
+      "type": "icons",
+      "kicker": "icons",
+      "title": "Catálogo de Servicios",
+      "subtitle": "Capacidades disponibles para nuestros clientes.",
+      "icons": [
+        {
+          "icon": "ph-wallet",
+          "title": "Cartera",
+          "desc": "Finanzas",
+          "color": "orange"
+        },
+        {
+          "icon": "ph-chart-line-up",
+          "title": "Crecimiento",
+          "desc": "Métricas",
+          "color": "navy"
+        },
+        {
+          "icon": "ph-globe-hemisphere-west",
+          "title": "Global",
+          "desc": "Alcance",
+          "color": "orange"
+        },
+        {
+          "icon": "ph-users",
+          "title": "Clientes",
+          "desc": "Enfoque",
+          "color": "navy"
+        },
+        {
+          "icon": "ph-device-mobile",
+          "title": "App móvil",
+          "desc": "Digital first",
+          "color": "navy"
+        },
+        {
+          "icon": "ph-piggy-bank",
+          "title": "Ahorro",
+          "desc": "Cuentas",
+          "color": "orange"
+        },
+        {
+          "icon": "ph-house-line",
+          "title": "Hipotecas",
+          "desc": "Vivienda",
+          "color": "navy"
+        },
+        {
+          "icon": "ph-credit-card",
+          "title": "Tarjetas",
+          "desc": "Pagos",
+          "color": "orange"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "kicker": "bullets",
+      "title": "Próximos pasos",
+      "subtitle": "Decisiones y compromisos para el segundo semestre.",
+      "items": [
+        {
+          "icon": "ph-target",
+          "title": "Aprobar el presupuesto H2",
+          "text": "Validación en el comité de julio."
+        },
+        {
+          "icon": "ph-users-three",
+          "title": "Reforzar el equipo de datos",
+          "text": "12 incorporaciones antes de septiembre."
+        },
+        {
+          "icon": "ph-lightning",
+          "title": "Acelerar Open Banking",
+          "text": "Piloto con 3 partners estratégicos."
+        },
+        {
+          "icon": "ph-flag-checkered",
+          "title": "Revisión trimestral",
+          "text": "Seguimiento de KPIs con el comité de dirección."
+        }
+      ]
+    },
+    {
+      "type": "split-text",
+      "kicker": "split-text",
+      "title": "Análisis del Entorno",
+      "subtitle": "Evaluación macroeconómica para el próximo semestre.",
+      "connector": "arrow",
+      "columns": [
+        {
+          "title": "Desafíos del mercado",
+          "icon": "warning-circle",
+          "text": "La presión regulatoria sobre privacidad y la fluctuación de tipos del BCE imponen <strong>márgenes cada vez más ajustados</strong> en los productos bancarios más tradicionales."
+        },
+        {
+          "title": "Nuestras oportunidades",
+          "icon": "lightbulb",
+          "text": "La IA generativa permite optimizar el riesgo crediticio <strong>en tiempo real</strong> y proyectar una reducción de costes operativos de hasta un 20% anual en retail."
+        }
+      ]
+    },
+    {
+      "type": "versus",
+      "kicker": "versus",
+      "title": "Dos formas de servir al cliente",
+      "subtitle": "Del canal físico al modelo digital-first.",
+      "verdict": "El modelo digital-first reduce el coste por cliente un 38%",
+      "left": {
+        "title": "Modelo tradicional",
+        "icon": "x-circle",
+        "items": [
+          "Dependencia de oficinas físicas",
+          "Procesos manuales y en papel",
+          "Horario de atención limitado",
+          "Decisiones con datos históricos"
+        ]
+      },
+      "right": {
+        "title": "Modelo digital-first",
+        "icon": "check-circle",
+        "items": [
+          "Atención omnicanal 24/7",
+          "Procesos automatizados end-to-end",
+          "Onboarding en menos de 5 minutos",
+          "Decisiones con IA en tiempo real"
+        ]
+      }
+    },
+    {
+      "type": "comparison",
+      "kicker": "comparison",
+      "title": "Qué herramienta elegir",
+      "subtitle": "Opciones frente a criterios (datos de ejemplo)",
+      "highlight": 2,
+      "headers": [
+        "Criterio",
+        "Hoja de cálculo",
+        "Aplicación propia",
+        "Servicio externo"
+      ],
+      "rows": [
+        [
+          "Funciona sin conexión",
+          "yes",
+          "yes",
+          "no"
+        ],
+        [
+          "Varias personas a la vez",
+          "partial",
+          "yes",
+          "yes"
+        ],
+        [
+          "Se adapta a nuestro proceso",
+          "partial",
+          "yes",
+          "no"
+        ],
+        [
+          "Mantenimiento",
+          "Bajo",
+          "Medio",
+          "Ninguno"
+        ],
+        [
+          "Puesta en marcha",
+          "Un día",
+          "Dos meses",
+          "Una semana"
+        ]
+      ]
+    },
+    {
+      "type": "matrix",
+      "kicker": "matrix",
+      "title": "Análisis DAFO",
+      "subtitle": "Posición competitiva de cara a H2.",
+      "axes": {
+        "x": "Factores externos →",
+        "y": "Factores internos →"
+      },
+      "quadrants": [
+        {
+          "title": "Fortalezas",
+          "icon": "barbell",
+          "tone": "orange",
+          "items": [
+            "Marca digital líder",
+            "Base de clientes fiel",
+            "Plataforma cloud-native"
+          ]
+        },
+        {
+          "title": "Debilidades",
+          "icon": "warning",
+          "tone": "navy",
+          "items": [
+            "Deuda técnica en core",
+            "Dependencia de pocos proveedores"
+          ]
+        },
+        {
+          "title": "Oportunidades",
+          "icon": "trend-up",
+          "tone": "blue",
+          "items": [
+            "IA generativa",
+            "Open Banking",
+            "Banca sostenible"
+          ]
+        },
+        {
+          "title": "Amenazas",
+          "icon": "shield-warning",
+          "tone": "navy",
+          "items": [
+            "Nueva regulación",
+            "Entrada de Big Tech",
+            "Ciberataques"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "plans",
+      "kicker": "plans",
+      "title": "Propuesta de valor por segmento",
+      "subtitle": "Tres niveles de servicio, una misma experiencia.",
+      "plans": [
+        {
+          "name": "Esencial",
+          "price": "0€",
+          "period": "/mes",
+          "desc": "Para empezar sin comisiones.",
+          "features": [
+            "Cuenta sin comisiones",
+            "Tarjeta de débito",
+            "App móvil 24/7"
+          ]
+        },
+        {
+          "name": "Plus",
+          "price": "9€",
+          "period": "/mes",
+          "desc": "Más control de tus finanzas.",
+          "highlight": true,
+          "tag": "Recomendado",
+          "features": [
+            "Todo lo de Esencial",
+            "Tarjeta de crédito",
+            "Asesor digital",
+            "Seguros incluidos"
+          ]
+        },
+        {
+          "name": "Premium",
+          "price": "29€",
+          "period": "/mes",
+          "desc": "Atención dedicada.",
+          "features": [
+            "Todo lo de Plus",
+            "Gestor personal",
+            "Inversión avanzada"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "testimonials",
+      "kicker": "testimonials",
+      "title": "Lo que dicen nuestros clientes",
+      "subtitle": "Opiniones inventadas para el ejemplo.",
+      "items": [
+        {
+          "text": "Abrí mi cuenta desde el sofá en cuatro minutos. Así debería ser siempre.",
+          "author": "Marta G.",
+          "role": "Cliente particular",
+          "rating": 5
+        },
+        {
+          "text": "La app es clara y rápida. Resuelvo todo sin llamar a nadie.",
+          "author": "Javier R.",
+          "role": "Autónomo",
+          "rating": 5
+        },
+        {
+          "text": "El asistente me ayudó a ordenar mi ahorro mes a mes.",
+          "author": "Lucía P.",
+          "role": "Cliente joven",
+          "rating": 4
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "kicker": "faq",
+      "title": "Preguntas frecuentes",
+      "subtitle": "Lo que más nos preguntáis sobre el plan.",
+      "items": [
+        {
+          "q": "¿Cuándo estará disponible la App 4.0?",
+          "a": "El despliegue progresivo comenzó en Q2 y será general en Q3."
+        },
+        {
+          "q": "¿Se verán afectados los clientes actuales?",
+          "a": "No. La migración es transparente y sin interrupciones de servicio."
+        },
+        {
+          "q": "¿Cómo se protege mi información?",
+          "a": "Con cifrado extremo a extremo y autenticación biométrica."
+        },
+        {
+          "q": "¿Habrá nuevas comisiones?",
+          "a": "No. Mantenemos nuestro compromiso de cuenta sin comisiones."
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "kicker": "checklist",
+      "title": "Estado de las iniciativas clave",
+      "subtitle": "Seguimiento del comité de dirección.",
+      "items": [
+        {
+          "text": "Cierre del presupuesto H2",
+          "owner": "Finanzas",
+          "date": "Jul",
+          "status": "done"
+        },
+        {
+          "text": "Migración de servicios no críticos",
+          "owner": "Cloud",
+          "date": "Q3",
+          "status": "progress"
+        },
+        {
+          "text": "Certificación de seguridad ISO",
+          "owner": "CISO",
+          "date": "Sep",
+          "status": "progress"
+        },
+        {
+          "text": "Lanzamiento de App 4.0",
+          "owner": "Producto",
+          "date": "Q2",
+          "status": "done"
+        },
+        {
+          "text": "Piloto del asistente de IA",
+          "owner": "Datos",
+          "date": "Q4",
+          "status": "todo"
+        },
+        {
+          "text": "Plan de formación en IA",
+          "owner": "People",
+          "date": "Oct",
+          "status": "todo"
+        }
+      ]
+    },
+    {
+      "type": "scorecard",
+      "kicker": "scorecard",
+      "title": "Objetivos del piloto",
+      "subtitle": "Datos de ejemplo",
+      "items": [
+        {
+          "title": "Reducir el tiempo de alta",
+          "status": "done",
+          "evidence": "De 12 a 5 minutos de media"
+        },
+        {
+          "title": "Cubrir todos los canales",
+          "status": "partial",
+          "evidence": "Falta el canal telefónico"
+        },
+        {
+          "title": "Integrar el sistema antiguo",
+          "status": "fail",
+          "evidence": "Aplazado por falta de documentación"
+        },
+        {
+          "title": "Medir la satisfacción",
+          "status": "na",
+          "evidence": "La encuesta sale el próximo mes"
+        }
+      ]
+    },
+    {
+      "type": "aside",
+      "kicker": "aside",
+      "title": "Ficha de un taller",
+      "subtitle": "Contenido principal con datos al lado",
+      "text": "Una sesión práctica para que el equipo aprenda a preparar una presentación clara.",
+      "items": [
+        {
+          "icon": "ph-target",
+          "title": "Objetivo",
+          "text": "Elegir una sola idea por slide."
+        },
+        {
+          "icon": "ph-pencil-simple",
+          "title": "Actividad",
+          "text": "Reescribir tres slides propias."
+        },
+        {
+          "icon": "ph-chat-circle",
+          "title": "Cierre",
+          "text": "Comentarios por parejas."
+        }
+      ],
+      "side": [
+        {
+          "label": "Duración",
+          "value": "90 min"
+        },
+        {
+          "label": "Material",
+          "items": [
+            "Portátil",
+            "Una presentación propia"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "number": "03",
+      "title": "Datos",
+      "subtitle": "Cifras, tablas y gráficos"
+    },
+    {
+      "type": "number-grid",
+      "kicker": "number-grid",
+      "title": "KPIs Semestrales",
+      "subtitle": "Indicadores de rendimiento clave alcanzados este semestre.",
+      "metrics": [
+        {
+          "value": "+15%",
+          "label": "Margen Bruto",
+          "desc": "Crecimiento vs H1 2025"
+        },
+        {
+          "value": "2.4M",
+          "label": "Nuevos Usuarios",
+          "desc": "Captación 100% digital"
+        },
+        {
+          "value": "85%",
+          "label": "NPS General",
+          "desc": "Satisfacción de clientes"
+        },
+        {
+          "value": "120M€",
+          "label": "Inversión ESG",
+          "desc": "Proyectos sostenibles"
+        }
+      ]
+    },
+    {
+      "type": "gauges",
+      "kicker": "gauges",
+      "title": "Satisfacción y Calidad de Servicio",
+      "subtitle": "Cumplimiento de objetivos clave a cierre de semestre.",
+      "items": [
+        {
+          "value": "92%",
+          "label": "Resolución al primer contacto",
+          "desc": "Objetivo anual: 85%"
+        },
+        {
+          "value": "78%",
+          "label": "Clientes digitales activos",
+          "desc": "+9 pp vs. H1 2025",
+          "color": "navy"
+        },
+        {
+          "value": "64%",
+          "label": "Procesos automatizados",
+          "desc": "Meta H2: 80%",
+          "color": "blue"
+        },
+        {
+          "value": "99%",
+          "label": "Disponibilidad de la app",
+          "desc": "SLA 99.5%"
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "kicker": "bars",
+      "title": "Avance del Plan Estratégico",
+      "subtitle": "Grado de cumplimiento por iniciativa a cierre de semestre.",
+      "items": [
+        {
+          "label": "Migración Cloud",
+          "note": "Servicios no críticos",
+          "value": 82
+        },
+        {
+          "label": "App 4.0",
+          "note": "Rediseño modular",
+          "value": 64
+        },
+        {
+          "label": "Open Banking",
+          "note": "APIs PSD2",
+          "value": 47
+        },
+        {
+          "label": "Asistente IA",
+          "note": "Fase piloto",
+          "value": 28
+        }
+      ]
+    },
+    {
+      "type": "wordcloud",
+      "kicker": "wordcloud",
+      "title": "La voz del cliente",
+      "subtitle": "Tamaño según el número de menciones.",
+      "rotate": true,
+      "caption": "Tamaño proporcional al número de menciones (datos de ejemplo).",
+      "words": [
+        {
+          "text": "rapidez",
+          "weight": 96
+        },
+        {
+          "text": "app",
+          "weight": 88
+        },
+        {
+          "text": "atención",
+          "weight": 74
+        },
+        {
+          "text": "sencillo",
+          "weight": 61
+        },
+        {
+          "text": "comisiones",
+          "weight": 55,
+          "color": "navy"
+        },
+        {
+          "text": "seguridad",
+          "weight": 49
+        },
+        {
+          "text": "transferencias",
+          "weight": 42
+        },
+        {
+          "text": "Bizum",
+          "weight": 38
+        },
+        {
+          "text": "tarjeta",
+          "weight": 35
+        },
+        {
+          "text": "esperas",
+          "weight": 31,
+          "color": "gray"
+        },
+        {
+          "text": "notificaciones",
+          "weight": 27
+        },
+        {
+          "text": "hipoteca",
+          "weight": 24
+        },
+        {
+          "text": "ahorro",
+          "weight": 22
+        },
+        {
+          "text": "chat",
+          "weight": 20
+        },
+        {
+          "text": "oficina",
+          "weight": 18
+        },
+        {
+          "text": "inversión",
+          "weight": 16
+        },
+        {
+          "text": "claridad",
+          "weight": 14
+        },
+        {
+          "text": "diseño",
+          "weight": 12
+        },
+        {
+          "text": "biometría",
+          "weight": 10
+        },
+        {
+          "text": "soporte",
+          "weight": 9
+        },
+        {
+          "text": "cajeros",
+          "weight": 8
+        },
+        {
+          "text": "nómina",
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "type": "heatmap",
+      "kicker": "heatmap",
+      "title": "Cuándo llegan las consultas",
+      "subtitle": "Consultas por franja y día (datos de ejemplo)",
+      "headers": [
+        "Franja",
+        "Lun",
+        "Mar",
+        "Mié",
+        "Jue",
+        "Vie",
+        "Sáb",
+        "Dom"
+      ],
+      "rows": [
+        [
+          "8–11 h",
+          42,
+          38,
+          35,
+          33,
+          29,
+          8,
+          4
+        ],
+        [
+          "11–14 h",
+          61,
+          57,
+          52,
+          49,
+          44,
+          15,
+          7
+        ],
+        [
+          "14–17 h",
+          37,
+          34,
+          36,
+          31,
+          22,
+          11,
+          6
+        ],
+        [
+          "17–20 h",
+          48,
+          51,
+          46,
+          43,
+          27,
+          18,
+          12
+        ],
+        [
+          "20–23 h",
+          19,
+          22,
+          24,
+          21,
+          14,
+          16,
+          null
+        ]
+      ],
+      "caption": "Más color, más consultas."
+    },
+    {
+      "type": "funnel",
+      "kicker": "funnel",
+      "title": "Embudo de Captación Digital",
+      "subtitle": "De la visita a la cuenta operativa.",
+      "stages": [
+        {
+          "label": "Visitas",
+          "value": "120.000",
+          "desc": "Tráfico web y app"
+        },
+        {
+          "label": "Registros",
+          "value": "54.000",
+          "desc": "Inicio de onboarding"
+        },
+        {
+          "label": "Identificados",
+          "value": "36.000",
+          "desc": "Verificación biométrica"
+        },
+        {
+          "label": "Cuentas abiertas",
+          "value": "24.000"
+        },
+        {
+          "label": "Clientes activos",
+          "value": "18.500"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "kicker": "table",
+      "title": "Desglose Financiero H1",
+      "subtitle": "Datos de ejemplo, en millones de euros.",
+      "highlight": 3,
+      "headers": [
+        "Línea de negocio",
+        "Q1 2026",
+        "Q2 2026",
+        "Variación",
+        "Estado"
+      ],
+      "rows": [
+        [
+          "Banca Retail",
+          "450",
+          "485",
+          "+7.7%",
+          "Positivo"
+        ],
+        [
+          "Banca Corporativa",
+          "320",
+          "310",
+          "-3.1%",
+          "Estable"
+        ],
+        [
+          "Mercados Capitales",
+          "180",
+          "215",
+          "+19.4%",
+          "Excelente"
+        ],
+        [
+          "Gestión de Activos",
+          "95",
+          "102",
+          "+7.3%",
+          "Positivo"
+        ]
+      ]
+    },
+    {
+      "type": "charts",
+      "kicker": "charts",
+      "title": "Crecimiento y Mix de Activos",
+      "subtitle": "Evolución trimestral de nuevas cuentas y distribución de la cartera.",
+      "charts": [
+        {
+          "type": "bar",
+          "title": "Nuevos usuarios (miles)",
+          "labels": [
+            "T1",
+            "T2",
+            "T3",
+            "T4"
+          ],
+          "datasets": [
+            {
+              "label": "Cuentas corrientes",
+              "data": [
+                12,
+                19,
+                15,
+                22
+              ],
+              "color": "orange"
+            },
+            {
+              "label": "Cuentas nómina",
+              "data": [
+                5,
+                8,
+                6,
+                9
+              ],
+              "color": "navy"
+            }
+          ]
+        },
+        {
+          "type": "doughnut",
+          "title": "Distribución de activos",
+          "labels": [
+            "Renta fija",
+            "Renta variable",
+            "Fondos ESG",
+            "Liquidez"
+          ],
+          "data": [
+            40,
+            20,
+            25,
+            15
+          ],
+          "center": {
+            "value": "100%",
+            "label": "Cartera"
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "number": "04",
+      "title": "Procesos y relaciones",
+      "subtitle": "Pasos, fechas, jerarquías e ideas"
+    },
+    {
+      "type": "timeline",
+      "kicker": "timeline",
+      "title": "Roadmap Tecnológico 2026",
+      "subtitle": "Hitos clave para la actualización de nuestra infraestructura core.",
+      "steps": [
+        {
+          "date": "Q1 2026",
+          "title": "Migración Cloud",
+          "desc": "Traslado del 60% de los servicios no críticos a la nube."
+        },
+        {
+          "date": "Q2 2026",
+          "title": "Nueva App",
+          "desc": "Versión 4.0 con diseño modular y modo oscuro."
+        },
+        {
+          "date": "Q3 2026",
+          "title": "Open Banking",
+          "desc": "APIs PSD2 mejoradas para agregación financiera."
+        },
+        {
+          "date": "Q4 2026",
+          "title": "Asistente IA",
+          "desc": "Asistente virtual con IA generativa en la app."
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "kicker": "roadmap",
+      "title": "Qué hacemos y en qué orden",
+      "subtitle": "Prioridades sin fechas cerradas",
+      "columns": [
+        {
+          "title": "Ahora",
+          "when": "En marcha",
+          "items": [
+            {
+              "title": "Nueva página de ayuda",
+              "text": "Respuestas a las dudas más repetidas."
+            },
+            {
+              "title": "Formulario único",
+              "text": "Sustituye a los cuatro actuales."
+            }
+          ]
+        },
+        {
+          "title": "Después",
+          "when": "Cuando acabe lo anterior",
+          "items": [
+            {
+              "title": "Avisos por correo",
+              "text": "Estado de cada consulta."
+            },
+            {
+              "title": "Panel para el equipo"
+            }
+          ]
+        },
+        {
+          "title": "Más adelante",
+          "when": "Por confirmar",
+          "items": [
+            {
+              "title": "Chat en directo"
+            },
+            {
+              "title": "Versión en otros idiomas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "process",
+      "kicker": "process",
+      "title": "Cómo lo hacemos",
+      "subtitle": "Un flujo claro desde la idea hasta el impacto.",
+      "steps": [
+        {
+          "icon": "magnifying-glass",
+          "title": "Descubrir",
+          "desc": "Investigamos necesidades reales de cliente y datos de uso."
+        },
+        {
+          "icon": "pencil-ruler",
+          "title": "Diseñar",
+          "desc": "Prototipamos y validamos con usuarios en sprints de dos semanas."
+        },
+        {
+          "icon": "rocket-launch",
+          "title": "Lanzar",
+          "desc": "Despliegue progresivo con feature flags y observabilidad."
+        },
+        {
+          "icon": "chart-line-up",
+          "title": "Medir",
+          "desc": "Iteramos con métricas de negocio y experiencia."
+        }
+      ]
+    },
+    {
+      "type": "cycle",
+      "kicker": "cycle",
+      "title": "Mejora continua",
+      "subtitle": "Un ciclo corto que se repite cada sprint.",
+      "center": "Ciclo de producto",
+      "steps": [
+        {
+          "icon": "magnifying-glass",
+          "title": "Escuchar",
+          "desc": "Feedback de clientes y datos de uso."
+        },
+        {
+          "icon": "pencil-ruler",
+          "title": "Diseñar",
+          "desc": "Prototipos validados en días."
+        },
+        {
+          "icon": "code",
+          "title": "Construir",
+          "desc": "Entrega incremental con calidad."
+        },
+        {
+          "icon": "chart-line-up",
+          "title": "Medir",
+          "desc": "Impacto real sobre los KPIs."
+        }
+      ]
+    },
+    {
+      "type": "gantt",
+      "kicker": "gantt",
+      "title": "Plan de despliegue 2026",
+      "subtitle": "Iniciativas y su calendario por trimestre.",
+      "periods": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "today": 2.4,
+      "rows": [
+        {
+          "label": "Migración Cloud",
+          "note": "Plataforma",
+          "start": 0,
+          "end": 1,
+          "color": "orange",
+          "text": "60% no críticos"
+        },
+        {
+          "label": "App 4.0",
+          "note": "Producto",
+          "start": 1,
+          "end": 2,
+          "color": "navy",
+          "text": "Diseño modular"
+        },
+        {
+          "label": "Open Banking",
+          "note": "APIs",
+          "start": 2,
+          "end": 3,
+          "color": "blue",
+          "text": "PSD2"
+        },
+        {
+          "label": "Asistente IA",
+          "note": "Datos",
+          "start": 3,
+          "end": 3,
+          "color": "orange",
+          "text": "Piloto"
+        }
+      ]
+    },
+    {
+      "type": "pyramid",
+      "kicker": "pyramid",
+      "title": "Estrategia en cuatro niveles",
+      "subtitle": "De los cimientos tecnológicos al impacto en el cliente.",
+      "levels": [
+        {
+          "title": "Impacto en el cliente",
+          "desc": "Experiencia sin fricciones"
+        },
+        {
+          "title": "Productos y servicios",
+          "desc": "Propuesta de valor diferencial"
+        },
+        {
+          "title": "Datos e inteligencia",
+          "desc": "Decisiones en tiempo real"
+        },
+        {
+          "title": "Plataforma tecnológica",
+          "desc": "Cloud, APIs y seguridad"
+        }
+      ]
+    },
+    {
+      "type": "venn",
+      "kicker": "venn",
+      "title": "Donde se cruzan nuestras capacidades",
+      "subtitle": "La ventaja competitiva nace en la intersección.",
+      "center": "Ventaja competitiva",
+      "sets": [
+        {
+          "title": "Tecnología",
+          "desc": "Plataforma cloud-native y APIs abiertas"
+        },
+        {
+          "title": "Datos",
+          "desc": "Modelos de IA sobre información propia"
+        },
+        {
+          "title": "Cliente",
+          "desc": "Confianza y experiencia diferencial"
+        }
+      ]
+    },
+    {
+      "type": "mindmap",
+      "kicker": "mindmap",
+      "title": "Preparar una buena charla",
+      "subtitle": "Una idea central y sus ramas",
+      "center": "Una charla que se recuerda",
+      "branches": [
+        {
+          "icon": "ph-users",
+          "title": "Público",
+          "items": [
+            "Qué sabe ya",
+            "Qué necesita"
+          ]
+        },
+        {
+          "icon": "ph-lightbulb",
+          "title": "Mensaje",
+          "items": [
+            "Una idea principal",
+            "Tres apoyos"
+          ]
+        },
+        {
+          "icon": "ph-path",
+          "title": "Historia",
+          "items": [
+            "Problema",
+            "Giro",
+            "Solución"
+          ]
+        },
+        {
+          "icon": "ph-presentation-chart",
+          "title": "Slides",
+          "items": [
+            "Poco texto",
+            "Una idea en cada una"
+          ]
+        },
+        {
+          "icon": "ph-microphone",
+          "title": "Ensayo",
+          "items": [
+            "En voz alta",
+            "Con reloj"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "kicker": "diagram",
+      "title": "De código Mermaid a diagrama",
+      "subtitle": "Pulsa un elemento para ver sus conexiones; con la rueda te acercas.",
+      "code": [
+        "flowchart LR",
+        "  user((Cliente)) -->|HTTPS| gw[API Gateway]",
+        "  subgraph nube[Red privada]",
+        "    gw --> ped[Pedidos]",
+        "    ped --> db[(Base de datos)]",
+        "    ped -.->|evento| cola{{Cola}}",
+        "    cola -.-> env[Envíos]",
+        "  end"
+      ],
+      "steps": [
+        {
+          "show": "user, gw",
+          "text": "Todo entra por el API Gateway."
+        },
+        {
+          "show": "ped, db",
+          "text": "Pedidos valida y guarda la compra."
+        },
+        {
+          "show": "cola, env",
+          "text": "El envío se prepara después, sin hacer esperar al cliente."
+        }
+      ]
+    },
+    {
+      "type": "org",
+      "kicker": "org",
+      "title": "Organización del programa",
+      "subtitle": "Estructura de gobierno de la transformación.",
+      "root": {
+        "name": "Ana Prieto",
+        "role": "Sponsor ejecutivo",
+        "children": [
+          {
+            "name": "Elena Torres",
+            "role": "Digital",
+            "children": [
+              {
+                "name": "Equipo Cloud",
+                "role": "Plataforma"
+              },
+              {
+                "name": "Equipo App",
+                "role": "Producto"
+              }
+            ]
+          },
+          {
+            "name": "David Ruiz",
+            "role": "Seguridad",
+            "children": [
+              {
+                "name": "SOC",
+                "role": "Operaciones"
+              }
+            ]
+          },
+          {
+            "name": "Sofía Chen",
+            "role": "Datos & IA",
+            "children": [
+              {
+                "name": "Data Eng.",
+                "role": "Ingeniería"
+              },
+              {
+                "name": "Data Sci.",
+                "role": "Modelos"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "section",
+      "number": "05",
+      "title": "Imágenes y medios",
+      "subtitle": "Fotos, vídeo, código y animación"
+    },
+    {
+      "type": "image-text",
+      "kicker": "image-text",
+      "title": "El Cliente en el Centro",
+      "subtitle": "Nuevo modelo de atención omnicanal",
+      "layout": "left-image",
+      "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1200&auto=format&fit=crop",
+      "text": "Hemos rediseñado el flujo de atención para que la transición entre app, teléfono y oficina sea completamente transparente.\n\nNuestro objetivo es resolver el 85% de las incidencias en el primer punto de contacto (First Contact Resolution)."
+    },
+    {
+      "type": "team",
+      "kicker": "team",
+      "title": "Líderes de Transformación",
+      "subtitle": "Personas ficticias.",
+      "members": [
+        {
+          "name": "Elena Torres",
+          "role": "Head of Digital",
+          "image": "https://placehold.co/600x600?text=Foto+1",
+          "desc": "Experta en arquitectura Cloud y producto digital."
+        },
+        {
+          "name": "David Ruiz",
+          "role": "CISO",
+          "image": "https://placehold.co/600x600?text=Foto+2",
+          "desc": "15 años de experiencia en ciberseguridad bancaria."
+        },
+        {
+          "name": "Sofía Chen",
+          "role": "VP Data Analytics",
+          "image": "https://placehold.co/600x600?text=Foto+3",
+          "desc": "Doctora en Machine Learning al frente de la IA del grupo."
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "kicker": "gallery",
+      "title": "Nuestro día a día",
+      "subtitle": "Colaboración, datos y producto trabajando juntos.",
+      "images": [
+        {
+          "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop",
+          "title": "Colaboración",
+          "caption": "Squads multidisciplinares"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop",
+          "title": "Datos",
+          "caption": "Decisiones basadas en evidencia"
+        },
+        {
+          "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=900&auto=format&fit=crop",
+          "title": "Producto",
+          "caption": "Iteración continua"
+        }
+      ]
+    },
+    {
+      "type": "image-cards",
+      "kicker": "image-cards",
+      "title": "Casos de éxito",
+      "subtitle": "Tres iniciativas que ya generan valor.",
+      "cards": [
+        {
+          "tag": "Digital",
+          "title": "Onboarding en 5 minutos",
+          "text": "Alta 100% móvil con verificación biométrica.",
+          "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=900&auto=format&fit=crop"
+        },
+        {
+          "tag": "Datos",
+          "title": "Riesgo en tiempo real",
+          "text": "Modelos de scoring que aprueban en segundos.",
+          "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop"
+        },
+        {
+          "tag": "Sostenible",
+          "title": "Hipoteca verde",
+          "text": "Financiación preferente a viviendas eficientes.",
+          "image": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=900&auto=format&fit=crop"
+        }
+      ]
+    },
+    {
+      "type": "figure",
+      "kicker": "figure",
+      "title": "Plano con anotaciones",
+      "subtitle": "La imagen se muestra entera, sin recortes",
+      "images": [
+        {
+          "image": "https://placehold.co/1400x900?text=Plano",
+          "caption": "Vista general"
+        }
+      ],
+      "source": "Imagen de ejemplo",
+      "points": [
+        {
+          "title": "Entrada",
+          "text": "Acceso principal."
+        },
+        {
+          "title": "Zona de trabajo",
+          "text": "Espacio diáfano."
+        },
+        {
+          "title": "Salida",
+          "text": "Hacia el patio."
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "kicker": "compare",
+      "title": "Del espacio tradicional al colaborativo",
+      "subtitle": "Arrastra el control para comparar.",
+      "beforeLabel": "Antes",
+      "afterLabel": "Después",
+      "before": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1600&auto=format&fit=crop",
+      "after": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "type": "video",
+      "kicker": "video",
+      "title": "La visión en 90 segundos",
+      "subtitle": "Un vistazo a la nueva experiencia digital.",
+      "caption": "Sustituye «src» por una URL de YouTube, Vimeo o un archivo MP4.",
+      "src": "",
+      "poster": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop"
+    },
+    {
+      "type": "embed",
+      "kicker": "embed",
+      "title": "Una página HTML dentro del deck",
+      "src": "embeds/ejemplo/index.html",
+      "caption": "Página de muestra incluida en el proyecto."
+    },
+    {
+      "type": "logos",
+      "kicker": "logos",
+      "title": "Ecosistema de partners",
+      "subtitle": "Alianzas que amplían nuestra capacidad de entrega.",
+      "items": [
+        {
+          "name": "Fintech Labs",
+          "icon": "ph-flask"
+        },
+        {
+          "name": "CloudCore",
+          "icon": "ph-cloud"
+        },
+        {
+          "name": "SecureID",
+          "icon": "ph-fingerprint"
+        },
+        {
+          "name": "DataWorks",
+          "icon": "ph-database"
+        },
+        {
+          "name": "PayFlow",
+          "icon": "ph-credit-card"
+        },
+        {
+          "name": "GreenFund",
+          "icon": "ph-leaf"
+        },
+        {
+          "name": "TrustChain",
+          "icon": "ph-link"
+        },
+        {
+          "name": "InsightAI",
+          "icon": "ph-brain"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "kicker": "code",
+      "title": "Scoring de riesgo en tiempo real",
+      "file": "risk_scoring.py",
+      "highlight": [
+        5,
+        6
+      ],
+      "code": "# Evalúa una solicitud con el modelo de riesgo\nfrom risk import Model\n\nmodel = Model.load(\"credit-v4\")\nscore = model.predict(applicant)\nif score > 0.82:\n    return approve(applicant, limit=12000)\n\n# Derivar a revisión manual\nreturn review(applicant)",
+      "caption": "Código de ejemplo."
+    },
+    {
+      "type": "animation",
+      "kicker": "animation",
+      "title": "Una red neuronal en marcha",
+      "caption": "La señal avanza de la entrada a la salida, capa a capa.",
+      "src": "animations/red-neuronal.js"
+    },
+    {
+      "type": "section",
+      "number": "06",
+      "title": "Lectura y enseñanza",
+      "subtitle": "Texto completo, preguntas y fórmulas"
+    },
+    {
+      "type": "article",
+      "kicker": "article",
+      "title": "La ley de Ohm",
+      "subtitle": "Un texto completo, repartido en columnas",
+      "text": "La ley de Ohm relaciona tres magnitudes que aparecen en cualquier circuito: la tensión, la intensidad y la resistencia. Dice que, en muchos materiales y a temperatura constante, la corriente que circula es proporcional a la tensión aplicada. Si se duplica la tensión, se duplica la corriente.\n\n## Qué significa cada magnitud\n\nLa tensión es la diferencia de potencial entre dos puntos y se mide en voltios. La intensidad es la carga que atraviesa una sección del conductor cada segundo y se mide en amperios. La resistencia expresa cuánto se opone el material al paso de la corriente y se mide en ohmios.\n\n> La resistencia no gasta corriente: transforma energía.\n\nUna confusión habitual es pensar que la corriente se consume al atravesar una resistencia. En un circuito en serie, la intensidad es la misma antes y después. Lo que disminuye es la energía de cada unidad de carga, que se transforma en calor.\n\n## Cuándo deja de cumplirse\n\nNo todos los componentes son óhmicos. En una bombilla de incandescencia, el filamento se calienta y su resistencia aumenta, así que la gráfica de tensión e intensidad se curva. Un diodo apenas conduce en un sentido y conduce con facilidad en el otro.\n\n- Conductores metálicos a temperatura constante: se cumple bien.\n- Filamentos calientes: la resistencia cambia con la temperatura.\n- Diodos y transistores: hace falta otro modelo."
+    },
+    {
+      "type": "glossary",
+      "kicker": "glossary",
+      "title": "Glosario",
+      "items": [
+        {
+          "term": "Tensión",
+          "desc": "Diferencia de potencial eléctrico entre dos puntos. Se mide en voltios."
+        },
+        {
+          "term": "Intensidad",
+          "desc": "Carga que atraviesa una sección del conductor por unidad de tiempo. Se mide en amperios."
+        },
+        {
+          "term": "Resistencia",
+          "desc": "Oposición de un componente al paso de la corriente. Se mide en ohmios."
+        },
+        {
+          "term": "Resistividad",
+          "desc": "Propiedad del material que, con la longitud y la sección, determina la resistencia de un conductor."
+        },
+        {
+          "term": "Potencia",
+          "desc": "Energía transformada por unidad de tiempo. En un componente es la tensión por la intensidad."
+        },
+        {
+          "term": "Componente óhmico",
+          "desc": "El que mantiene constante la relación entre tensión e intensidad."
+        }
+      ]
+    },
+    {
+      "type": "references",
+      "kicker": "references",
+      "title": "Referencias",
+      "items": [
+        {
+          "author": "Ohm, G. S.",
+          "year": "1827",
+          "title": "Die galvanische Kette, mathematisch bearbeitet",
+          "source": "T. H. Riemann, Berlín"
+        },
+        {
+          "author": "Horowitz, P. y Hill, W.",
+          "year": "2015",
+          "title": "The Art of Electronics",
+          "source": "3.ª ed., Cambridge University Press"
+        },
+        {
+          "author": "Tufte, E. R.",
+          "year": "1983",
+          "title": "The Visual Display of Quantitative Information",
+          "source": "Graphics Press"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "kicker": "quiz",
+      "title": "Si la tensión se duplica, ¿qué pasa con la corriente?",
+      "options": [
+        {
+          "text": "Se reduce a la mitad"
+        },
+        {
+          "text": "Se duplica",
+          "correct": true
+        },
+        {
+          "text": "No cambia"
+        },
+        {
+          "text": "Se multiplica por cuatro"
+        }
+      ],
+      "explanation": "I = V / R: con R constante, la corriente es proporcional a la tensión. Lo que se multiplica por cuatro es la potencia.",
+      "subtitle": "La resistencia no cambia."
+    },
+    {
+      "type": "formula",
+      "kicker": "formula",
+      "title": "La ley en una línea",
+      "formula": "I = \\frac{V}{R}",
+      "text": "A más tensión, más corriente; a más resistencia, menos.",
+      "terms": [
+        {
+          "symbol": "I",
+          "text": "Intensidad de corriente",
+          "unit": "amperios (A)"
+        },
+        {
+          "symbol": "V",
+          "text": "Tensión o diferencia de potencial",
+          "unit": "voltios (V)"
+        },
+        {
+          "symbol": "R",
+          "text": "Resistencia",
+          "unit": "ohmios (Ω)"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Elige y combina",
+      "subtitle": "Tipo: closing. Abre el editor (E) y pulsa «Añadir slide» para usar cualquiera."
+    }
+  ]
+}

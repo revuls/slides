@@ -1,5 +1,5 @@
 /* export-html.js — the open deck as ONE .html file that works offline and without a server: the engine, the deck, its style, animations,
-   images, fonts, icons and (if it has charts) Chart.js, all inside. UI.exportHTML() asks for options and downloads it;
+   images, fonts, icons and (if it has them) Chart.js and Mermaid, all inside. UI.exportHTML() asks for options and downloads it;
    UI.exportHTML({ silent: true, notes, hidden }) returns { html, missing } (for tests and scripts). */
 UI.exportHTML = function (opts) {
   const { el, icon, dialog } = UI;
@@ -67,6 +67,9 @@ UI.exportHTML = function (opts) {
       if (!SAFE_SRC.test(src)) { missing.add(src); continue; }
       const code = await text(src);
       if (/registerAnimation\s*\(/.test(code)) await addFile(src); else scripts.push(`<script data-file="${src}">registerAnimation(function (api) {${safeJS(code)}\n});</script>`);
+    }
+    if (deck.slides.some(s => s.type === 'diagram')) {
+      try { scripts.push(`<script>${safeJS(await text(MERMAID.src))}</script>`, '<script>mermaid.initialize({ startOnLoad: false })</script>'); } catch (e) { missing.add('Los diagramas'); }
     }
     if (deck.meta.style) await addFile(`styles/${deck.meta.style}.js`);
     for (const s of deck.slides) {

@@ -7,16 +7,17 @@ OUTPUT
 
 RULES
 1. Use only the slide types and fields in the catalog below, exactly as written. Respect the minimum and maximum number of items of each type. In the examples, `a | b | c` lists the allowed values: write only one of them.
-2. Write slide text in the same language as my content. Be executive, clear and persuasive; sentence case; titles ≤ 8 words; text blocks ≤ 40 words. Inline HTML (`<strong>`, `<br>`) is allowed.
+2. Write slide text in the same language as my content. Be executive, clear and persuasive; sentence case; titles ≤ 8 words; text blocks ≤ 40 words. If I ask for a deck to be **read** (a document or full text in slide format), do not summarize: keep the complete wording in `article` slides, split into parts. Inline HTML (`<strong>`, `<br>`) is allowed.
 3. Numeric values carry their unit inside the string (`"+15%"`, `"2.4M"`, `"120M€"`): the engine animates them counting up.
 4. Icons: Phosphor icon names (`"ph-rocket-launch"`, `"ph-chart-bar"`); use only common, real names.
 5. Images: never invent photo URLs (they break). Use `https://placehold.co/1600x900?text=Short+description` placeholders, or prefer slide types that need no image. I will replace them later. If I provide my own figures (plans, schematics, screenshots, photos), reference them by relative path (e.g. `assets/my-project/schematic.jpg`) and show them with `figure`.
 6. Never invent statistics, quotes or sources. If I gave no data, use qualitative wording or mark estimates with `≈` or ranges.
-7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`{{ANIM_VISUAL}}) with text slides, vary the rhythm (never the same type three times in a row), and close with `closing`. {{ANIM_RULE}}
+7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`{{ANIM_VISUAL}}) with text slides, vary the rhythm (never the same type three times in a row, except the parts of one long `article`), and close with `closing`. {{ANIM_RULE}}
 8. Add `notes` (speaker notes) to the important slides. Set `meta.title`, `meta.date` and `meta.author` when my content gives them; never make up an author.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
 10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
 11. {{EMBED_RULE}}
+12. Pick the precise type: `mindmap` for an idea and its parts, `comparison` for several options against several criteria, `roadmap` for priorities without exact dates (`timeline` or `gantt` when there are dates), `heatmap` for intensity across two dimensions, `wordcloud` for recurring terms, `diagram` (Mermaid code) for software or cloud architecture, call sequences, data models and states: if I give you Mermaid code, keep it. For teaching material add `quiz` and `formula`; for documents, `glossary` and `references` (only real sources that I gave you or that you are certain of).
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): {{STYLES}}. Pick the one that fits the audience. Each style other than `default` comes with its own palette.

@@ -187,6 +187,44 @@
   }
   const copyButton = () => navigator.clipboard?.writeText(copySlides()).catch(() => {});
   // Keeps what both types share: header, notes and the items of the main list
+  /* Splits an article that does not fit into as many slides as it needs, measured with the real layout and the active style.
+     A heading never ends a part; a paragraph longer than a whole slide is cut between sentences. */
+  function splitArticle() {
+    endInline(true);
+    const s = current(), cols = articleCols(s), lines = String(s.text ?? '').split(/\r?\n/), units = [];
+    lines.forEach((l, i) => { if (!l.trim()) return; units.push({ t: l, sep: i && lines[i - 1].trim() ? '\n' : '\n\n' }); });
+    const join = u => u.map((x, i) => (i ? x.sep : '') + x.t).join('');
+    const make = (u, k) => { const o = { ...clone(s), text: join(u), columns: cols, part: '9/9' }; if (k) ['subtitle', 'image', 'caption', 'notes'].forEach(f => delete o[f]); return o; };
+    const fits = (u, k) => {
+      const box = document.createElement('div'), o = make(u, k); box.innerHTML = slideHTML(G.untrusted ? sanitizeDeck(o) : o, G.cur, true);
+      const n = box.firstElementChild; G.els[G.cur].parentElement.append(n);
+      const ok = !overflows($('.body', n), 2); n.remove(); return ok;
+    };
+    const parts = [];
+    while (units.length) {
+      const k = parts.length; let n = 0; while (n < units.length && fits(units.slice(0, n + 1), k)) n++;
+      if (n < units.length) {
+        while (n > 1 && /^\s*#{2,3}\s/.test(units[n - 1].t)) n--;
+        const lead = n === 1 && /^\s*#{2,3}\s/.test(units[0].t) ? 1 : 0;       // only a heading fits before a long paragraph: keep both together
+        if (!n || lead) {
+          const u = units[lead], bits = u.t.match(/[^.!?…]+(?:[.!?…]+["»”)]*\s*|$)/g) || [u.t], head = units.slice(0, lead);
+          let m = 0; while (m < bits.length - 1 && fits([...head, { ...u, t: bits.slice(0, m + 1).join('').trim() }], k)) m++;
+          if (!m || /<[a-z]/i.test(u.t)) n = lead + 1;                          // one endless sentence, or HTML that a cut could break: leave it whole
+          else { units.splice(lead, 1, { ...u, t: bits.slice(0, m).join('').trim() }, { t: bits.slice(m).join('').trim(), sep: '\n\n' }); n = lead + 1; }
+        }
+      }
+      parts.push(make(units.splice(0, n), k));
+    }
+    if (parts.length < 2) return toast('Este texto no se puede dividir más', true);
+    const at = G.cur, was = s.part, list = slides(), same = x => x?.type === 'article' && x.part && x.title === s.title;
+    list.splice(at, 1, ...parts);
+    let a = at, b = at + parts.length;                                           // splitting one part again renumbers the whole run
+    if (was) { while (same(list[a - 1])) a--; while (same(list[b])) b++; }
+    list.slice(a, b).forEach((x, i) => { x.part = `${i + 1}/${b - a}`; });
+    state.sel.clear(); state.anchor = at; commit('deck');
+    toast(`Texto dividido en ${parts.length} slides · ⌘/Ctrl+Z para deshacer`);
+  }
+
   function changeType(type) {
     const old = current(), T = S.types[type], next = clone(T.sample);
     const hasField = k => T.fields.some(f => f.k === k);
@@ -206,6 +244,8 @@
       });
       while (next[newList.k].length < newList.min) next[newList.k].push(clone(T.sample[newList.k][next[newList.k].length % T.sample[newList.k].length]));
     }
+    const grid = x => x?.fields.some(f => f.kind === 'table');                      // table, comparison and heatmap share headers + rows
+    if (grid(typeOf(old)) && grid(T) && old.rows) { next.headers = old.headers; next.rows = old.rows; delete next.highlight; }
     slides()[G.cur] = next; commit('deck');
   }
 
@@ -333,7 +373,7 @@
       return el('details', { class: 've-group', open, ontoggle: e => toggleClosed(key, !e.target.open) }, el('summary', {}, f.label), fieldsFor(f.fields, proxy, key));
     },
     list(f, o, path) { return listField(f, o, path); },
-    table(f, o) { return tableField(o); },
+    table(f, o) { return tableField(o, f); },
     chart(f, o) { return chartField(o); }
   };
   const toggleClosed = (key, closed) => { closed ? state.closed.add(key) : state.closed.delete(key); };
@@ -437,7 +477,7 @@
 
   /* ---------- form: tables and chart data ---------- */
   function gridButton(name, title, fn, disabled) { return btn(name, title, fn, { disabled, class: 've-ib sm' }); }
-  function tableField(o) {
+  function tableField(o, f = {}) {
     if (!Array.isArray(o.headers)) o.headers = [];
     if (!Array.isArray(o.rows)) o.rows = [];
     const redraw = () => { commit('slide'); buildPanel(); };
@@ -446,12 +486,12 @@
     const head = el('tr', {}, o.headers.map((h, c) => el('th', {},
       cell(h, v => { o.headers[c] = v; }, `Cabecera ${c + 1}`),
       el('div', { class: 've-coltools' },
-        gridButton(o.highlight === c ? 'fill:star' : 'star', o.highlight === c ? 'Quitar resaltado' : 'Resaltar columna', () => { if (o.highlight === c) delete o.highlight; else o.highlight = c; redraw(); }),
+        !f.plain && gridButton(o.highlight === c ? 'fill:star' : 'star', o.highlight === c ? 'Quitar resaltado' : 'Resaltar columna', () => { if (o.highlight === c) delete o.highlight; else o.highlight = c; redraw(); }),
         gridButton('x', 'Quitar columna', () => { o.headers.splice(c, 1); o.rows.forEach(r => r.splice(c, 1)); if (o.highlight === c) delete o.highlight; else if (o.highlight > c) o.highlight--; redraw(); }, cols <= 2)))), el('th', {}));
     const body = o.rows.map((r, n) => el('tr', {}, o.headers.map((_, c) => el('td', {}, cell(r[c], v => { r[c] = v; }, `Fila ${n + 1}, columna ${c + 1}`))), el('td', { class: 've-rowtools' },
       gridButton('caret-up', 'Subir fila', () => { arrMove(o.rows, n, n - 1); redraw(); }, n === 0),
       gridButton('x', 'Quitar fila', () => { o.rows.splice(n, 1); redraw(); }, o.rows.length <= 1))));
-    return el('div', { class: 've-list' }, el('div', { class: 've-listhd' }, el('b', {}, 'Tabla'), el('span', {}, `${o.rows.length} filas · máx. 8 recomendado`)),
+    return el('div', { class: 've-list' }, el('div', { class: 've-listhd' }, el('b', {}, 'Tabla'), el('span', {}, `${o.rows.length} filas · máx. ${f.max || 8} recomendado`)), f.hint && el('small', {}, f.hint),
       el('div', { class: 've-gridwrap' }, el('table', { class: 've-grid' }, el('thead', {}, head), el('tbody', {}, body))),
       el('div', { class: 've-row' },
         el('button', { type: 'button', class: 've-btn', onclick: () => { o.rows.push(o.headers.map(() => '')); redraw(); } }, icon('plus'), 'Fila'),
@@ -613,7 +653,8 @@
     if (!refs.notice?.isConnected) return;
     const here = state.issues.filter(x => x.slide === G.cur + 1), zoom = $$('.body > *', G.els[G.cur]).map(c => c.style.zoom).find(Boolean);
     const lines = here.map(x => el('div', { class: x.severity }, icon(x.severity === 'error' ? 'warning-octagon' : 'warning'), x.message));
-    if (zoom) lines.unshift(el('div', { class: 'warning' }, icon('warning'), 'El contenido no cabe y se ha reducido: acorta el texto o divide el slide.'));
+    if (zoom) lines.unshift(el('div', { class: 'warning' }, icon('warning'), current().type === 'article' ? 'El texto no cabe y se ha reducido.' : 'El contenido no cabe y se ha reducido: acorta el texto o divide el slide.',
+      current().type === 'article' && el('button', { type: 'button', class: 've-btn', onclick: splitArticle }, icon('scissors'), 'Dividir en varios slides')));
     refs.notice.replaceChildren(...lines); refs.notice.hidden = !lines.length;
   }
   function updateCounter() {

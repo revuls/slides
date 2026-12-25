@@ -8,16 +8,17 @@ OUTPUT
 
 RULES
 1. Use only the slide types and fields in the catalog below, exactly as written. Respect the minimum and maximum number of items of each type. In the examples, `a | b | c` lists the allowed values: write only one of them.
-2. Write slide text in the same language as my content. Be executive, clear and persuasive; sentence case; titles ≤ 8 words; text blocks ≤ 40 words. Inline HTML (`<strong>`, `<br>`) is allowed.
+2. Write slide text in the same language as my content. Be executive, clear and persuasive; sentence case; titles ≤ 8 words; text blocks ≤ 40 words. If I ask for a deck to be **read** (a document or full text in slide format), do not summarize: keep the complete wording in `article` slides, split into parts. Inline HTML (`<strong>`, `<br>`) is allowed.
 3. Numeric values carry their unit inside the string (`"+15%"`, `"2.4M"`, `"120M€"`): the engine animates them counting up.
 4. Icons: Phosphor icon names (`"ph-rocket-launch"`, `"ph-chart-bar"`); use only common, real names.
 5. Images: never invent photo URLs (they break). Use `https://placehold.co/1600x900?text=Short+description` placeholders, or prefer slide types that need no image. I will replace them later. If I provide my own figures (plans, schematics, screenshots, photos), reference them by relative path (e.g. `assets/my-project/schematic.jpg`) and show them with `figure`.
 6. Never invent statistics, quotes or sources. If I gave no data, use qualitative wording or mark estimates with `≈` or ranges.
-7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`) with text slides, vary the rhythm (never the same type three times in a row), and close with `closing`. Do NOT use `animation` slides: they are not supported in this mode.
+7. Structure the story: open with `cover`, separate blocks with `section`, alternate visual slides (`hero`, `big-number`, `charts`, `gallery`, `figure`) with text slides, vary the rhythm (never the same type three times in a row, except the parts of one long `article`), and close with `closing`. Do NOT use `animation` slides: they are not supported in this mode.
 8. Add `notes` (speaker notes) to the important slides. Set `meta.title`, `meta.date` and `meta.author` when my content gives them; never make up an author.
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
 10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
 11. Do NOT use `embed` slides: decks pasted into the app cannot show embedded pages.
+12. Pick the precise type: `mindmap` for an idea and its parts, `comparison` for several options against several criteria, `roadmap` for priorities without exact dates (`timeline` or `gantt` when there are dates), `heatmap` for intensity across two dimensions, `wordcloud` for recurring terms, `diagram` (Mermaid code) for software or cloud architecture, call sequences, data models and states: if I give you Mermaid code, keep it. For teaching material add `quiz` and `formula`; for documents, `glossary` and `references` (only real sources that I gave you or that you are certain of).
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): `default` (rounded cards, gradients; used when `meta.style` is omitted) · `editorial` (printed magazine: serif type on paper, hairline rules, sidebar spreads; for essays, culture, reports and storytelling) · `minimal` (very clean: white background, square corners, black type, hairlines and generous empty space; for business, product and technical talks) · `pixel` (8-bit video game: bitmap type, square blocks with stepped corners and hard shadows, HUD footer with an energy bar, RPG dialog boxes; for games, tech, education and playful talks; palettes `pixel-arcade` (default), `pixel-consola`) · `sala` (museum exhibition look made with the impeccable skill: each chapter is a room with its own painted wall, serif wall lettering in Ibarra Real Nova, object labels instead of cards, figures as an inventory list; for cultural, historical, scientific or educational talks; palettes `sala` (default), `sala-prusia`) · `suizo` (bold Swiss poster: heavy capitals, hard grid that fills the slide, flat color blocks; for keynotes, launches and manifestos) · `taste` (flat type-only look from tasteskill: black capitals in Red Hat, a headline cut by the seam of two colour fields, one figure per screen, no cards or icons; for talks where words and numbers carry the slide). Pick the one that fits the audience. Each style other than `default` comes with its own palette.
@@ -57,7 +58,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 }
 ```
 
-**Writing rules (apply to every type)**: titles ≤ 8 words, text blocks ≤ 40 words, sentence case. Numeric values carry their unit inside the string (`"+15%"`, `"2.4M"`, `"120M€"`, `"≈27M"`) because the engine animates them counting up from zero. Icons are [Phosphor](https://phosphoricons.com) names with or without the `ph-` prefix (`"ph-rocket-launch"`). Images are absolute `https://` URLs (Unsplash `https://images.unsplash.com/photo-…` or `https://placehold.co/…`) or the author's own files under `assets/<deck>/`, relative to `index.html` (the validator checks they exist); a failing image is replaced by a placeholder automatically. Colors by keyword: `orange` (brand), `navy` (ink), `blue` (secondary), plus `amber`, `sky`, `gray` in charts.
+**Writing rules (apply to every type)**: titles ≤ 8 words, text blocks ≤ 40 words (except the reading slides `article` and `glossary`), sentence case. Numeric values carry their unit inside the string (`"+15%"`, `"2.4M"`, `"120M€"`, `"≈27M"`) because the engine animates them counting up from zero. Icons are [Phosphor](https://phosphoricons.com) names with or without the `ph-` prefix (`"ph-rocket-launch"`). Images are absolute `https://` URLs (Unsplash `https://images.unsplash.com/photo-…` or `https://placehold.co/…`) or the author's own files under `assets/<deck>/`, relative to `index.html` (the validator checks they exist); a failing image is replaced by a placeholder automatically. Colors by keyword: `orange` (brand), `navy` (ink), `blue` (secondary), plus `amber`, `sky`, `gray` in charts.
 
 **Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
 
@@ -148,6 +149,12 @@ The second column is highlighted. 2 columns get the connector badge; up to 3 col
  "right":{"title":"…","icon":"ph-check-circle","items":["…","…"]}}
 ```
 
+### `comparison` — options (columns, ≤ 5) against criteria (rows, ≤ 8)
+```json
+{"type":"comparison","title":"…","subtitle":"…","highlight":2,"headers":["Criterion","Option A","Option B"],"rows":[["Works offline","no","yes"],["Price","Low","Medium"],["Support","partial","yes"]]}
+```
+Same shape as `table`. The cells `yes`, `no` and `partial` become icons; any other text is shown as is. `highlight` marks the recommended option (column index, from 1). Use `versus` for two options argued in prose and `table` for figures.
+
 ### `matrix` — 2×2 (SWOT, prioritization). Order: top-left, top-right, bottom-left, bottom-right
 ```json
 {"type":"matrix","title":"…","subtitle":"…","axes":{"x":"Horizontal label","y":"Vertical label"},
@@ -201,6 +208,12 @@ Long values shrink automatically (`"≈300.000"`).
 ```
 Size follows `weight` (any positive number, e.g. mentions); without weights the order sets the size (first = largest). Color comes from the weight unless `color` is set. `rotate: true` turns some small words vertical. The layout is deterministic, so the overview and PDF match. Use real counts or say they are illustrative.
 
+### `heatmap` — table coloured by intensity (2–10 rows, 2–12 value columns)
+```json
+{"type":"heatmap","title":"…","subtitle":"…","headers":["Slot","Mon","Tue","Wed"],"rows":[["Morning",12,18,25],["Evening",30,34,null]],"min":0,"max":50,"showValues":true,"caption":"optional source or note"}
+```
+Same shape as `table`: the first cell of each row is its label, the rest are numbers (or strings with a unit such as `"45%"`); `null` = no data. The scale goes from the lowest to the highest value unless `min`/`max` are set. `showValues: false` leaves only the colour.
+
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
 {"type":"funnel","title":"…","subtitle":"…","stages":[{"label":"Visits","value":"120.000","desc":"optional"}]}
@@ -227,6 +240,18 @@ Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every da
 ```json
 {"type":"timeline","title":"…","subtitle":"…","steps":[{"date":"Q1 2026","title":"…","desc":"…"}]}
 ```
+
+### `roadmap` — horizons side by side: now, next, later (2–4 columns, ≤ 5 items each)
+```json
+{"type":"roadmap","title":"…","subtitle":"…","columns":[{"title":"Now","when":"Q1 (optional)","items":[{"title":"…","text":"optional detail"},"plain string"]},{"title":"Next","items":["…"]},{"title":"Later","items":["…"]}]}
+```
+For priorities without exact dates. With dates use `timeline`; with durations that overlap, `gantt`.
+
+### `mindmap` — central idea with 2–6 branches (≤ 4 short ideas each)
+```json
+{"type":"mindmap","title":"…","subtitle":"…","center":"Central idea","branches":[{"icon":"ph-lightbulb","title":"…","items":["…","…"]}]}
+```
+The first half of the branches goes on the left, the rest on the right.
 
 ### `process` — chevron flow (2–5 steps)
 ```json
@@ -259,6 +284,15 @@ A row may use `"span"` instead of `"end"`. `"todayLabel"` changes the marker tex
 ```json
 {"type":"org","title":"…","subtitle":"…","root":{"name":"…","role":"…","image":"https://… (optional)","children":[{"name":"…","role":"…","children":[]}]}}
 ```
+
+### `diagram` — a diagram drawn from Mermaid code (architecture, sequences, C4, data models, states)
+```json
+{"type":"diagram","title":"…","subtitle":"…","caption":"optional source or note",
+ "code":["flowchart LR","  user((User)) -->|HTTPS| gw[API Gateway]","  subgraph cloud[Private network]","    gw --> svc[Orders]","    svc --> db[(PostgreSQL)]","  end"],
+ "steps":[{"show":"user, gw","text":"What this part does"},{"show":"svc, db, gw>svc","text":"…"}],"stepMode":"reveal | focus"}
+```
+`code` is Mermaid (an array of lines, or one string with `\n`): `flowchart`, `sequenceDiagram`, `C4Context`/`C4Container`, `architecture-beta`, `classDiagram`, `erDiagram`, `stateDiagram-v2`, `block-beta`, `gitGraph`, `requirementDiagram`… Escape double quotes in labels (`\"`). No PlantUML, no `click` callbacks, no theme settings (the slide's colors are applied). Prefer `LR` (slides are wide), short labels and ≤ ≈ 12 elements; split bigger diagrams into several slides. The audience can click an element to see its connections, zoom and drag.
+`steps` (optional, ≤ 12, one click each): `show` lists ids of the code, separated by commas, and `a>b` for a connection (in a sequence, also the number of the message); a connection appears with its second end unless you name it. What no step names is visible from the start; repeating something already shown highlights it. `"stepMode":"focus"`: everything is visible and each step highlights its part. Without `steps`, `"build": true` reveals the elements in the order of the code (messages, in a sequence). The PDF shows the whole diagram and the numbered texts.
 
 ## People, images and media
 
@@ -305,6 +339,39 @@ Use text names or generic icons; never fabricate real third-party logos.
 ```
 `highlight` holds 1-based line numbers.
 
+## Reading slides (decks that are read, not presented)
+
+### `article` — long text in 1–3 columns (up to ≈ 260 words; ≈ 190 with an image, ≈ 150 in one column; more if it has few subheadings)
+```json
+{"type":"article","title":"…","subtitle":"…","text":"First paragraph.\n\n## Subheading\n\nSecond paragraph.\n\n- List item\n- List item\n\n> Pull quote","columns":2,"image":"https://… (optional side image)","caption":"optional image caption","source":"optional source line","part":"1/3"}
+```
+`text` is one string. A blank line starts a paragraph; at the start of a line, `## ` is a subheading, `- ` a list item and `> ` a pull quote. Omit `columns` (1, 2 or 3; at most 2 with an image) to choose by length. Longer text: continue in more `article` slides with the same `title` and `part` `"1/3"`, `"2/3"`…, cut between paragraphs; never shorten by cramming. In the editor, *Dividir en varios slides* does it. Use it when the deck will be read on its own (handout, report, study notes); for a talk, keep the text in `notes`.
+
+### `glossary` — terms and definitions (2–12; two columns above 3, three above 8)
+```json
+{"type":"glossary","title":"…","subtitle":"…","items":[{"term":"…","desc":"Definition in one or two sentences."}]}
+```
+
+### `references` — numbered bibliography (1–10; two columns above 5)
+```json
+{"type":"references","title":"…","subtitle":"…","items":[{"author":"Surname, N.","year":"2024","title":"…","source":"Journal or publisher","url":"https://…"},"Plain string with the whole reference"]}
+```
+Only `title` is required. `url` is shown as text. List only sources that exist and that you used.
+
+## Teaching slides
+
+### `quiz` — question with 2–6 options; one more click reveals the answer
+```json
+{"type":"quiz","title":"The question?","subtitle":"…","options":[{"text":"…"},{"text":"…","correct":true}],"explanation":"Why (optional, shown with the answer)"}
+```
+At least one option needs `"correct": true` (several are allowed). The overview, the editor and the PDF show the answer.
+
+### `formula` — one equation and the meaning of its symbols
+```json
+{"type":"formula","title":"…","subtitle":"…","formula":"x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}","text":"What it says, in one sentence (optional)","terms":[{"symbol":"v_0","text":"Initial speed","unit":"m/s"}]}
+```
+`formula` and `symbol` take a LaTeX subset (double every backslash in JSON): `^`, `_`, `{ }`, `\frac`, `\sqrt[n]{}`, `\text{}`, `\vec`, `\bar`, `\hat`, `\left( \right)`, Greek letters, `\cdot \times \pm \leq \geq \neq \approx \infty \to \sum \prod \int \lim \partial \nabla`, and function names such as `\sin`. No matrices or environments. Separate one-letter variables with spaces (`a b c`): three letters or more in a row are read as one word. `terms` ≤ 6.
+
 ## Technical and academic slides
 
 ### `aside` — main content + labelled side column (template-style brief)
@@ -314,7 +381,7 @@ Use text names or generic icons; never fabricate real third-party logos.
  "card":{"title":"LABEL","text":"Highlighted box under the list (optional)"},
  "side":[{"label":"LABEL","value":"2 min","text":"…"},{"label":"LABEL","items":["…","…"]}]}
 ```
-Main column needs `text`, `items` (≤ 8; strings allowed; two columns above 4 when there is no `card`) or `card`. `side` holds ≤ 4 blocks, each with `value` (big counter), `text` and/or `items`.
+Main column needs `text`, `items` (≤ 8; strings allowed; two columns above 4 when there is no `card`) or `card`. Without `side` the main column takes the full width. `side` holds ≤ 4 blocks, each with `value` (big counter), `text` and/or `items`.
 
 ### `figure` — 1–3 whole images (plans, schematics, screenshots, own photos) + numbered annotations
 ```json

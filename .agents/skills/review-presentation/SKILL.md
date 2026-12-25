@@ -23,7 +23,7 @@ Errors must be fixed. Warnings are judgment calls: fix them unless there is a re
    await Slides.audit()      // → { ok, slides, theme, issues: [{ slide, type, severity, message }] }
    ```
    It reports render errors, content that overflowed and was auto-shrunk, content outside the safe area, images replaced by placeholders and animations that fail or do not run. Slides with `zoom` shrinking are usually too dense: shorten or split.
-4. Visual spot-check (screenshots if you can): cover, the densest slide, every `animation`, every `table`/`charts`/`figure`/`scorecard`, the closing slide. Look for text over busy areas, clipped labels, low contrast, awkward empty space.
+4. Visual spot-check (screenshots if you can): cover, the densest slide, every `animation`, every `table`/`charts`/`heatmap`/`figure`/`scorecard`/`article`/`formula`/`diagram`, the closing slide. Look for text over busy areas, clipped labels, low contrast, awkward empty space.
 5. Press `G` (overview) to see the rhythm of the whole deck, `T` for dark mode, `C` to cycle themes. If the deck sets `meta.style`, the audit result reports it in `style`; an error at slide 0 means the style failed to load.
 
 No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user to run `await Slides.audit()` and paste the result.
@@ -31,7 +31,7 @@ No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user t
 ## Pass 3 — Content review checklist
 
 **Story**: clear hook, logical sections, one idea per slide, a takeaway at the end, `cover` first and `closing` last. Length fits the time (≈ 1 slide/minute).
-**Density**: titles ≤ 8 words; blocks ≤ 40 words; ≤ 4–5 items per list; no wall-of-text slides.
+**Density**: titles ≤ 8 words; blocks ≤ 40 words; ≤ 4–5 items per list; no wall-of-text slides, except `article` in decks meant to be read (≤ ≈ 260 words each, never auto-shrunk).
 **Rhythm**: slide types vary (no three in a row); visual slides (`big-number`, `charts`, `hero`, `animation`) are spread out.
 **Numbers**: units inside the strings; consistent formatting; ranges and `≈` for estimates; totals add up; chart `data` length equals `labels`.
 **Facts**: every date, figure, name and causal claim is correct and sourced; dated knowledge is flagged; nothing invented. Spot-check at least five claims (the most striking ones first) and use the `research-topic` skill for doubtful ones.
@@ -39,6 +39,9 @@ No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user t
 **Notes**: key slides have `notes` (sources, caveats, what to say).
 **Images & logos**: no fabricated third-party logos; placeholders replaced or acknowledged; alt-worthy context in captions. Local images (`assets/<deck>/…`) exist and are the author's own or credited in `source`; drawings and schematics use `figure` (never a cropping type such as `image-text` or `hero`).
 **Technical / academic decks**: `scorecard` statuses agree with their `evidence` and with the results slides; `aside` side columns hold ≤ 4 short blocks; claims about what works are backed by a test or capture.
+**Reading and teaching slides**: the parts of a long `article` share the title and are numbered in order, with nothing lost between them; each `quiz` marks the right option and its `explanation` agrees (the PDF shows the answer); every symbol of a `formula` is explained in `terms`; `references` exist and are used in the deck.
+**Diagrams**: the audit reports code that does not draw (with its line), text that ends up too small and `steps` that name something missing. Check that the direction of every arrow is right, that names match the rest of the deck, and click through the steps.
+**Comparisons**: `comparison` and `heatmap` cells are sourced or labelled as examples; the highlighted option follows from the criteria shown.
 **Language**: consistent language and sentence case; no typos; terminology consistent.
 
 ## Pass 4 — Animation review

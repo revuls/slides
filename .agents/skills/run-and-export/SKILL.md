@@ -38,7 +38,7 @@ The control dock stays hidden while you navigate; it appears when the mouse appr
 
 1. Open the deck in Chrome/Edge and wait for the first slide to render.
 2. `Ctrl/Cmd+P` (or the dock's printer button) → **Save as PDF**. Both paths first put every slide in its final state (no entrance animations, counters and charts finished, animation slides frozen on a representative frame) and restore the live deck afterwards.
-3. Layout **Landscape**, margins **None**, enable **Background graphics**. Every slide becomes one 1920×1080 page (N slides → N pages); charts and counters are rendered in their final state and animation slides print as a still frame.
+3. Layout **Landscape**, margins **None**, enable **Background graphics**. Every slide becomes one 1920×1080 page (N slides → N pages); charts and counters are rendered in their final state and animation slides print as a still frame. `quiz` slides print with the answer shown: to hand out the questions alone, use a copy of the deck with those slides changed to `bullets`.
 
 **Without the print dialog** (scripts, CI, agents):
 
@@ -75,4 +75,5 @@ Caution: animation slides **execute JavaScript from the deck**. A deck is truste
 | `embed` slide shows a placeholder | Wrong or missing `src` (must be `embeds/…/*.html`; `Slides.audit()` reports missing files), a safe-mode deck (shared link, pasted, uploaded), or the overview/PDF, which always show the `poster`. |
 | `embed` page loads but part of it fails | It runs sandboxed without same-origin access: `fetch()`/XHR to this server, cookies and `localStorage` fail. Inline the data or load it with `<script src>`; files referenced by `<img>`, `<link>`, `<script>` work. |
 | Arrow keys stop working on an `embed` slide | The page has the keyboard after a click; move the pointer out of it (or click outside it). |
+| "No se pudo descargar Mermaid" in a diagram | The library comes from a CDN: connect, or export the deck to one HTML file beforehand (it embeds Mermaid and works offline). |
 | Fonts/icons missing offline | They load from CDNs; connect once or self-host them. |

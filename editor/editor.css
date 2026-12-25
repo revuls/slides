@@ -80,7 +80,7 @@ body.editing #stage .ve-live,body.editing #stage .ve-live *{cursor:text;user-sel
 #ve :is(input,textarea,select):hover{border-color:rgba(255,255,255,.28)}
 #ve select{appearance:auto;color-scheme:dark}
 #ve input::placeholder,#ve textarea::placeholder{color:rgba(255,255,255,.34)}
-#ve .ve-mono{font:12.5px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
+#ve .ve-mono{font:12.5px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace;white-space:pre;overflow:auto;font-variant-ligatures:none}
 .ve-err{color:#ff9a9a!important}
 .ve-check{display:flex;flex-wrap:wrap;align-items:center;gap:8px;cursor:pointer;font-weight:500}
 .ve-check input{width:18px;height:18px;margin:0;accent-color:var(--brand)}

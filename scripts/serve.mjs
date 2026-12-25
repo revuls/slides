@@ -5,7 +5,6 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, rename, stat, mkdir, readdir, copyFile, rm } from 'node:fs/promises';
 import { resolve, extname, join, dirname, normalize, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateDeck } from './validate-deck.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.argv[2] || process.env.PORT || 8765);
@@ -44,7 +43,10 @@ async function backup(file) {
   await Promise.all(old.map(f => rm(join(dir, f), { force: true })));
 }
 const listAnimations = async () => (await readdir(join(ROOT, 'animations'))).filter(f => f.endsWith('.js')).sort().map(f => 'animations/' + f);
-const checkDeck = (deck, rel) => { try { return validateDeck(deck, rel); } catch (e) { return [{ severity: 'warning', slide: 0, message: 'Validator failed: ' + e.message }]; } };
+// The validator is imported again when its file changes: a server left running must not judge decks with old rules
+const VALIDATOR = new URL('./validate-deck.mjs', import.meta.url);
+const validator = async () => import(`${VALIDATOR.href}?v=${(await stat(VALIDATOR)).mtimeMs}`);
+const checkDeck = async (deck, rel) => { try { return (await validator()).validateDeck(deck, rel); } catch (e) { return [{ severity: 'warning', slide: 0, message: 'Validator failed: ' + e.message }]; } };
 
 async function handleApi(req, res, url) {
   if (!isLocal(req)) return sendJSON(res, 403, { error: 'The editor API only accepts requests from this machine' });
@@ -85,7 +87,7 @@ async function handleApi(req, res, url) {
     }
     const current = await readFile(file, 'utf8').catch(() => null);
     if (current == null) return sendJSON(res, 404, { error: 'Deck not found' });
-    if (req.method === 'GET') { const deck = JSON.parse(current); return sendJSON(res, 200, { hash: hashOf(current), deck, issues: checkDeck(deck, rel), animations: await listAnimations() }); }
+    if (req.method === 'GET') { const deck = JSON.parse(current); return sendJSON(res, 200, { hash: hashOf(current), deck, issues: await checkDeck(deck, rel), animations: await listAnimations() }); }
     if (req.method !== 'PUT') return sendJSON(res, 405, { error: 'Method not allowed' });
     if (!/^application\/json\b/.test(req.headers['content-type'] || '')) return sendJSON(res, 415, { error: 'Expected application/json' });
     const base = url.searchParams.get('base');
@@ -95,7 +97,7 @@ async function handleApi(req, res, url) {
     if (!Array.isArray(deck?.slides) || !deck.slides.length) return sendJSON(res, 400, { error: '"slides" must be a non-empty array' });
     if (url.searchParams.get('backup')) await backup(file);
     await writeAtomic(file, text);
-    return sendJSON(res, 200, { hash: hashOf(text), issues: checkDeck(deck, rel) });
+    return sendJSON(res, 200, { hash: hashOf(text), issues: await checkDeck(deck, rel) });
   }
   if (route === 'asset' && req.method === 'POST') {
     const ext = IMAGE_TYPES[(req.headers['content-type'] || '').split(';')[0].trim()], slug = url.searchParams.get('deck') || '';

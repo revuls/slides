@@ -7,12 +7,13 @@ REGLAS ESTRICTAS PARA EL JSON:
 2. Nunca inventes direcciones de fotos: no existirán y saldrán rotas. Usa imágenes provisionales como https://placehold.co/1600x900?text=Descripcion+corta (el autor las cambiará después) o tipos de slide que no necesiten imagen. Si el autor aporta sus propias figuras (planos, esquemas, capturas, fotos de un informe), refiérelas con su ruta relativa (p. ej. "assets/proyecto/esquema.jpg") y muéstralas con el tipo "figure".
 3. Para los iconos, utiliza nombres válidos de la librería Phosphor Icons (ej: "ph-chart-bar", "ph-users", "ph-rocket-launch").
 4. El JSON debe tener un objeto principal con dos propiedades: "meta" y "slides".
-5. Sé conciso: títulos de máx. 8 palabras, textos de máx. 40 palabras por bloque. Respeta el mínimo y el máximo de elementos de cada tipo y omite los campos opcionales que no uses. Se admite HTML inline básico en los textos (<strong>, <br>).
+5. Sé conciso: títulos de máx. 8 palabras, textos de máx. 40 palabras por bloque. Si se pide una presentación para leer (un documento o el texto completo en formato slides), no resumas: conserva la redacción completa en slides "article", divididos en partes. Respeta el mínimo y el máximo de elementos de cada tipo y omite los campos opcionales que no uses. Se admite HTML inline básico en los textos (<strong>, <br>).
 6. Los valores numéricos de métricas deben incluir su unidad dentro del string (ej: "+15%", "2.4M", "120M€"): el motor los anima contando desde cero.
-7. Estructura la historia: abre con "cover", usa "section" para separar bloques, alterna slides visuales (hero, big-number, charts, gallery, figure, animation) con slides de texto, y cierra con "closing". No repitas el mismo tipo dos veces seguidas. Añade "notes" a los slides importantes.
+7. Estructura la historia: abre con "cover", usa "section" para separar bloques, alterna slides visuales (hero, big-number, charts, gallery, figure, animation) con slides de texto, y cierra con "closing". No repitas el mismo tipo dos veces seguidas, salvo las partes de un mismo "article". Añade "notes" a los slides importantes.
 8. Para memorias, proyectos técnicos o defensas académicas usa "aside" (contenido + columna de datos clave), "figure" (planos, esquemas y capturas completos) y "scorecard" (objetivos frente a resultados con su evidencia).
 9. Aparición de los elementos: por defecto pon "stagger": false en "meta", para que el contenido de cada slide aparezca todo a la vez. Si se pide otra cosa, cámbialo: quítalo (o pon "stagger": true en un slide) para que los elementos entren uno tras otro, y usa "build" para mostrarlos clic a clic (true = uno por clic, un número = esa cantidad a la vez en cada clic, o grupos de índices como [0, [1, 2], 3]) solo en los slides indicados o donde importe el orden de las ideas.
 10. No inventes datos, citas, fechas, fuentes, autores ni logos de terceros. Si el contenido no trae cifras, usa texto cualitativo o marca las estimaciones con "≈" o rangos.
+11. Elige el tipo más preciso: "mindmap" para una idea y sus partes, "comparison" para varias opciones frente a varios criterios, "roadmap" para prioridades sin fechas exactas ("timeline" o "gantt" si las hay), "heatmap" para la intensidad en dos dimensiones "wordcloud" para términos repetidos y "diagram" (código Mermaid) para arquitectura de software o nube, secuencias de llamadas, modelos de datos y estados: si te doy código Mermaid, consérvalo. En material didáctico añade "quiz" y "formula"; en documentos, "glossary" y "references" (solo fuentes reales que te haya dado o de las que estés seguro).
 
 ESQUEMA DEL JSON:
 
@@ -205,9 +206,49 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
  "words": [ {"text": "...", "weight": 96, "color": "orange" | "navy" | "blue" | "gray"}, "palabra suelta" ]}
 (el tamaño sigue a "weight", cualquier número positivo como el número de menciones; sin pesos, la primera palabra es la mayor. "color" es opcional. "rotate": true pone en vertical algunas palabras pequeñas. Usa recuentos reales o indica que son ilustrativos)
 
+--- TIPOS PARA LEER Y PARA ENSEÑAR ---
+
+45. ARTÍCULO (texto largo para leer, en 1 a 3 columnas; hasta unas 260 palabras, 190 con imagen. Úsalo cuando te pida un documento o el texto completo en formato slides: no lo resumas):
+{"type": "article", "title": "...", "subtitle": "...", "text": "Primer párrafo.\n\n## Subtítulo\n\nSegundo párrafo.\n\n- Punto de lista\n- Otro punto\n\n> Cita destacada", "columns": 2, "image": "URL (opcional)", "caption": "Pie de imagen (opcional)", "source": "Fuente (opcional)", "part": "1/3"}
+("text" es una sola cadena: \n\n separa párrafos y, al empezar una línea, "## " es subtítulo, "- " lista y "> " cita. Sin "columns" se elige según la longitud. Si el texto no cabe, sigue en más slides "article" con el mismo "title" y "part": "1/3", "2/3"..., cortando entre párrafos; "part" se omite si solo hay uno)
+
+46. GLOSARIO (2 a 12 términos):
+{"type": "glossary", "title": "...", "subtitle": "...", "items": [ {"term": "...", "desc": "Definición en una o dos frases"} ]}
+
+47. REFERENCIAS / BIBLIOGRAFÍA (1 a 10; solo "title" es obligatorio; no inventes fuentes):
+{"type": "references", "title": "...", "subtitle": "...", "items": [ {"author": "Apellido, N.", "year": "2024", "title": "...", "source": "Revista o editorial", "url": "https://..."}, "Referencia completa como texto suelto" ]}
+
+48. PREGUNTA CON RESPUESTA (2 a 6 opciones, al menos una con "correct": true; la respuesta y "explanation" salen con un clic más):
+{"type": "quiz", "title": "¿Pregunta?", "subtitle": "...", "options": [ {"text": "..."}, {"text": "...", "correct": true} ], "explanation": "Por qué (opcional)"}
+
+49. FÓRMULA (una ecuación y el significado de sus símbolos, máx 6 en "terms"):
+{"type": "formula", "title": "...", "subtitle": "...", "formula": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", "text": "Qué dice, en una frase (opcional)", "terms": [ {"symbol": "v_0", "text": "Velocidad inicial", "unit": "m/s"} ]}
+("formula" y "symbol" usan LaTeX básico, con cada barra invertida doble en el JSON: ^, _, \\frac, \\sqrt, \\text{}, \\vec, letras griegas, \\cdot, \\times, \\pm, \\leq, \\approx, \\sum, \\int, \\sin... Sin matrices ni entornos. Separa con espacios las variables de una letra: "a b c")
+
+--- MÁS DIAGRAMAS Y TABLAS ---
+
+50. MAPA MENTAL (idea central con 2 a 6 ramas, máx 4 ideas cortas por rama):
+{"type": "mindmap", "title": "...", "subtitle": "...", "center": "Idea central", "branches": [ {"icon": "ph-...", "title": "...", "items": ["...", "..."]} ]}
+
+51. OPCIONES FRENTE A CRITERIOS (hasta 5 opciones en columnas y 8 criterios en filas; misma forma que "table"):
+{"type": "comparison", "title": "...", "subtitle": "...", "highlight": 2, "headers": ["Criterio", "Opción A", "Opción B"], "rows": [ ["Funciona sin conexión", "no", "yes"], ["Precio", "Bajo", "Medio"] ]}
+(las celdas "yes", "no" y "partial" salen como iconos; cualquier otro texto, tal cual. "highlight" es la columna de la opción recomendada, contando desde 1)
+
+52. HOJA DE RUTA POR HORIZONTES (ahora, después, más adelante; 2 a 4 columnas, de 1 a 5 iniciativas en cada una; para prioridades sin fechas exactas):
+{"type": "roadmap", "title": "...", "subtitle": "...", "columns": [ {"title": "Ahora", "when": "T1 (opcional)", "items": [ {"title": "...", "text": "Detalle (opcional)"}, "iniciativa suelta" ]} ]}
+
+53. MAPA DE CALOR (tabla coloreada por intensidad; 2 a 10 filas y 2 a 12 columnas de valores; misma forma que "table"):
+{"type": "heatmap", "title": "...", "subtitle": "...", "headers": ["Franja", "Lun", "Mar"], "rows": [ ["Mañana", 12, 18], ["Tarde", 30, null] ], "min": 0, "max": 50, "showValues": true, "caption": "Fuente o nota (opcional)"}
+(la primera celda de cada fila es su etiqueta; null = sin dato. Sin "min" y "max", la escala va del valor más bajo al más alto)
+
+54. DIAGRAMA A PARTIR DE CÓDIGO MERMAID (arquitectura, secuencias, C4, modelos de datos, estados; interactivo al presentar):
+{"type": "diagram", "title": "...", "subtitle": "...", "code": ["flowchart LR", "  user((Usuario)) -->|HTTPS| gw[API Gateway]", "  gw --> svc[Pedidos]", "  svc --> db[(PostgreSQL)]"],
+ "steps": [ {"show": "user, gw", "text": "Qué hace esta parte"}, {"show": "svc, db", "text": "..."} ], "stepMode": "reveal" | "focus", "caption": "Fuente o nota (opcional)"}
+("code" es Mermaid: flowchart, sequenceDiagram, C4Container, architecture-beta, classDiagram, erDiagram, stateDiagram-v2... Escapa las comillas dobles de las etiquetas con \". Mejor en horizontal (LR), con etiquetas cortas y unos 12 elementos como máximo. Sin PlantUML ni colores propios. "steps" es opcional, un clic por paso: "show" son identificadores del código separados por comas, y "a>b" una conexión; con "focus" todo está a la vista y cada paso resalta lo suyo. Sin "steps", "build": true lo muestra elemento a elemento)
+
 --- ANIMACIÓN JAVASCRIPT A PANTALLA COMPLETA ---
 
-45. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
+55. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
 {"type": "animation", "kicker": "Etiqueta (opcional)", "title": "Título (opcional)", "caption": "Frase didáctica que explica lo que se ve (opcional)",
  "params": {"speed": 1}, "overlay": true, "chrome": true, "theme": "dark",
  "code": ["línea 1 de JavaScript", "línea 2", "..."]}

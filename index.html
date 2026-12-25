@@ -674,6 +674,52 @@ strong{color:var(--fg);font-weight:700}
 .vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vph{position:absolute;inset:0;background:radial-gradient(900px 500px at 70% 0%,color-mix(in srgb,var(--ink) 80%,#fff),transparent 60%),radial-gradient(700px 500px at 0% 100%,var(--brand),transparent 60%),var(--ink) center/cover;display:grid;place-items:center}
 .vph span{width:150px;height:150px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:72px;box-shadow:0 0 0 18px rgba(255,255,255,.18),0 24px 60px -10px rgba(var(--brand-rgb),.8);animation:glow 2.6s ease-in-out infinite}
+/* diagram — código Mermaid dibujado como SVG; los colores son variables del tema, así que el dibujo cambia con él sin volver a calcularse */
+.t-diagram .inner{padding-bottom:104px}.t-diagram .hd{margin-bottom:26px}
+.dgm{grid-template-rows:minmax(0,1fr) auto auto;gap:18px}
+.dg{position:relative;overflow:hidden;min-height:0;border-radius:20px;touch-action:pan-y;
+  --dg-mix:var(--accent);--dg-1:color-mix(in srgb,var(--dg-mix) 9%,var(--bg));--dg-2:color-mix(in srgb,var(--dg-mix) 18%,var(--bg));--dg-3:color-mix(in srgb,var(--fg) 5%,var(--bg));--dg-bd:color-mix(in srgb,var(--accent) 75%,var(--bg));--dg-line:color-mix(in srgb,var(--fg) 58%,var(--bg));--dg-soft:color-mix(in srgb,var(--fg) 24%,var(--bg));
+  --mermaid-background:var(--bg);--mermaid-primaryColor:var(--dg-1);--mermaid-mainBkg:var(--dg-1);--mermaid-secondaryColor:var(--dg-2);--mermaid-tertiaryColor:var(--dg-3);
+  --mermaid-primaryBorderColor:var(--dg-bd);--mermaid-nodeBorder:var(--dg-bd);--mermaid-secondaryBorderColor:var(--dg-bd);--mermaid-tertiaryBorderColor:var(--dg-soft);
+  --mermaid-primaryTextColor:var(--fg);--mermaid-secondaryTextColor:var(--fg);--mermaid-tertiaryTextColor:var(--fg);--mermaid-nodeTextColor:var(--fg);--mermaid-textColor:var(--fg);--mermaid-titleColor:var(--fg);
+  --mermaid-lineColor:var(--dg-line);--mermaid-arrowheadColor:var(--dg-line);--mermaid-defaultLinkColor:var(--dg-line);--mermaid-strokeWidth:1.5px;--mermaid-dropShadow:none;
+  --mermaid-clusterBkg:var(--dg-3);--mermaid-clusterBorder:var(--dg-soft);--mermaid-edgeLabelBackground:var(--bg);--mermaid-flowchartEdgeLabelColor:var(--fg);--mermaid-classEdgeLabelColor:var(--fg);--mermaid-erEdgeLabelColor:var(--fg);--mermaid-blockEdgeLabelColor:var(--fg);--mermaid-erMarkerFill:var(--bg);--mermaid-rowOdd:var(--bg);--mermaid-rowEven:var(--dg-3);--mermaid-rowBkg:var(--bg);--mermaid-rowAltBkg:var(--dg-3);--mermaid-erRowOddTextColor:var(--fg);--mermaid-erRowEvenTextColor:var(--fg);--mermaid-classText:var(--fg);
+  --mermaid-noteBkgColor:var(--dg-2);--mermaid-noteTextColor:var(--fg);--mermaid-noteBorderColor:var(--dg-bd);--mermaid-actorLineColor:var(--dg-soft);
+  --mermaid-archEdgeColor:var(--dg-line);--mermaid-archEdgeArrowColor:var(--dg-line);--mermaid-archGroupBorderColor:var(--dg-soft);
+  --mermaid-c4ElementTextColor:var(--fg);--mermaid-c4ElementAltTextColor:var(--fg);--mermaid-c4RelationColor:var(--dg-line);--mermaid-c4BoundaryColor:var(--dg-line);--mermaid-c4TitleColor:var(--fg);--mermaid-c4EdgeLabelBackground:var(--bg);--mermaid-c4EdgeLabelColor:var(--fg);
+  --mermaid-c4PersonBgColor:color-mix(in srgb,var(--dg-mix) 26%,var(--bg));--mermaid-c4PersonBorderColor:var(--accent);--mermaid-c4SystemBgColor:var(--dg-2);--mermaid-c4SystemBorderColor:var(--dg-bd);--mermaid-c4ContainerBgColor:var(--dg-1);--mermaid-c4ContainerBorderColor:var(--dg-bd);--mermaid-c4ComponentBgColor:var(--bg);--mermaid-c4ComponentBorderColor:var(--dg-bd);
+  --mermaid-c4ExternalPersonBgColor:var(--dg-3);--mermaid-c4ExternalPersonBorderColor:var(--dg-soft);--mermaid-c4ExternalSystemBgColor:var(--dg-3);--mermaid-c4ExternalSystemBorderColor:var(--dg-soft);--mermaid-c4ExternalContainerBgColor:var(--dg-3);--mermaid-c4ExternalContainerBorderColor:var(--dg-soft);--mermaid-c4ExternalComponentBgColor:var(--dg-3);--mermaid-c4ExternalComponentBorderColor:var(--dg-soft)}
+.orange .dg{--dg-mix:var(--ink)}
+.dg-svg rect[fill="#087ebf"]{fill:var(--brand)}.orange .dg-svg rect[fill="#087ebf"]{fill:var(--ink)}   /* iconos de architecture-beta: color fijo en Mermaid */
+.dg-in{position:absolute;inset:0;display:grid;place-items:center;transform-origin:0 0}
+.dg-svg{display:block;max-width:100%;max-height:100%;min-width:0;min-height:0}
+.dg-wait{font-size:24px;color:var(--muted)}
+.dg-err{max-width:1300px;padding:36px 44px;border-radius:20px;background:var(--card);border:2px solid var(--accent);color:var(--text)}
+.dg-err b{display:block;font-size:30px;color:var(--fg);margin-bottom:14px}
+.dg-err pre{margin:0;font:500 22px/1.5 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.dg-cap{margin:0;font-size:20px;color:var(--muted)}
+.dg-say{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px 32px}
+.dg-say p{margin:0;font-size:20px;line-height:1.4;color:var(--text)}.dg-say b{color:var(--accent);margin-right:10px}
+/* en vivo (y en la vista de presentador, .static.steps): paso a paso; quieto (vista general, PDF): todo a la vista */
+.slide:is(:not(.static),.steps) .dg-say{grid-template-columns:1fr}
+.slide:is(:not(.static),.steps) .dg-say p{grid-area:1/1;opacity:0;font-size:28px;transition:opacity .35s}
+.slide:is(:not(.static),.steps) .dg-say p.on{opacity:1}
+.dg-svg [data-dg]{transition:opacity .4s ease}
+.dg-first :is([data-dg],.dg-say p){transition:none!important}   /* llega tarde: lo que aún no toca no debe verse ni un instante */
+.slide:is(:not(.static),.steps) .dg-svg [data-b]:not(.b-on){opacity:0!important;pointer-events:none}
+.slide:is(:not(.static),.steps) .dg-svg.foc [data-dg]:not(.on){opacity:.14}
+.slide:not(.static) .dg-svg [data-dg]{cursor:pointer}
+.dg-bar{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;opacity:.35;transition:opacity .25s;z-index:2}
+.dg:hover .dg-bar,.dg-bar:focus-within,.dg.max .dg-bar{opacity:1}
+.dg-bar button{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--card-bd);border-radius:14px;background:var(--bg);color:var(--fg);font-size:26px;cursor:pointer}
+.dg-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.dg-bar button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dg.zoomed{cursor:grab;touch-action:none}.dg.pan{cursor:grabbing}.dg.pan .dg-in{transition:none}
+.dg.max{position:absolute;inset:0;z-index:8;border-radius:0;background:var(--bg)}
+.dg.max .dg-in{inset:50px 60px}.dg.max .dg-bar{right:40px;bottom:40px}
+.slide:has(.dg.max) .chrome{opacity:0}
+.static .dg-bar,body.editing .dg-bar,body.preview .dg-bar{display:none}
+
 /* embed — página HTML local en un iframe aislado (sandbox sin allow-same-origin) */
 .emb{grid-template-rows:minmax(0,1fr) auto;gap:20px}
 .em{position:relative;border-radius:24px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
@@ -726,6 +772,8 @@ strong{color:var(--fg);font-weight:700}
 
 /* aside — contenido principal + columna lateral de datos etiquetados */
 .asb{grid-template-columns:minmax(0,1fr) 470px;gap:84px;align-items:start}
+.asb.solo{grid-template-columns:minmax(0,1fr)}
+.asb.solo .as-lead.long{column-count:2;column-gap:72px}
 .as-main{display:flex;flex-direction:column;gap:34px;min-width:0}
 .as-lead{font-size:32px;line-height:1.5;color:var(--fg);margin:0;font-weight:400}
 .as-list{list-style:none;margin:0;padding:0;display:grid;gap:20px}
@@ -771,6 +819,115 @@ strong{color:var(--fg);font-weight:700}
 .wc-w{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;font-family:var(--font-head);letter-spacing:-.02em;font-size:calc(var(--fs) * 1cqw)}
 .wc-w.rot{transform:translate(-50%,-50%) rotate(-90deg)}
 .wc-cap{margin:0;text-align:center;font-size:22px;color:var(--muted)}
+
+/* article — texto para leer, en 1–3 columnas (marcas de línea: ## subtítulo, - lista, > cita) */
+.t-article .hd{margin-bottom:34px}.t-article .hd h2{font-size:54px}
+.arb{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:22px 64px}
+.arb.img{grid-template-columns:minmax(0,1fr) 480px}
+.ar-txt{max-height:100%;min-width:0;column-count:var(--n);column-gap:64px;column-fill:balance;font-size:24px;line-height:1.5;color:var(--text)}
+.ar-txt.one{font-size:28px;max-width:1240px}
+.ar-txt>*{margin:0 0 .75em}
+.ar-txt>:last-child{margin-bottom:0}
+.ar-txt p,.ar-txt li{orphans:2;widows:2;overflow-wrap:break-word}
+.ar-txt h3{font-family:var(--font-head);font-size:1.25em;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--fg);margin:.9em 0 .4em;break-after:avoid;break-inside:avoid}
+.ar-txt>h3:first-child{margin-top:0}
+.ar-txt ul{list-style:none;padding:0}
+.ar-txt li{position:relative;padding-left:1.2em;margin-bottom:.35em}
+.ar-txt li::before{content:"";position:absolute;left:.1em;top:.6em;width:.36em;height:.36em;border-radius:50%;background:var(--accent)}
+.ar-txt blockquote{font-family:var(--font-head);font-size:1.3em;line-height:1.35;font-weight:600;color:var(--accent);margin:.7em 0;break-inside:avoid}
+.ar-fig{margin:0;display:flex;flex-direction:column;gap:14px;min-height:0}
+.ar-fig img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:22px;display:block}
+.ar-fig figcaption{font-size:20px;line-height:1.35;color:var(--muted)}
+.ar-src{grid-column:1/-1;margin:0;font-size:19px;color:var(--muted)}
+.ar-part{font-size:.5em;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:.5em;white-space:nowrap}
+
+/* glossary — términos y definiciones */
+.glb{align-content:start}
+.gl-list{margin:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:24px 56px}
+.gl-list>div{border-top:2px solid var(--line);padding-top:12px}
+.gl-list dt{font-family:var(--font-head);font-size:26px;line-height:1.25;font-weight:700;color:var(--fg);margin:0 0 4px}
+.gl-list dd{margin:0;font-size:22px;line-height:1.4;color:var(--text)}
+
+/* references — bibliografía numerada */
+.rfb{align-content:start}
+.rf-list{list-style:none;margin:0;padding:0;column-gap:72px}
+.rf-list.two{column-count:2}
+.rf-list li{display:grid;grid-template-columns:52px minmax(0,1fr);break-inside:avoid;padding-bottom:18px;font-size:22px;line-height:1.38;color:var(--text)}
+.rf-list li>b{color:var(--accent);font-variant-numeric:tabular-nums}
+.rf-list small{display:block;font-size:19px;color:var(--muted);overflow-wrap:anywhere}
+
+/* quiz — pregunta con opciones; [data-reveal] sale en el último clic */
+.qzb{align-content:center;gap:32px}
+.qz-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+.qz-list li{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:24px;align-items:center;min-height:132px;padding:26px 32px;box-sizing:border-box;border:2px solid var(--card-bd);border-radius:22px;background:var(--card);font-size:30px;line-height:1.3;color:var(--fg)}
+.qz-list li>b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--accent);background:var(--tag-bg)}
+.qz-ok{position:absolute;inset:-2px;border:5px solid var(--accent);border-radius:22px;display:flex;align-items:center;justify-content:flex-end;padding-right:28px;font-size:46px;color:var(--accent);pointer-events:none}
+.qz-exp{margin:0;padding-left:28px;border-left:5px solid var(--accent);font-size:28px;line-height:1.45;color:var(--text);max-width:1400px}
+
+/* formula — ecuación (MathML) y significado de cada símbolo */
+.fmb{align-content:center;gap:36px}
+.fm-eq{text-align:center;color:var(--fg);font-size:var(--fs);line-height:1.3}
+.fm-eq math,.fm-sym math{font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math}
+.fm-txt{margin:0 auto;text-align:center;font-size:28px;line-height:1.45;color:var(--text);max-width:1300px}
+.fm-list{margin:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px 56px}
+.fm-list>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:baseline;border-top:2px solid var(--line);padding-top:18px}
+.fm-sym{margin:0;font-size:40px;line-height:1.1;color:var(--accent);min-width:56px}
+.fm-list dd{margin:0;font-size:25px;line-height:1.4;color:var(--text)}
+.fm-list small{display:block;font-size:20px;color:var(--muted)}
+
+/* mindmap — idea central con ramas a los lados; cada rama lleva su propia línea hasta el centro */
+.mmb{grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);grid-template-rows:repeat(var(--rows),minmax(0,1fr));column-gap:110px}
+.mm-c{grid-column:2;grid-row:1/-1;align-self:center;z-index:1;padding:52px 34px;border-radius:40px;background:var(--brand);color:#fff;text-align:center;font-family:var(--font-head);font-size:40px;line-height:1.15;font-weight:700;overflow-wrap:break-word}
+.orange .mm-c{background:#fff;color:var(--brand)}
+.mm-b{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding-left:24px}
+.mm-b.l{text-align:right;padding:0 24px 0 0}
+.mm-b h4{display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-head);font-size:30px;line-height:1.2;font-weight:700;color:var(--fg)}
+.mm-b.l h4{flex-direction:row-reverse}
+.mm-b h4 i{color:var(--accent);font-size:36px;flex:none}
+.mm-b ul{list-style:none;margin:8px 0 0;padding:0;font-size:23px;line-height:1.4;color:var(--text)}
+.mm-ln{position:absolute;right:100%;width:110px;min-height:1px;overflow:visible}
+.mm-b.l .mm-ln{right:auto;left:100%}
+.mm-ln path{fill:none;stroke:var(--accent);stroke-width:4px;vector-effect:non-scaling-stroke}
+
+/* comparison — opciones (columnas) frente a criterios (filas) */
+.cpb{align-content:center}
+.cp-t{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:26px;color:var(--text)}
+.cp-t :is(th,td){padding:var(--cp) 24px;text-align:center;border-bottom:1px solid var(--line);line-height:1.3}
+.cp-t tr>:first-child{width:var(--w);text-align:left;padding-left:0;font-weight:600;color:var(--fg)}
+.cp-t thead th{font-family:var(--font-head);font-size:30px;font-weight:700;color:var(--fg);border-bottom:3px solid var(--fg)}
+.cp-t thead th:first-child{font-family:inherit;font-size:22px;color:var(--muted)}
+.cp-t td i{font-size:42px;display:block}
+.cp-y{color:var(--accent)}.cp-n{color:var(--muted);opacity:.7}.cp-p{color:var(--fg)}
+.cp-t .hl{background:rgba(var(--brand-rgb),.1);font-weight:600;color:var(--fg)}
+.cp-t thead .hl{background:var(--brand);color:#fff;border-color:var(--brand);border-radius:18px 18px 0 0}
+.orange .cp-t .hl{background:rgba(255,255,255,.16)}
+.orange .cp-t thead .hl{background:#fff;color:var(--brand);border-color:#fff}
+
+/* roadmap — horizontes: ahora, después, más adelante */
+.rmb{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:36px;align-items:start}
+.rm-c{min-width:0}
+.rm-h{border-top:10px solid color-mix(in srgb,var(--accent) var(--k),var(--line));padding:18px 0 16px}
+.rm-h h3{margin:0;font-family:var(--font-head);font-size:36px;line-height:1.15;font-weight:700;color:var(--fg)}
+.rm-h small{display:block;margin-top:6px;font-size:22px;color:var(--muted)}
+.rm-c ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rm-c li{background:var(--card);border:1px solid var(--card-bd);border-radius:16px;padding:13px 22px;font-size:21px;line-height:1.35;color:var(--text)}
+.rm-c li strong{display:block;font-size:25px;line-height:1.3}
+
+/* heatmap — tabla coloreada por intensidad */
+.hmb{--hc:var(--brand-d);--hot:#fff;grid-template-rows:minmax(0,1fr) auto;gap:22px}
+.dark .hmb{--hc:var(--brand)}
+.orange .hmb{--hc:#fff;--hot:var(--ink)}
+.hm-w{min-height:0;height:100%;max-height:calc(var(--r)*104px + 60px)}
+.hm-t{width:100%;height:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;font-size:var(--tf);color:var(--fg)}
+.hm-t thead tr{height:44px}
+.hm-t th{font-weight:600;font-size:.88em;line-height:1.2;color:var(--muted);padding:0 6px}
+.hm-t tr>:first-child{width:var(--w);text-align:left;padding:0 18px 0 0;color:var(--fg)}
+.hm-t td{text-align:center;font-weight:700;border-radius:10px;padding:0 4px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--hc) var(--p),var(--bg))}
+.hm-t td.hot{color:var(--hot)}
+.hm-t td.na{background:none;border:2px dashed var(--line);color:var(--muted)}
+.hm-f{display:flex;align-items:center;gap:16px;font-size:20px;color:var(--muted)}
+.hm-f i{width:240px;height:16px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--hc) 8%,var(--bg)),var(--hc))}
+.hm-f p{margin:0 0 0 auto;text-align:right}
 
 /* scorecard — objetivos frente a resultados (estado + evidencia) */
 .t-scorecard{--ok:#14a05a;--part:#C77D0A;--bad:#e5384a;--na:var(--muted)}
@@ -1055,6 +1212,7 @@ const defaultJSON = {
         { title: "Estrategia y modelo", desc: "Principios y comparativa de modelos" },
         { title: "Ejecución", desc: "Proceso, avance y roadmap" },
         { title: "Equipo y capacidades", desc: "Quién lo hace posible" },
+        { title: "Para leer y aprender", desc: "Texto completo, fórmula y pregunta" },
         { title: "Próximos pasos", desc: "Decisiones y compromisos" }
       ] },
     { type: "hero", title: "Acelerando el Futuro", kicker: "Visión 2026",
@@ -1107,6 +1265,15 @@ const defaultJSON = {
         ["Mercados Capitales", "180", "215", "+19.4%", "Excelente"],
         ["Gestión de Activos", "95", "102", "+7.3%", "Positivo"]
       ] },
+    { type: "heatmap", title: "Cuándo nos contactan los clientes", subtitle: "Consultas por franja y día, en miles.", caption: "Datos de ejemplo.",
+      headers: ["Franja", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      rows: [
+        ["8–11 h", 42, 38, 35, 33, 29, 8, 4],
+        ["11–14 h", 61, 57, 52, 49, 44, 15, 7],
+        ["14–17 h", 37, 34, 36, 31, 22, 11, 6],
+        ["17–20 h", 48, 51, 46, 43, 27, 18, 12],
+        ["20–23 h", 19, 22, 24, 21, 14, 16, 9]
+      ] },
     { type: "logos", title: "Ecosistema de partners", subtitle: "Alianzas que amplían nuestra capacidad de entrega.",
       items: [ { name: "Fintech Labs", icon: "ph-flask" }, { name: "CloudCore", icon: "ph-cloud" }, { name: "SecureID", icon: "ph-fingerprint" }, { name: "DataWorks", icon: "ph-database" }, { name: "PayFlow", icon: "ph-credit-card" }, { name: "GreenFund", icon: "ph-leaf" }, { name: "TrustChain", icon: "ph-link" }, { name: "InsightAI", icon: "ph-brain" } ] },
     { type: "section", number: "02", title: "Estrategia y modelo", subtitle: "Principios, decisiones y diferencias frente al modelo tradicional" },
@@ -1124,6 +1291,15 @@ const defaultJSON = {
     { type: "versus", title: "Dos formas de servir al cliente", subtitle: "Del canal físico al modelo digital-first.", verdict: "El modelo digital-first reduce el coste por cliente un 38%",
       left: { title: "Modelo tradicional", icon: "x-circle", items: ["Dependencia de oficinas físicas", "Procesos manuales y en papel", "Horario de atención limitado", "Decisiones con datos históricos"] },
       right: { title: "Modelo digital-first", icon: "check-circle", items: ["Atención omnicanal 24/7", "Procesos automatizados end-to-end", "Onboarding en menos de 5 minutos", "Decisiones con IA en tiempo real"] } },
+    { type: "comparison", title: "Cómo construir el asistente IA", subtitle: "Tres opciones frente a los criterios del comité.", highlight: 3,
+      headers: ["Criterio", "Desarrollo propio", "Producto cerrado", "Modelo híbrido"],
+      rows: [
+        ["Control de los datos", "yes", "no", "yes"],
+        ["Listo antes de fin de año", "no", "yes", "yes"],
+        ["Se adapta a nuestros procesos", "yes", "partial", "yes"],
+        ["Independencia del proveedor", "yes", "no", "partial"],
+        ["Coste inicial", "Alto", "Bajo", "Medio"]
+      ] },
     { type: "quote", text: "La digitalización no es el objetivo, es el medio para ofrecer una experiencia financiera invisible, segura y sin fricciones.", author: "CEO", role: "Company España" },
     { type: "statement", kicker: "Nuestra convicción", text: "Hacer la banca tan *sencilla* que el cliente deje de notar que está *usándola*.", source: "Principio rector H2" },
     { type: "pyramid", title: "Estrategia en cuatro niveles", subtitle: "De los cimientos tecnológicos al impacto en el cliente.",
@@ -1135,6 +1311,15 @@ const defaultJSON = {
       ] },
     { type: "venn", title: "Donde se cruzan nuestras capacidades", subtitle: "La ventaja competitiva nace en la intersección.", center: "Ventaja competitiva",
       sets: [ { title: "Tecnología", desc: "Plataforma cloud-native y APIs abiertas" }, { title: "Datos", desc: "Modelos de IA sobre información propia" }, { title: "Cliente", desc: "Confianza y experiencia diferencial" } ] },
+    { type: "mindmap", title: "Qué hay detrás de una buena experiencia", subtitle: "Las piezas que conectan producto, datos y personas.", center: "Banca sencilla",
+      branches: [
+        { icon: "ph-device-mobile", title: "Producto", items: ["Alta en minutos", "Una sola app"] },
+        { icon: "ph-chat-circle", title: "Atención", items: ["Respuesta 24/7", "Sin repetir los datos"] },
+        { icon: "ph-shield-check", title: "Confianza", items: ["Precios claros", "Datos protegidos"] },
+        { icon: "ph-database", title: "Datos", items: ["Visión única del cliente", "Avisos útiles"] },
+        { icon: "ph-users-three", title: "Equipo", items: ["Squads estables", "Formación continua"] },
+        { icon: "ph-gear", title: "Operación", items: ["Menos pasos manuales", "Medición diaria"] }
+      ] },
     { type: "plans", title: "Propuesta de valor por segmento", subtitle: "Tres niveles de servicio, una misma experiencia.",
       plans: [
         { name: "Esencial", price: "0€", period: "/mes", desc: "Para empezar sin comisiones.", features: ["Cuenta sin comisiones", "Tarjeta de débito", "App móvil 24/7"] },
@@ -1172,6 +1357,14 @@ const defaultJSON = {
         { date: "Q2 2026", title: "Nueva App", desc: "Versión 4.0 con diseño modular y modo oscuro." },
         { date: "Q3 2026", title: "Open Banking", desc: "APIs PSD2 mejoradas para agregación financiera." },
         { date: "Q4 2026", title: "Asistente IA", desc: "Asistente virtual con IA generativa en la app." }
+      ] },
+    { type: "diagram", title: "Cómo encaja el asistente IA", subtitle: "Escrito en código Mermaid. Pulsa un elemento para ver con qué se conecta.",
+      code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> gw[API Gateway]", "  subgraph banco[Red del banco]", "    gw --> ia[Asistente IA]", "    gw --> cta[Cuentas]", "    ia --> con[(Base de conocimiento)]", "    ia -.->|consulta| cta", "  end", "  ia -->|si no lo resuelve| ag[Agente humano]"] },
+    { type: "roadmap", title: "Prioridades del producto", subtitle: "Qué va primero, sin comprometer fechas.",
+      columns: [
+        { title: "Ahora", when: "En marcha", items: [ { title: "App 4.0 para todos", text: "Despliegue progresivo por grupos." }, { title: "APIs PSD2 mejoradas", text: "Piloto con tres partners." } ] },
+        { title: "Después", when: "Al cerrar lo anterior", items: [ { title: "Asistente IA", text: "Primero, para consultas frecuentes." }, { title: "Avisos de ahorro" } ] },
+        { title: "Más adelante", when: "Por confirmar", items: [ { title: "Hipoteca 100% digital" }, { title: "Servicios para autónomos" } ] }
       ] },
     { type: "cycle", title: "Mejora continua", subtitle: "Un ciclo corto que se repite cada sprint.", center: "Ciclo de producto",
       steps: [
@@ -1248,6 +1441,26 @@ const defaultJSON = {
       poster: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop" },
     { type: "wordcloud", title: "La voz del cliente", subtitle: "Términos más repetidos en 1.200 comentarios de la encuesta de satisfacción.", rotate: true, caption: "Tamaño proporcional al número de menciones (datos de ejemplo).",
       words: [ { text: "rapidez", weight: 96 }, { text: "app", weight: 88 }, { text: "atención", weight: 74 }, { text: "sencillo", weight: 61 }, { text: "comisiones", weight: 55, color: "navy" }, { text: "seguridad", weight: 49 }, { text: "transferencias", weight: 42 }, { text: "Bizum", weight: 38 }, { text: "tarjeta", weight: 35 }, { text: "esperas", weight: 31, color: "gray" }, { text: "notificaciones", weight: 27 }, { text: "hipoteca", weight: 24 }, { text: "ahorro", weight: 22 }, { text: "chat", weight: 20 }, { text: "oficina", weight: 18 }, { text: "inversión", weight: 16 }, { text: "claridad", weight: 14 }, { text: "diseño", weight: 12 }, { text: "biometría", weight: 10 }, { text: "soporte", weight: 9 }, { text: "cajeros", weight: 8 }, { text: "nómina", weight: 7 } ] },
+    { type: "section", number: "05", title: "Para leer y aprender", subtitle: "Slides con más texto, fórmulas y preguntas" },
+    { type: "article", title: "Qué es el open banking", subtitle: "Una slide para leer con calma, no para proyectar",
+      text: "El open banking permite que una persona comparta los datos de su cuenta con otras empresas autorizadas, siempre con su consentimiento. En la Unión Europea lo impulsó la directiva PSD2, que obliga a los bancos a dar acceso a terceros autorizados.\n\n## Qué cambia para el cliente\n\nQuien tiene cuentas en varios bancos puede verlas juntas en una sola aplicación. También puede pagar en una tienda en línea desde su cuenta, sin usar una tarjeta. El permiso se puede retirar en cualquier momento.\n\n> Los datos son del cliente; el banco los custodia.\n\n## Qué cambia para el banco\n\nEl banco deja de ser la única puerta de entrada a la cuenta. Eso aumenta la competencia, pero también abre oportunidades:\n\n- Ofrecer servicios propios dentro de otras aplicaciones.\n- Conocer mejor las necesidades de quien da su permiso.\n- Colaborar con empresas especializadas.\n\n## Cómo se protege\n\nSolo acceden entidades autorizadas y supervisadas. La mayoría de los accesos y pagos exige una autenticación reforzada, con al menos dos factores: algo que se sabe, algo que se tiene o algo que se es." },
+    { type: "formula", title: "El interés compuesto", subtitle: "Por qué empezar a ahorrar pronto importa.", formula: "C_f = C_0 \\left(1 + \\frac{r}{n}\\right)^{n t}", text: "Los intereses se suman al capital y también generan intereses.",
+      terms: [
+        { symbol: "C_f", text: "Capital final", unit: "euros" }, { symbol: "C_0", text: "Capital inicial", unit: "euros" }, { symbol: "r", text: "Tipo de interés anual", unit: "en tanto por uno" },
+        { symbol: "n", text: "Veces al año que se suman los intereses" }, { symbol: "t", text: "Tiempo", unit: "años" }
+      ] },
+    { type: "quiz", title: "¿Cuánto serán 1.000 € al 5% en 10 años?", subtitle: "Interés compuesto, con intereses que se suman una vez al año.",
+      options: [ { text: "1.050 €" }, { text: "1.500 €" }, { text: "Unos 1.629 €", correct: true }, { text: "2.000 €" } ],
+      explanation: "1.000 × 1,05¹⁰ ≈ 1.629 €. Con interés simple serían 1.500 €: la diferencia son los intereses de los intereses." },
+    { type: "glossary", title: "Glosario", subtitle: "Siglas y términos que aparecen en esta presentación.",
+      items: [
+        { term: "NPS", desc: "Porcentaje de clientes que recomiendan la marca menos el de quienes no la recomendarían." },
+        { term: "ESG", desc: "Criterios ambientales, sociales y de gobierno corporativo para valorar una empresa o una inversión." },
+        { term: "API", desc: "Conjunto de reglas que permite a dos programas intercambiar datos o acciones." },
+        { term: "PSD2", desc: "Directiva europea de servicios de pago que regula el acceso de terceros a las cuentas." },
+        { term: "SLA", desc: "Acuerdo que fija el nivel de servicio comprometido, por ejemplo la disponibilidad." },
+        { term: "Onboarding", desc: "Proceso de alta de un cliente, desde el registro hasta que puede operar." }
+      ] },
     { type: "faq", title: "Preguntas frecuentes", subtitle: "Lo que más nos preguntáis sobre el plan.",
       items: [
         { q: "¿Cuándo estará disponible la App 4.0?", a: "El despliegue progresivo comenzó en Q2 y será general en Q3." },
@@ -1261,6 +1474,12 @@ const defaultJSON = {
         { icon: "ph-users-three", title: "Reforzar el equipo de datos", text: "12 incorporaciones antes de septiembre." },
         { icon: "ph-lightning", title: "Acelerar Open Banking", text: "Piloto con 3 partners estratégicos." },
         { icon: "ph-flag-checkered", title: "Revisión trimestral", text: "Seguimiento de KPIs con el comité de dirección." }
+      ] },
+    { type: "references", title: "Referencias", subtitle: "Normas europeas citadas o relacionadas.",
+      items: [
+        { author: "Unión Europea", year: "2015", title: "Directiva (UE) 2015/2366 sobre servicios de pago en el mercado interior (PSD2)", source: "Diario Oficial de la Unión Europea" },
+        { author: "Unión Europea", year: "2016", title: "Reglamento (UE) 2016/679, general de protección de datos (RGPD)", source: "Diario Oficial de la Unión Europea" },
+        { author: "Unión Europea", year: "2022", title: "Reglamento (UE) 2022/2554 sobre la resiliencia operativa digital del sector financiero (DORA)", source: "Diario Oficial de la Unión Europea" }
       ] },
     { type: "closing", title: "Gracias", subtitle: "¿Preguntas o comentarios? Estamos encantados de seguir la conversación.",
       contacts: [ { icon: "ph-envelope-simple", text: "direccion@empresa.com" }, { icon: "ph-globe", text: "empresa.com/h2" } ], cta: "Agendar seguimiento" }
@@ -1365,6 +1584,242 @@ const wcLayout = (list, rotate) => {
   const W = Math.max(...placed.map(p => p.x + p.w)) - x0, H = Math.max(...placed.map(p => p.y + p.h)) - y0;
   return { ar: W / H, words: placed.map(p => ({ ...p, cx: (p.x + p.w / 2 - x0) / W * 100, cy: (p.y + p.h / 2 - y0) / H * 100, fs: p.fs / W * 100 })) };
 };
+
+// article: el texto es una sola cadena; línea en blanco = párrafo nuevo, y marcas al principio de línea: "## " subtítulo, "- " lista, "> " cita ("&gt;" si el deck se ha saneado)
+const articleBlocks = t => {
+  const out = []; let open = null;
+  String(t ?? '').split(/\r?\n/).forEach(l => {
+    const m = /^\s*(#{2,3}|[-•*]|>|&gt;)\s+(.*)$/.exec(l), k = !m ? 'p' : m[1][0] === '#' ? 'h3' : /^(>|&gt;)/.test(m[1]) ? 'q' : 'li';
+    if (!l.trim()) { open = null; return; }
+    if (k === 'p' && open && open.k !== 'h3') { open.lines.push(l.trim()); return; }
+    if (k === 'q' && open?.k === 'q') { open.lines.push(m[2]); return; }
+    out.push(open = { k, lines: [m ? m[2] : l.trim()], gap: k !== 'li' || open?.k !== 'li' });
+  });
+  return out;
+};
+const wordCount = t => strip(t).split(/\s+/).filter(Boolean).length;
+const articleCols = s => { const n = wordCount(s.text), c = +s.columns || (n <= 110 ? 1 : n <= 230 ? 2 : 3); return Math.max(1, Math.min(s.image ? 2 : 3, c)); };
+
+// formula: subconjunto de LaTeX → MathML (nativo del navegador). Todo texto sale escapado: nunca se inserta HTML del deck.
+const TEX = Object.fromEntries('alpha α beta β gamma γ delta δ epsilon ε varepsilon ε zeta ζ eta η theta θ iota ι kappa κ lambda λ mu μ nu ν xi ξ pi π rho ρ sigma σ tau τ phi φ varphi φ chi χ psi ψ omega ω Gamma Γ Delta Δ Theta Θ Lambda Λ Xi Ξ Pi Π Sigma Σ Phi Φ Psi Ψ Omega Ω hbar ℏ infty ∞ partial ∂ nabla ∇ ell ℓ'.split(' ').reduce((a, x, i, l) => (i % 2 ? a : [...a, [x, l[i + 1]]]), []));
+const TEX_OP = Object.fromEntries('cdot · times × div ÷ pm ± mp ∓ leq ≤ le ≤ geq ≥ ge ≥ neq ≠ ne ≠ approx ≈ equiv ≡ sim ∼ propto ∝ to → rightarrow → leftarrow ← Rightarrow ⇒ Leftrightarrow ⇔ in ∈ notin ∉ subset ⊂ cup ∪ cap ∩ forall ∀ exists ∃ int ∫ oint ∮ sum ∑ prod ∏ ldots … cdots ⋯ circ ∘ degree ° langle ⟨ rangle ⟩'.split(' ').reduce((a, x, i, l) => (i % 2 ? a : [...a, [x, l[i + 1]]]), []));
+const texMath = (src, block) => {
+  const raw = String(src ?? '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const T = raw.match(/\\[a-zA-Z]+|\\.|\d+(?:[.,]\d+)*|\p{L}{3,}|\s+|[\s\S]/gu) || [];
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let i = 0;
+  const skip = () => { while (i < T.length && !T[i].trim()) i++; };
+  const row = end => { let out = ''; for (skip(); i < T.length && T[i] !== end; skip()) out += scripts(); if (end) i++; return `<mrow>${out}</mrow>`; };
+  const arg = () => { skip(); return i < T.length ? atom() : '<mrow></mrow>'; };
+  const plainArg = () => { skip(); let t = ''; if (T[i] === '{') { i++; while (i < T.length && T[i] !== '}') t += T[i++]; i++; } return t; };
+  const accent = c => `<mover accent="true">${arg()}<mo stretchy="${c === '¯'}">${c}</mo></mover>`;
+  const delim = () => { skip(); if (T[i] === '.') { i++; return ''; } return i < T.length ? atom().replace(/^<mo>/, '<mo stretchy="true">') : ''; };
+  function atom() {
+    const t = T[i++];
+    if (t === '{') return row('}');
+    if (/^\d/.test(t)) return `<mn>${t}</mn>`;
+    if (/^\p{L}/u.test(t)) return `<mi${t.length > 1 ? ' mathvariant="normal"' : ''}>${esc(t)}</mi>`;
+    if (t[0] !== '\\' || t.length < 2) return `<mo>${t === '-' ? '−' : t === '*' ? '·' : esc(t)}</mo>`;
+    const c = t.slice(1);
+    if (c === 'frac' || c === 'dfrac') return `<mfrac>${arg()}${arg()}</mfrac>`;
+    if (c === 'sqrt') { skip(); if (T[i] === '[') { i++; const n = row(']'); return `<mroot>${arg()}${n}</mroot>`; } return `<msqrt>${arg()}</msqrt>`; }
+    if (c === 'text' || c === 'mathrm') return `<mtext>${esc(plainArg()).replace(/^ | $/g, ' ')}</mtext>`;
+    if (c === 'vec') return accent('→');
+    if (c === 'bar' || c === 'overline') return accent('¯');
+    if (c === 'hat') return accent('^');
+    if (c === 'left') { const l = delim(), body = row('\\right'); return `<mrow>${l}${body}${delim()}</mrow>`; }   // un solo grupo: los dos delimitadores crecen igual y el exponente va al conjunto
+    if (c === 'right') return delim();
+    if (TEX[c]) return `<mi>${TEX[c]}</mi>`;
+    if (TEX_OP[c]) return `<mo>${TEX_OP[c]}</mo>`;
+    if (/^[a-zA-Z]/.test(c)) return `<mi mathvariant="normal">${esc(c)}</mi>`;           // \sin, \log… y órdenes desconocidas: su nombre
+    return /[,;: !]/.test(c) ? '<mspace width=".25em"></mspace>' : `<mo>${esc(c)}</mo>`;
+  }
+  function scripts() {
+    const at = T[i], base = at === '^' || at === '_' ? '<mrow></mrow>' : atom(); let sub = '', sup = '';
+    for (skip(); T[i] === '^' || T[i] === '_'; skip()) { const k = T[i++]; if (k === '^') sup = arg(); else sub = arg(); }
+    const u = block && /^\\(sum|prod|lim|max|min)$/.test(at);
+    if (sub && sup) return u ? `<munderover>${base}${sub}${sup}</munderover>` : `<msubsup>${base}${sub}${sup}</msubsup>`;
+    if (sub) return u ? `<munder>${base}${sub}</munder>` : `<msub>${base}${sub}</msub>`;
+    if (sup) return u ? `<mover>${base}${sup}</mover>` : `<msup>${base}${sup}</msup>`;
+    return base;
+  }
+  let out = ''; while (i < T.length) out += row();
+  return `<math${block ? ' display="block"' : ''}>${out}</math>`;
+};
+const texLen = t => String(t ?? '').replace(/\\(?:left|right|text|mathrm|[,;: !])/g, '').replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\s^_]/g, '').length;
+
+// diagram: código Mermaid → SVG. La librería (≈ 2,7 MB) solo se descarga si el deck tiene algún diagrama. renderSync() dibuja al momento, así que
+// miniaturas, editor, presentador y PDF usan el mismo camino; lo que aún no se puede dibujar queda como [data-wait] y se rellena al terminar la carga.
+const MERMAID = { src: 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js', integrity: 'sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F' };
+const Dg = { lib: null, fail: false, cfg: '', fonts: new Set(), tried: new Set(), cache: new Map(), jobs: new Map(), n: 0, busy: Promise.resolve() };
+const dgCode = s => (Array.isArray(s.code) ? s.code.join('\n') : String(s.code ?? '')).replace(/^\s*```\s*(?:mermaid)?[^\S\n]*\n|\n?\s*```\s*$/g, '').trim();
+const dgSteps = s => (Array.isArray(s.steps) ? s.steps : []).map(k => ({ ids: (Array.isArray(k?.show) ? k.show : String(k?.show ?? '').split(',')).map(x => String(x).replace(/&gt;/g, '>').trim().replace(/\s*[-=.]*>+\s*/, '>')).filter(Boolean), text: k?.text }));
+const dgLib = () => Dg.lib || (Dg.lib = window.mermaid ? Promise.resolve() : new Promise((ok, ko) => {
+  const sc = document.createElement('script'); sc.src = MERMAID.src; sc.integrity = MERMAID.integrity; sc.crossOrigin = 'anonymous'; sc.onload = ok; sc.onerror = () => { Dg.lib = null; ko(new Error('Mermaid')); }; document.head.append(sc);
+}));
+// Segunda barrera (Mermaid ya sale sin scripts ni estilos): fuera todo lo activo; los enlaces solo a http(s)/mailto y ninguno en un deck no fiable; clases con prefijo para no chocar con las del motor
+function dgClean(svg) {
+  const root = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+  if (root.nodeName !== 'svg') throw new Error('SVG no válido');
+  [root, ...root.querySelectorAll('*')].forEach(n => {
+    if (/^(script|style|foreignObject|iframe|object|embed|animate.*|set|handler|use)$/i.test(n.localName) || (n.localName === 'image' && G.untrusted)) return n.remove();
+    [...n.attributes].forEach(a => {
+      const href = /^(?:xlink:)?href$/i.test(a.name);
+      if (/^on/i.test(a.name) || (href && !(n.localName === 'image' ? /^(?:https:|data:image\/(?:png|jpe?g|gif|webp);)/i : G.untrusted ? /^$/ : /^(?:https?:|mailto:)/i).test(a.value.trim()))) n.removeAttribute(a.name);
+    });
+    if (n.localName === 'a' && n.hasAttribute('href')) { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener noreferrer'); }
+    const c = n.getAttribute('class'); if (c) n.setAttribute('class', c.trim().split(/\s+/).map(x => 'mm-' + x).join(' '));
+  });
+  return root;
+}
+function dgConfig(font) {
+  const cfg = font + G.untrusted; if (Dg.cfg === cfg) return;
+  mermaid.initialize({ startOnLoad: false, securityLevel: G.untrusted ? 'stricter' : 'strict', theme: 'base', fontFamily: font, flowchart: { rankSpacing: 38 }, c4: { c4ShapeMargin: 32, diagramMarginX: 8, diagramMarginY: 8 } }); Dg.cfg = cfg;
+}
+// → { svg } | { err } | null (falta la librería, la tipografía o la parte de Mermaid que lee ese tipo de diagrama)
+function dgDraw(code) {
+  if (Dg.fail) return { err: 'No se pudo descargar Mermaid. Comprueba la conexión y vuelve a abrir la presentación.' };
+  const font = cssVar('--font-body') || 'sans-serif';
+  if (!window.mermaid || !Dg.fonts.has(font)) return null;
+  const cfg = font + G.untrusted, key = cfg + '\n' + code;
+  if (Dg.cache.has(key)) return Dg.cache.get(key);
+  dgConfig(font);
+  let out;
+  try {
+    const r = mermaid.renderSync(code, { id: 'dgID' }), root = dgClean(r.svg);
+    const [, , w, h] = root.getAttribute('viewBox').split(/[\s,]+/).map(Number);
+    root.setAttribute('class', 'dg-svg'); root.style.maxWidth = ''; root.style.width = `min(100%,${Math.round(w * 2.2)}px)`; root.style.height = `min(100%,${Math.round(h * 2.2)}px)`;
+    root.removeAttribute('width'); root.dataset.w = w; root.dataset.h = h;
+    out = { svg: new XMLSerializer().serializeToString(root) };
+  } catch (e) {
+    if (e.code === 'NOT_LOADED' && !Dg.tried.has(key)) return null;
+    out = { err: String(e.message || e).slice(0, 600) };
+  }
+  if (Dg.cache.size > 200) Dg.cache.clear();
+  Dg.cache.set(key, out);
+  return out;
+}
+function dgInner(s) {
+  const code = dgCode(s), r = code ? dgDraw(code) : { err: 'Falta "code": el código Mermaid del diagrama.' };
+  if (r?.svg) return `<div class="dg-in">${r.svg.replaceAll('dgID', 'dg' + ++Dg.n).replace('<svg ', `<svg aria-label="${escText(strip(s.title || 'Diagrama'))}" `)}</div>`;
+  if (r) return `<div class="dg-in"><div class="dg-err"><b>No se pudo dibujar el diagrama</b><pre>${escText(r.err)}</pre></div></div>`;
+  const tok = ++Dg.n; Dg.jobs.set(String(tok), s); dgLoad(code);
+  return `<div class="dg-in" data-wait="${tok}"><span class="dg-wait">Dibujando el diagrama…</span></div>`;
+}
+function dgLoad(code) {
+  const font = cssVar('--font-body') || 'sans-serif', key = font + G.untrusted + '\n' + code;
+  const job = Promise.all([dgLib(), ...['16px ', 'bold 16px '].map(w => document.fonts.load(w + font).catch(() => {}))])
+    .then(() => { Dg.fonts.add(font); dgConfig(font); return mermaid.prepare(code).catch(() => {}); }).then(() => { Dg.tried.add(key); }, () => { Dg.fail = true; })
+    .then(() => $$('[data-wait]').forEach(n => {
+      const s = Dg.jobs.get(n.dataset.wait); if (!s) return;
+      const el = n.closest('.slide'), i = G.els.indexOf(el); Dg.jobs.delete(n.dataset.wait);
+      n.outerHTML = dgInner(s);
+      if (i >= 0) { el.classList.add('dg-first'); el._steps = dgWire(el, s); markSteps(el); setStep(i, el._want ?? 0); el.offsetWidth; el.classList.remove('dg-first'); }
+    }));
+  Dg.busy = Promise.allSettled([Dg.busy, job]);
+}
+// Espera a que no quede ningún diagrama a medias (PDF, auditoría)
+const dgDone = async () => { let b; do { b = Dg.busy; await b; } while (b !== Dg.busy); };
+
+/* Piezas del dibujo: Mermaid marca cada una con data-ast ("n:gw" elemento, "e:gw>svc" conexión, "s:dmz" grupo). Con eso se resaltan y se muestran por pasos */
+function dgParts(svg) {
+  const out = $$('[data-ast]', svg).filter(n => !n.parentElement.closest('[data-ast]')).map(n => {
+    const m = /^(?:e|m|rel|edge):(.+?)-?>(.+)$/.exec(n.dataset.ast), up = n.parentElement, el = m && up !== svg && up.dataset.id && up.dataset.id === n.dataset.id ? up : n;
+    if (m) return { els: [el], edge: true, a: m[1], b: m[2].replace(/#\d+$/, ''), id: `${m[1]}>${m[2]}`, msg: n.dataset.ast[0] === 'm', key: n.dataset.id };
+    return { els: [el], id: n.dataset.ast.replace(/^[\w-]+:/, ''), box: /mm-(cluster|fragment|c4-boundary|architecture-group|statediagram-cluster)\b/.test(el.getAttribute('class') || '') };
+  });
+  $$('.mm-edgeLabel[data-id]', svg).forEach(l => { const p = out.find(x => x.edge && x.key === l.dataset.id); if (p && !p.els[0].contains(l)) p.els.push(l); });
+  let k = 0; out.forEach(p => { if (p.msg) p.num = String(++k); p.els.forEach(e => { e.dataset.dg = p.id; }); });
+  const R = new Map(out.map(p => [p, p.els[0].getBoundingClientRect()]));
+  const inside = (p, b) => { const r = R.get(p), q = R.get(b), e = 1; return r.left >= q.left - e && r.right <= q.right + e && r.top >= q.top - e && r.bottom <= q.bottom + e; };
+  out.filter(p => p.box).forEach(b => { b.kids = out.filter(p => p !== b && !p.edge | p.msg && inside(p, b)); });
+  out.top = p => R.get(p).top;
+  return out;
+}
+const dgFind = (parts, id) => parts.filter(p => p.id === id || p.num === id || (p.edge && `${p.a}>${p.b}` === id));
+// Resalta unas piezas y atenúa el resto; sin argumentos, todo vuelve a la normalidad
+function dgFocus(svg, list) {
+  const on = new Set(list || []);
+  if (list) {
+    list.forEach(p => { if (p.box) p.kids.forEach(k => on.add(k)); });
+    const ids = new Set([...on].filter(p => !p.edge).map(p => p.id));
+    svg._parts.forEach(p => { if (p.edge && !p.msg && ids.has(p.a) && ids.has(p.b)) on.add(p); });
+    [...on].forEach(p => { if (p.edge) svg._parts.forEach(q => { if (!q.edge && (q.id === p.a || q.id === p.b)) on.add(q); }); });
+    svg._parts.forEach(p => { if (p.box && p.kids.some(k => on.has(k))) on.add(p); });
+  }
+  svg.classList.toggle('foc', on.size > 0);
+  svg._parts.forEach(p => p.els.forEach(e => e.classList.toggle('on', on.has(p))));
+}
+/* Pasos (un clic cada uno). steps: [{ show: ids, text }] → lo nombrado aparece en su paso (stepMode "focus": todo está a la vista y cada paso resalta lo suyo);
+   build: true | n → automático: los mensajes en una secuencia, los elementos en el orden del código en el resto. Una conexión sale con el último de sus extremos. */
+function dgWire(el, s) {
+  const svg = $('.dg-svg', el); if (!svg) return [];
+  const parts = svg._parts = dgParts(svg), says = $$('.dg-say p', el), at = new Map(), focus = s.stepMode === 'focus';
+  let steps = dgSteps(s).map(k => k.ids.flatMap(id => dgFind(parts, id)));
+  if (!steps.length && s.build) {
+    const msgs = parts.some(p => p.msg), code = dgCode(s), per = Number.isInteger(s.build) ? Math.max(1, s.build) : 1;
+    const pos = p => { const m = new RegExp(`(?<![\\p{L}\\p{N}_])${p.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'u').exec(code.replace(/^.*\n/, x => ' '.repeat(x.length))); return m ? m.index : 1e9; };
+    const seq = msgs ? parts.filter(p => p.msg || /^note:/.test(p.els[0].dataset.ast || '')).sort((a, b) => parts.top(a) - parts.top(b)) : parts.filter(p => !p.edge && !p.box).map(p => [pos(p), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    steps = Array.from({ length: Math.ceil(seq.length / per) }, (_, k) => seq.slice(k * per, (k + 1) * per));
+  }
+  el._dgMissing = dgSteps(s).flatMap(k => k.ids).filter(id => !dgFind(parts, id).length);
+  if (!steps.length) return [];
+  if (!focus) {
+    steps.forEach((g, k) => g.forEach(p => { if (!at.has(p)) at.set(p, k + 1); }));
+    const own = new Set(at.keys());
+    parts.forEach(b => { if (b.box && own.has(b)) b.kids.forEach(p => { if (!at.has(p)) at.set(p, at.get(b)); }); });
+    parts.forEach(b => { if (b.box && !own.has(b) && b.kids.length) at.set(b, Math.min(...b.kids.map(p => at.get(p) || 0))); });
+    parts.forEach(p => { if (p.edge && !own.has(p)) at.set(p, Math.max(0, ...parts.filter(q => !q.edge && (q.id === p.a || q.id === p.b)).map(q => at.get(q) || 0))); });
+  }
+  const groups = steps.map((_, k) => parts.filter(p => at.get(p) === k + 1).flatMap(p => p.els));
+  el._onStep = k => {
+    says.forEach((p, j) => p.classList.toggle('on', j === k - 1));
+    const now = steps[k - 1];
+    dgFocus(svg, now?.length && (focus || now.every(p => at.get(p) < k)) ? now : null);   // un paso que repite lo ya visto lo resalta
+  };
+  return groups;
+}
+/* Interacción: rueda, pellizco y botones para el zoom; arrastrar mueve; clic en una pieza resalta sus conexiones */
+function dgView(box, k = 1, x = 0, y = 0) {
+  const inn = $('.dg-in', box), W = inn.offsetWidth, H = inn.offsetHeight;
+  k = Math.max(1, Math.min(8, k)); x = Math.min(0, Math.max(W * (1 - k), x)); y = Math.min(0, Math.max(H * (1 - k), y));
+  box._v = { k, x, y }; inn.style.transform = k > 1 ? `translate(${x}px,${y}px) scale(${k})` : ''; box.classList.toggle('zoomed', k > 1);
+}
+function dgZoom(box, f, cx, cy) {                        // cx, cy: punto de la pantalla que no se mueve (por defecto, el centro)
+  const v = box._v || { k: 1, x: 0, y: 0 }, inn = $('.dg-in', box), r = box.getBoundingClientRect();
+  const px = (cx == null ? r.width / 2 : cx - r.left) / G.scale - inn.offsetLeft, py = (cy == null ? r.height / 2 : cy - r.top) / G.scale - inn.offsetTop;
+  const k = Math.max(1, Math.min(8, v.k * f)), q = k / v.k;
+  dgView(box, k, px - (px - v.x) * q, py - (py - v.y) * q);
+}
+function dgReset(el) { $$('.dg', el).forEach(b => { b.classList.remove('max', 'pan'); dgView(b); const svg = $('.dg-svg', b); if (svg?._parts) { dgFocus(svg); el._onStep?.(el === G.els[G.cur] ? G.step : 0); } }); }
+const dgLive = t => { const b = t.closest?.('.dg'); return b && !editing() && !PREVIEW && !b.closest('.static') && $('.dg-svg', b) ? b : null; };
+function dgInit() {
+  const pts = new Map(); let moved = 0, gap = 0;
+  stage.addEventListener('wheel', e => { const b = dgLive(e.target); if (!b) return; e.preventDefault(); dgZoom(b, Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .006), e.clientX, e.clientY); }, { passive: false });
+  stage.addEventListener('pointerdown', e => { const b = dgLive(e.target); if (!b || e.button || e.target.closest('.dg-bar')) return; if (e.isPrimary) { pts.clear(); moved = 0; } gap = 0; pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b }); });
+  addEventListener('pointermove', e => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y, v = p.b._v; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2) { const [a, c] = [...pts.values()], d = Math.hypot(a.x - c.x, a.y - c.y); if (gap) dgZoom(p.b, d / gap, (a.x + c.x) / 2, (a.y + c.y) / 2); gap = d; return; }
+    if (v?.k > 1 && moved > 4) { p.b.classList.add('pan'); dgView(p.b, v.k, v.x + dx / G.scale, v.y + dy / G.scale); }
+  });
+  const up = e => { const p = pts.get(e.pointerId); if (!p) return; pts.delete(e.pointerId); gap = 0; p.b.classList.remove('pan'); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  stage.addEventListener('click', e => {
+    const b = dgLive(e.target); if (!b) return;
+    const act = e.target.closest('[data-dgz]')?.dataset.dgz;
+    if (act) {
+      if (act === 'max') { b.classList.toggle('max'); dgView(b); } else act === 'fit' ? dgView(b) : dgZoom(b, act === 'in' ? 1.4 : 1 / 1.4);
+      if (e.detail) document.activeElement?.blur();      // con el ratón, el foco vuelve al deck: el espacio sigue pasando slides
+      return;
+    }
+    if (moved > 6 || e.target.closest('a[href]')) return;
+    const svg = $('.dg-svg', b), id = e.target.closest('[data-dg]'), p = id && svg._parts?.find(x => x.els.includes(id));
+    if (!p || svg._sel === p) { svg._sel = null; b.closest('.slide')._onStep ? b.closest('.slide')._onStep(G.step) : dgFocus(svg); return; }
+    svg._sel = p;
+    dgFocus(svg, p.edge || p.box ? [p] : [p, ...svg._parts.filter(x => x.edge && (x.a === p.id || x.b === p.id))]);
+  });
+}
 
 const TYPES = {
   /* ---------- originales ---------- */
@@ -1610,6 +2065,20 @@ const TYPES = {
     else media = `<video src="${u}" ${s.poster ? `poster="${s.poster}"` : ''} controls playsinline preload="metadata"></video>`;
     return `<div class="inner">${hd(s)}<div class="body vid"><div class="vframe" data-a="zoom">${media}</div>${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${s.caption}</p>` : '<span></span>'}</div></div>`; } },
 
+  /* diagrama a partir de código Mermaid (dgDraw); interactivo en el slide activo, quieto en miniaturas y PDF */
+  diagram: { render: (s, c) => {
+    const says = dgSteps(s).map((k, i) => (k.text ? `<p><b>${i + 1}</b>${rt(k.text)}</p>` : '<p hidden></p>')), n = says.filter(x => !/hidden/.test(x.slice(0, 10))).length;
+    const btn = (a, i, t) => `<button type="button" data-dgz="${a}" title="${t}" aria-label="${t}">${ic(i)}</button>`;
+    return `
+    <div class="inner">${s.title ? hd(s) : ''}
+      <div class="body dgm">
+        <div class="dg" data-a="fade">${dgInner(s)}${c.static ? '' : `<div class="dg-bar">${btn('out', 'minus', 'Alejar')}${btn('in', 'plus', 'Acercar')}${btn('fit', 'arrows-in', 'Ver entero')}${btn('max', 'corners-out', 'Ampliar o reducir')}</div>`}</div>
+        ${n ? `<div class="dg-say" style="--n:${Math.min(n, 4)}">${says.join('')}</div>` : ''}
+        ${s.caption ? `<p class="dg-cap">${rt(s.caption)}</p>` : ''}
+      </div>
+    </div>`;
+  } },
+
   /* página HTML local (embeds/…) en un iframe aislado; en miniaturas, PDF y modo seguro se ve la portada */
   embed: { render: (s, c) => {
     const u = String(s.src || ''), ok = SAFE_EMBED.test(u), name = strip(s.title || '').replace(/"/g, '&quot;');
@@ -1730,8 +2199,8 @@ const TYPES = {
     const blk = b => `<div class="as-blk" data-a="left">${b.label ? `<div class="as-lab">${b.label}</div>` : ''}
       ${b.value ? `<div class="as-val count" data-count="${b.value}">${b.value}</div>` : ''}${b.text ? `<p>${rt(b.text)}</p>` : ''}
       ${b.items ? `<ul>${b.items.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`;
-    return `<div class="inner">${hd(s)}<div class="body asb">
-      <div class="as-main">${s.text ? `<p class="as-lead" data-a="up">${rt(s.text)}</p>` : ''}${list}${card}</div>
+    return `<div class="inner">${hd(s)}<div class="body asb ${side.length ? '' : 'solo'}">
+      <div class="as-main">${s.text ? `<p class="as-lead ${wordCount(s.text) > 90 ? 'long' : ''}" data-a="up">${rt(s.text)}</p>` : ''}${list}${card}</div>
       ${side.length ? `<div class="as-side">${side.map(blk).join('')}</div>` : ''}
     </div></div>`; } },
 
@@ -1764,6 +2233,90 @@ const TYPES = {
         <div class="sc-bar">${tally.map(([k, n]) => `<span class="${st[k][0]}" style="--f:${n}"></span>`).join('')}</div></div>
       <ul class="sc-list ${it.length > 5 ? 'two' : ''}" style="--r:${Math.ceil(it.length / 2)}">${it.map(k => { const [c, i, l] = st[key(k)];
         return `<li data-a="up" class="${c}">${ic(i, 'fill')}<div><h4>${k.title}</h4>${k.evidence ? `<small>${rt(k.evidence)}</small>` : ''}</div><em>${k.label || l}</em></li>`; }).join('')}</ul>
+    </div></div>`; } },
+
+  article: { render: (s) => {
+    const n = articleCols(s), H = { ...s, title: `${s.title ?? ''}${s.part ? ` <span class="ar-part">${s.part}</span>` : ''}` };
+    let html = '', ul = false;
+    articleBlocks(s.text).forEach(b => {
+      const t = b.lines.join('<br>');
+      if (ul && (b.k !== 'li' || b.gap)) { html += '</ul>'; ul = false; }
+      if (b.k === 'li' && !ul) { html += '<ul>'; ul = true; }
+      html += b.k === 'li' ? `<li>${t}</li>` : b.k === 'q' ? `<blockquote>${t}</blockquote>` : `<${b.k}>${t}</${b.k}>`;
+    });
+    if (ul) html += '</ul>';
+    return `<div class="inner">${hd(H)}<div class="body arb ${s.image ? 'img' : ''}">
+      <div class="ar-txt ${n === 1 && !s.image ? 'one' : ''}" style="--n:${n}" data-a="fade">${html}</div>
+      ${s.image ? `<figure class="ar-fig" data-a="fade"><img src="${s.image}" alt="${strip(s.caption || '')}" onerror="${FB('Imagen')}">${s.caption ? `<figcaption>${s.caption}</figcaption>` : ''}</figure>` : ''}
+      ${s.source ? `<p class="ar-src" data-a="fade">${s.source}</p>` : ''}
+    </div></div>`; } },
+
+  glossary: { render: (s) => {
+    const it = (s.items || []).slice(0, 12), n = it.length > 8 ? 3 : it.length > 3 ? 2 : 1;
+    return `<div class="inner">${hd(s)}<div class="body glb"><dl class="gl-list" style="--n:${n}">${it.map(k => `
+      <div data-a="up"><dt>${k.term ?? ''}</dt><dd>${rt(k.desc)}</dd></div>`).join('')}</dl></div></div>`; } },
+
+  references: { render: (s) => {
+    const it = (s.items || []).slice(0, 10).map(k => typeof k === 'string' ? { title: k } : k);
+    return `<div class="inner">${hd(s)}<div class="body rfb"><ol class="rf-list ${it.length > 5 ? 'two' : ''}">${it.map((k, i) => {
+      const by = [k.author, k.year ? `(${k.year})` : ''].filter(Boolean).join(' '), full = by || k.source || k.url;
+      return `<li data-a="fade"><b>${i + 1}</b><div>${by ? by + '. ' : ''}${full ? `<strong>${k.title ?? ''}</strong>` : k.title ?? ''}${k.source ? `. ${k.source}` : ''}${k.url ? `<small>${k.url}</small>` : ''}</div></li>`; }).join('')}</ol></div></div>`; } },
+
+  quiz: { render: (s) => {
+    const it = (s.options || []).slice(0, 6);
+    return `<div class="inner">${hd(s)}<div class="body qzb">
+      <ol class="qz-list">${it.map((k, i) => `<li data-a="up"><b>${'ABCDEF'[i]}</b><span>${rt(k.text)}</span>${k.correct === true ? `<span class="qz-ok" data-a="fade" data-reveal>${ic('check-circle', 'fill')}</span>` : ''}</li>`).join('')}</ol>
+      ${s.explanation ? `<p class="qz-exp" data-a="up" data-reveal>${rt(s.explanation)}</p>` : ''}
+    </div></div>`; } },
+
+  formula: { render: (s) => {
+    const it = (s.terms || []).slice(0, 6), len = texLen(s.formula), n = it.length > 4 || it.length === 3 ? 3 : Math.min(2, it.length || 1);
+    return `<div class="inner">${hd(s)}<div class="body fmb">
+      <div class="fm-eq" data-a="zoom" style="--fs:${len <= 18 ? 116 : len <= 32 ? 84 : 60}px">${texMath(s.formula, true)}</div>
+      ${s.text ? `<p class="fm-txt" data-a="up">${rt(s.text)}</p>` : ''}
+      ${it.length ? `<dl class="fm-list" style="--n:${n}">${it.map(k => `<div data-a="up"><dt class="fm-sym">${texMath(k.symbol)}</dt><dd>${rt(k.text)}${k.unit ? `<small>${k.unit}</small>` : ''}</dd></div>`).join('')}</dl>` : ''}
+    </div></div>`; } },
+
+  mindmap: { render: (s) => {
+    const b = (s.branches || []).slice(0, 6), nl = Math.ceil(b.length / 2), nr = b.length - nl, rows = nl * Math.max(1, nr);
+    return `<div class="inner">${hd(s)}<div class="body mmb" style="--rows:${rows || 1}">
+      <div class="mm-c" data-a="zoom">${s.center ?? ''}</div>${b.map((k, j) => {
+        const l = j < nl, n = l ? nl : nr, i = l ? j : j - nl, span = rows / n, d = i + .5 - n / 2;       // d: distance to the centre, in branch heights
+        const [x0, x1] = l ? [0, 100] : [100, 0], [y0, y1] = d < 0 ? [0, 100] : [100, 0];
+        return `<div class="mm-b ${l ? 'l' : ''}" data-a="fade" style="grid-column:${l ? 1 : 3};grid-row:${i * span + 1}/span ${span}">
+          <svg class="mm-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="height:${Math.abs(d) * 100}%;${d < 0 ? 'top' : 'bottom'}:50%"><path d="M${x0} ${y0}C50 ${y0} 50 ${y1} ${x1} ${y1}"/></svg>
+          <h4>${k.icon ? ic(k.icon) : ''}<span>${k.title ?? ''}</span></h4>${(k.items || []).length ? `<ul>${k.items.slice(0, 4).map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}
+    </div></div>`; } },
+
+  comparison: { render: (s) => {
+    const hs = s.headers || [], rows = (s.rows || []).slice(0, 8), hi = Number.isInteger(s.highlight) ? s.highlight : -1;
+    const mark = (c, i, l) => `<span class="${c}" role="img" aria-label="${l}">${ic(i, 'fill')}</span>`;
+    const fmt = v => { const t = String(v ?? '').trim();
+      return /^(yes|sí|si|true|✓)$/i.test(t) ? mark('cp-y', 'check-circle', 'Sí') : /^(no|false|✗)$/i.test(t) ? mark('cp-n', 'x-circle', 'No') : /^(partial|parcial)$/i.test(t) ? mark('cp-p', 'circle-half', 'Parcial') : t || '–'; };
+    return `<div class="inner">${hd(s)}<div class="body cpb"><table class="cp-t" style="--cp:${rows.length > 6 ? 12 : rows.length > 4 ? 18 : 26}px;--w:${hs.length > 4 ? 26 : 34}%">
+      <thead><tr data-a="fade">${hs.map((h, i) => `<th scope="col" class="${i && i === hi ? 'hl' : ''}">${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr data-a="fade">${(r || []).map((c, i) => i ? `<td class="${i === hi ? 'hl' : ''}">${fmt(c)}</td>` : `<th scope="row">${c ?? ''}</th>`).join('')}</tr>`).join('')}</tbody>
+    </table></div></div>`; } },
+
+  roadmap: { render: (s) => {
+    const co = (s.columns || []).slice(0, 4), n = co.length || 1;
+    return `<div class="inner">${hd(s)}<div class="body rmb" style="--n:${n}">${co.map((k, i) => `
+      <section class="rm-c" data-a="up"><div class="rm-h" style="--k:${Math.round(100 - i / Math.max(1, n - 1) * 75)}%"><h3>${k.title ?? ''}</h3>${k.when ? `<small>${k.when}</small>` : ''}</div>
+      <ul>${(k.items || []).slice(0, 5).map(x => typeof x === 'string' ? { title: x } : x).map(x => `<li><strong>${x.title ?? ''}</strong>${rt(x.text)}</li>`).join('')}</ul></section>`).join('')}
+    </div></div>`; } },
+
+  heatmap: { render: (s) => {
+    const hs = (s.headers || []).slice(0, 13), rows = (s.rows || []).slice(0, 10), show = s.showValues !== false;
+    const num = v => { const t = String(v ?? '').trim(), p = parseNum(t); return p ? (/^[-−]/.test(t) ? -p.val : p.val) : null; };
+    const all = rows.flatMap(r => (r || []).slice(1, hs.length).map(v => ({ v, n: num(v) }))).filter(x => x.n != null).sort((a, b) => a.n - b.n);
+    const lim = (v, d) => (v == null || v === '' || isNaN(+v) ? d : +v), lo = lim(s.min, all[0]?.n ?? 0), hi = lim(s.max, all.at(-1)?.n ?? 1);
+    const td = v => { const n = num(v); if (n == null) return `<td class="na">${show ? v || '–' : ''}</td>`;
+      const p = 8 + 92 * (hi > lo ? Math.max(0, Math.min(1, (n - lo) / (hi - lo))) : 1);
+      return `<td class="${p > 72 ? 'hot' : ''}" style="--p:${p.toFixed(1)}%"${show ? '' : ` aria-label="${strip(v)}"`}>${show ? v : ''}</td>`; };
+    return `<div class="inner">${hd(s)}<div class="body hmb"><div class="hm-w" style="--r:${rows.length}"><table class="hm-t" style="--tf:${hs.length > 9 || rows.length > 7 ? 22 : 26}px;--w:${hs.length > 8 ? 15 : 20}%">
+      <thead><tr data-a="fade">${hs.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr data-a="fade"><th scope="row">${r?.[0] ?? ''}</th>${hs.slice(1).map((_, i) => td(r?.[i + 1])).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="hm-f" data-a="fade"><span>${s.min ?? all[0]?.v ?? ''}</span><i></i><span>${s.max ?? all.at(-1)?.v ?? ''}</span>${s.caption ? `<p>${s.caption}</p>` : ''}</div>
     </div></div>`; } },
 
   closing: { theme: 'dark', nofoot: 1, render: (s, c) => {
@@ -1877,13 +2430,14 @@ function slideHTML(s, i, isStatic = false) {
 }
 
 // Si el contenido desborda su zona, se reduce progresivamente (evita solapes con el pie)
+const overflows = (b, tol = 30) => b.scrollHeight > b.clientHeight + tol || b.scrollWidth > b.clientWidth + tol;
 function fitSlide(el) {
   const had = el.classList.contains('static');
   el.classList.add('static');
   $$('.body', el).forEach(b => {
     if ($('canvas', b)) return;
     let z = 1;
-    for (let k = 0; k < 14 && (b.scrollHeight > b.clientHeight + 30 || b.scrollWidth > b.clientWidth + 30); k++) { z *= .93; [...b.children].forEach(c => { c.style.zoom = z; }); }
+    for (let k = 0; k < 14 && overflows(b); k++) { z *= .93; [...b.children].forEach(c => { c.style.zoom = z; }); }
   });
   if (!had) el.classList.remove('static');
 }
@@ -1904,6 +2458,7 @@ function buildPresentation(data, opts = {}) {
 function renderDeck(data, opts) {
   stopAll();
   G.fontBody = cssVar('--font-body');
+  Dg.fail = false; Dg.jobs.clear();
   G.untrusted = !!opts.untrusted; G.animOK = !G.untrusted || !!opts.animOK; G.share = opts.share || '';
   if ('srcPath' in opts) G.srcPath = opts.srcPath;       // deck file this page was opened from: the editor can only save over that one
   try { G.json = JSON.stringify(data); } catch (e) { G.json = ''; }
@@ -1940,21 +2495,23 @@ function wireSlide(el, i) {
   $$('.count', el).forEach(initCounter);
   const cv = $('canvas.fx', el);
   if (cv) G.fx.set(i, new FX(cv));
-  el._steps = buildSteps(el, G.deck.slides[i]);
+  el._steps = G.deck.slides[i].type === 'diagram' ? dgWire(el, G.deck.slides[i]) : buildSteps(el, G.deck.slides[i]);
+  const rev = $$('[data-reveal]', el); if (rev.length) el._steps.push(rev);   // a quiz answer: always one more click, after the slide's own build steps
   const sg = G.deck.slides[i]?.stagger ?? G.deck.meta?.stagger;   // the slide's own value, else the deck's (meta.stagger)
   if (sg === false) {   // everything at once on entry: the title block keeps its order, the content appears together right after it
     const all = buildables(el), items = autoBuild(el, all).flat(), d = Math.min(all.filter(n => !items.includes(n)).length * 85, 600);
     items.forEach(n => [n, ...$$('[data-a]', n)].forEach(x => x.style.setProperty('--d', d)));
   }
-  el._steps.forEach((g, k) => g.forEach((n, j) => { n.dataset.b = k + 1; n.style.setProperty('--bd', j * 110); }));
+  markSteps(el);
 }
+const markSteps = el => el._steps.forEach((g, k) => g.forEach((n, j) => { n.dataset.b = k + 1; n.style.setProperty('--bd', j * 110); }));
 
 /* ---------- build steps: elements that appear one click at a time (slide.build) ----------
    Buildable elements = the outermost [data-a] elements of a rendered slide, in DOM order (the chrome is excluded).
    slide.build = true → every content element (not the header), grouped by item, one step per click;
    slide.build = 2 (any integer ≥ 1) → the same elements, that many appearing together on each click;
    slide.build = [2, [3, 4], 5] → indexes into that list: each entry is one click, an inner array appears together. */
-const buildables = el => $$('[data-a]', el).filter(n => !n.parentElement.closest('[data-a]') && !n.closest('.chrome'));
+const buildables = el => $$('[data-a]', el).filter(n => !n.parentElement.closest('[data-a]') && !n.closest('.chrome,[data-reveal]'));
 function autoBuild(el, all) {
   // The title block stays: the header, and whatever sits beside the slide's title (agenda, cover, section…)
   const title = $$('h1,h2', el).find(n => !n.closest('.chrome'));
@@ -1981,9 +2538,11 @@ function buildSteps(el, s) {
 // Shows the first k steps of slide n (Infinity = all); counters inside a newly revealed step start counting then
 function setStep(n, k) {
   const el = G.els[n], st = el?._steps || [];
+  if (el) el._want = k;                                  // a diagram still loading gets its steps later: this is where it must be
   k = Math.max(0, Math.min(st.length, k));
   const was = n === G.cur ? G.step : 0;
   st.forEach((g, i) => g.forEach(x => x.classList.toggle('b-on', i < k)));
+  el?._onStep?.(k);
   if (n === G.cur) { G.step = k; G.onMove?.(); }
   if (n === G.cur && k > was && el.classList.contains('is-active')) st.slice(was, k).flat().forEach(x => runCounters(x, n, 150));
 }
@@ -2398,6 +2957,7 @@ function go(n, instant = false, built = false) {
     from.classList.remove('is-active', 'enter'); from.classList.add('is-leaving');
     settleCounters(from); G.fx.get(prev)?.stop(); G.anims.get(prev)?.stop();   // charts stay drawn while the slide leaves
     $$('video', from).forEach(v => v.pause());
+    if ($('.dg', from)) setTimeout(() => { if (G.cur !== prev) dgReset(from); }, 950);
     $$('.cmp.drag', from).forEach(c => { c.classList.remove('drag'); c.style.removeProperty('--p'); });
     clearTimeout(from._t); from._t = setTimeout(() => { from.classList.remove('is-leaving'); if (G.cur !== prev) { $$('iframe[data-src]', from).forEach(f => { f.removeAttribute('srcdoc'); f.src = 'about:blank'; }); killCharts(prev); G.fx.get(prev)?.release(); G.anims.get(prev)?.release(); } }, 1000);
   }
@@ -2495,7 +3055,7 @@ function printPrep() {
   if (document.body.classList.contains('ov')) closeOverview();
   document.body.classList.remove('help');
   stopAll();
-  G.els.forEach((el, i) => { el.classList.add('static'); settleCounters(el); if ($('canvas[data-ci]', el)) G.charts.set(i, mountCharts(el, false, 2)); });
+  G.els.forEach((el, i) => { dgReset(el); el.classList.add('static'); settleCounters(el); if ($('canvas[data-ci]', el)) G.charts.set(i, mountCharts(el, false, 2)); });
   return Promise.all([...G.anims].map(([, a]) => a.start({ static: true })));
 }
 function printDone() {
@@ -2506,6 +3066,7 @@ function printDone() {
   G.fx.get(G.cur)?.start(); G.anims.get(G.cur)?.start(); resetCharts(false);
 }
 async function doPrint() {
+  await dgDone();
   await printPrep();
   // dar un par de frames para que pinten gráficos y canvases antes de abrir el diálogo
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -2513,7 +3074,7 @@ async function doPrint() {
 }
 // ?print → estado final listo para imprimir sin pulsar nada (lo usa scripts/export-pdf.mjs con Chrome headless)
 if (new URLSearchParams(location.search).has('print')) {
-  const t = setInterval(() => { if (G.els.length) { clearInterval(t); (document.fonts?.ready || Promise.resolve()).then(() => setTimeout(printPrep, 800)); } }, 100);
+  const t = setInterval(() => { if (G.els.length) { clearInterval(t); (document.fonts?.ready || Promise.resolve()).then(dgDone).then(() => setTimeout(printPrep, 800)); } }, 100);
 }
 addEventListener('beforeprint', printPrep);   // Ctrl/Cmd+P o menú del navegador (preparación síncrona)
 addEventListener('afterprint', printDone);
@@ -2550,13 +3111,13 @@ addEventListener('keydown', e => {
     case 'n': case 'N': document.body.classList.toggle('notes'); $('#dock [data-act=notes]').classList.toggle('on'); break;
     case 'p': case 'P': if (!G.exported) openPresenter(); break;
     case '?': case 'h': case 'H': document.body.classList.toggle('help'); break;
-    case 'Escape': if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
+    case 'Escape': $$('.dg.max').forEach(b => { b.classList.remove('max'); dgView(b); }); if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
   }
 });
 
 /* ---------- touch: deslizar = cambiar de slide · tocar el 25 % lateral = anterior/siguiente · botón ≡ = menú ---------- */
 let tx = null, ty = 0, tt = 0, tel = null;
-const NOSWIPE = '#ve,.cmp,textarea,input,iframe,video,#paste,#help,#home,#dock,#notes,#overview,[data-enable-anim]';
+const NOSWIPE = '#ve,.cmp,.dg.zoomed,.dg-bar,textarea,input,iframe,video,#paste,#help,#home,#dock,#notes,#overview,[data-enable-anim]';
 // embed: un clic dentro del iframe le da el teclado; al sacar el ratón se devuelve al deck para que ←/→ vuelvan a pasar slides
 slidesEl.addEventListener('mouseout', e => { const f = e.target; if (f.tagName === 'IFRAME' && f.closest('.em') && document.activeElement === f) { f.blur(); window.focus(); } });
 addEventListener('touchstart', e => { if (e.touches.length > 1) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tel = e.target; }, { passive: true });
@@ -2565,7 +3126,7 @@ addEventListener('touchend', e => {
   const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty, el = tel; tx = null;
   if (el?.closest?.(NOSWIPE) || document.body.classList.contains('ov')) return;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? next() : prev(); return; }
-  if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && Date.now() - tt < 350 && el?.closest?.('#stage') && !el.closest('button,a')) {
+  if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && Date.now() - tt < 350 && el?.closest?.('#stage') && !el.closest('button,a,.dg-svg [data-dg]')) {
     const r = stage.getBoundingClientRect(), x = (t.clientX - r.left) / r.width, edge = el.closest('.an-cv') ? .15 : .25;   // las animaciones interactivas conservan el centro
     if (x < edge) prev(); else if (x > 1 - edge) next();
   }
@@ -2590,6 +3151,7 @@ stage.addEventListener('pointerleave', () => { pointer.x = pointer.y = -999; });
 addEventListener('pointerdown', () => { ptrDown = true; }); addEventListener('pointerup', () => { ptrDown = false; });
 const cmpMove = (e, c) => { const r = c.getBoundingClientRect(); c.style.setProperty('--p', (Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100).toFixed(1) + '%'); };
 stage.addEventListener('pointerdown', e => { const c = e.target.closest('.cmp'); if (!c || c.closest('.static')) return; c.classList.add('drag'); c.setPointerCapture(e.pointerId); cmpMove(e, c); });
+dgInit();
 stage.addEventListener('pointermove', e => { const c = e.target.closest('.cmp.drag'); if (c && e.buttons) cmpMove(e, c); });
 // Cursor: se oculta tras 2,8 s sin moverlo. Barra inferior (dock): solo aparece al acercar el ratón al borde inferior (nunca por teclado ni al pasar de slide).
 let idle, dockT, dockHover = false;
@@ -2820,6 +3382,7 @@ addEventListener('load', async () => {
    ============================================================ */
 async function auditDeck({ animations = true, wait = 1600 } = {}) {
   const issues = [], prev = G.cur, s = G.scale, safe = { bottom: 985, right: 1815, ...G.style?.safe };
+  await dgDone();
   if (G.styleErr) issues.push({ slide: 0, type: 'style', severity: 'error', message: G.styleErr });
   const add = (i, severity, message) => issues.push({ slide: i + 1, type: G.deck.slides[i]?.type, severity, message });
   G.els.forEach((el, i) => {
@@ -2828,7 +3391,7 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
       el.classList.add('static');
       const sr = el.getBoundingClientRect(); let mb = 0, mr = 0;
       $$('.inner *', el).forEach(n => {
-        if (n.closest('.disc,.fx,.secnum,.chrome,.cy-ring')) return;
+        if (n.closest('.disc,.fx,.secnum,.chrome,.cy-ring,.dg')) return;
         const r = n.getBoundingClientRect(); if (!r.width && !r.height) return;
         mb = Math.max(mb, (r.bottom - sr.top) / s); mr = Math.max(mr, (r.right - sr.left) / s);
       });
@@ -2838,8 +3401,15 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
       if (mb > safe.bottom) add(i, 'warning', `Content reaches y=${Math.round(mb)}px (safe area ends at ~${safe.bottom}px)`);
       if (mr > safe.right) add(i, 'warning', `Content reaches x=${Math.round(mr)}px (safe area ends at ~${safe.right}px)`);
     }
+    const de = $('.dg-err pre', el), sv = $('.dg-svg', el);
+    if (de) add(i, 'error', 'Diagram not drawn: ' + de.textContent);
+    if (sv) {
+      const bx = $('.dg-in', el), fs = $$('text', sv).map(t => parseFloat(getComputedStyle(t).fontSize) || 16).sort((a, b) => a - b), px = (fs[fs.length >> 1] || 16) * Math.min(2.2, bx.offsetWidth / sv.dataset.w, bx.offsetHeight / sv.dataset.h);
+      if (px < 14) add(i, 'warning', `Diagram text is about ${Math.round(px)}px high: split the diagram or change its direction (LR/TB)`);
+      if (el._dgMissing?.length) add(i, 'warning', `steps refer to ${el._dgMissing.join(', ')}, which is not in the diagram`);
+    }
     const b = G.deck.slides[i]?.build;
-    if (Array.isArray(b)) { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
+    if (Array.isArray(b) && G.deck.slides[i].type !== 'diagram') { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
     $$('img[data-failed]', el).forEach(im => add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + im.dataset.failed));   // set by FB()
   });
   for (const [i, sl] of G.deck.slides.entries()) if (sl?.type === 'embed' && SAFE_EMBED.test(String(sl.src || '')) && !G.untrusted) {

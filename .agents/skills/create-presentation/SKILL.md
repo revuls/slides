@@ -5,7 +5,7 @@ description: Create a complete presentation for this slides engine from a topic,
 
 # Create a presentation
 
-A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendered by `index.html`. There is no build step. Your job: turn an idea or source material into a deck that is accurate, visual and short.
+A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendered by `index.html`. There is no build step. Your job: turn an idea or source material into a deck that is accurate, visual and as short as its purpose allows.
 
 ## Workflow
 
@@ -45,6 +45,16 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Objectives vs results (achieved / partial / failed) | `scorecard` |
 | Main content + labelled side facts (template-style brief) | `aside` |
 | Plans, schematics, screenshots, own photos (no cropping) | `figure` |
+| Long text to be read, not presented (handout, report, notes) | `article` (split into parts when long) |
+| An idea and its parts, brainstorming result | `mindmap` |
+| Software or cloud architecture, sequence of calls, data model, states, C4 | `diagram` (Mermaid code) |
+| Several options against several criteria | `comparison` |
+| Priorities without exact dates (now / next / later) | `roadmap` |
+| Intensity across two dimensions (day × hour, team × skill) | `heatmap` |
+| Definitions of terms | `glossary` |
+| Sources and bibliography | `references` |
+| A question for the audience, a self-test | `quiz` |
+| An equation and its symbols | `formula` |
 | 2×2 reasoning (SWOT…) | `matrix` |
 | Evidence from people | `testimonials`, `quote`, `team` |
 | Atmosphere / context photo | `hero`, `image-text`, `gallery`, `image-cards`, `compare` |
@@ -63,8 +73,9 @@ Use `animation` when time or space is the point: a process unfolding (training, 
 
 ## Quality rules
 
-- Titles ≤ 8 words, text blocks ≤ 40 words, sentence case; numbers with their unit inside the string so they animate (`"+15%"`, `"2.4M"`).
-- Vary the rhythm: never the same type three times in a row; alternate dense and visual slides; ≤ 5 slides per section.
+- Decide first whether the deck is **presented or read**. For a deck to be read (the user asks for a document, handout or full text in slide format), keep the full wording in `article` slides instead of summarizing it.
+- Titles ≤ 8 words, text blocks ≤ 40 words (not in `article`, `glossary`), sentence case; numbers with their unit inside the string so they animate (`"+15%"`, `"2.4M"`).
+- Vary the rhythm: never the same type three times in a row (except the parts of one long `article`); alternate dense and visual slides; ≤ 5 slides per section.
 - Open with `cover`, close with `closing`; use `section` slides to structure decks above ~10 slides.
 - Images: absolute `https://` URLs (Unsplash or placehold.co), or the author's own files committed under `assets/<deck>/` and referenced relative to `index.html` (e.g. figures extracted from a report). Do not claim an image shows something specific you cannot verify. Never invent third-party logos.
 - Sensitive subjects (genocide, war, disasters, health): factual, respectful, sourced; no sensational wording.
@@ -77,4 +88,4 @@ Return the path of the new deck, how to open it, and a 3–5 line summary. Do no
 
 ## Examples to imitate
 
-`data/sistema-solar.json` (science, 4 animations), `data/segunda-guerra-mundial.json` (history), `data/llm-wiki-karpathy.json` (tech talk, 2 animations), `data/historia-ia-generativa.json` (explainer), `data/revolucion-francesa.json`. Template for animation decks: `data/plantilla-animacion.json`.
+`data/catalogo-tipos.json` has one example of every slide type: check it before using a type for the first time. `data/demo-lectura.json` is a deck to be read. `data/demo-diagramas.json` has one diagram of each architecture kind. `data/sistema-solar.json` (science, 4 animations), `data/segunda-guerra-mundial.json` (history), `data/llm-wiki-karpathy.json` (tech talk, 2 animations), `data/historia-ia-generativa.json` (explainer), `data/revolucion-francesa.json`. Template for animation decks: `data/plantilla-animacion.json`.

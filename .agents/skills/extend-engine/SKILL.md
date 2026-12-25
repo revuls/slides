@@ -5,7 +5,7 @@ description: Modify the slides engine itself (index.html, scripts/, validator): 
 
 # Extend the engine
 
-The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). External dependencies are limited to Chart.js, Phosphor Icons and Google Fonts (CDN). Do not add libraries lightly; a 3D library (three.js) was tried and removed because it did not improve on the 2D canvas animations.
+The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). External dependencies are limited to Chart.js, Phosphor Icons, Google Fonts and, only for decks with a `diagram` slide, Mermaid (CDN). Do not add libraries lightly; a 3D library (three.js) was tried and removed because it did not improve on the 2D canvas animations.
 
 ## Map of `index.html`
 
@@ -38,6 +38,9 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 - **Looping CSS animations are paused on hidden slides** (`.slide:not(.is-active,.is-leaving) *{animation-play-state:paused}`): every slide stays in the DOM, so never rely on an animation advancing while its slide is off screen. Draw soft glows with `radial-gradient`, not an animated `filter:blur()`.
 - **Chart.js loads `async`** so the first paint never waits for the CDN: `makeChart()` returns `null` until it arrives and `window.__chartReady` then mounts the charts. Anything new that needs `Chart` must tolerate it being undefined.
 - **App UI is keyboard-operable**: dock buttons get their `aria-label` from `data-tip`, controls show a `:focus-visible` ring, and Space/Enter on a focused control must not also change slide (see the `keydown` handler).
+- **Answers** (`quiz`): elements marked `data-reveal` (they also need `data-a`) form one extra last step, added in `wireSlide()` after the slide's own `build`; `buildables()` skips them.
+- **Diagrams** (`diagram`): `dgDraw()` renders Mermaid **synchronously** (`mermaid.renderSync`) inside the renderer, so thumbnails, the editor, the presenter view and print share one path. What cannot be drawn yet (library, font or diagram module still loading) is left as `[data-wait]` and filled by `dgLoad()`; anything that needs finished slides must `await dgDone()`. Colors are `--mermaid-*` variables set on `.dg` from theme tokens, so themes and dark mode need no redraw. `dgClean()` is a second barrier over Mermaid's own sanitizing: do not remove it, and keep `securityLevel` at `strict` (`stricter` for untrusted decks). Steps and highlighting read the `data-ast` attributes of the SVG (`dgParts()`). To upgrade Mermaid, change `MERMAID.src` and `MERMAID.integrity` together (`openssl dgst -sha384 -binary mermaid.min.js | openssl base64 -A`) and check every slide of `data/demo-diagramas.json`.
+- **Formulas**: `texMath()` turns the LaTeX subset into MathML and escapes every token; keep it that way, it receives deck text.
 - **Hidden slides** (`slide.hidden`): move with `beside(±1)`, number with `G.num[i]` / `G.shown` (what `chrome` gets as `c.i` / `c.total`), never with the raw index.
 - **Presenter view** (`ui/presenter.js`): built and driven from this page, in a window opened by `openPresenter()`. It follows the deck through `G.onMove`, called by `setStep()`, `setTheme()` and `toggleTheme()`: anything else that changes what is on screen must call it too.
 - **Single-file export** (`ui/export-html.js`) rewrites `index.html`: every external stylesheet or script tag must stay in the form it recognizes, and engine code that loads a file at run time must first look for its embedded copy (`ownFile()`, `animReg`, `SLIDES_PAGES`). After touching either, export a deck and open it offline.
@@ -57,9 +60,9 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 3. **Limits**: slice arrays to the supported maximum; consider `fitSlide()` (it shrinks `.body` children when content overflows).
 4. **Static/print**: verify the overview thumbnail and print preview.
 5. **Validator**: add the type to `scripts/validate-deck.mjs` (`R` table, plus a `custom` function for cross-field rules).
-6. **Docs**: add the type to `.agents/skills/create-presentation/references/slide-types.md` and the selection table in the `create-presentation` skill; update `README.md` counts; update `prompt.md` (Spanish chat prompt) only if asked.
+6. **Docs**: add the type to `.agents/skills/create-presentation/references/slide-types.md` and the selection table in the `create-presentation` skill; update the type counts and tables in `README.md` and `AGENTS.md`.
 7. **Editor**: add the type's form and a `sample` to `editor/schema.js` (`npm run check:editor` checks it against the validator), and to the hand-written Spanish `prompt.md` (the same command fails if a prompt misses a type, field or style).
-8. **Demo**: add an example slide to a deck in `data/` (or a new one) and, if useful, to `defaultJSON`.
+8. **Demo**: add an example to `data/catalogo-tipos.json` (one of every type, with the type name as `kicker`) and to `defaultJSON`.
 9. **Test**: `npm run validate`; `npm run serve`; `await Slides.audit()`; overview (`G`), dark mode (`T`), every theme (`C`), a narrow window and a phone-landscape viewport (812×375), PDF export.
 10. Regenerate agent files if you touched `.agents/` (`npm run sync`), then `npm run check`.
 

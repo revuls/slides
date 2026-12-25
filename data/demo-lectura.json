@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Slides para leer y enseñar",
+    "date": "Diciembre 2026",
+    "theme": "ocean",
+    "stagger": false
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Demo",
+      "title": "Slides para leer y enseñar",
+      "subtitle": "Artículo, glosario, pregunta, fórmula y referencias, con la ley de Ohm como ejemplo"
+    },
+    {
+      "type": "article",
+      "title": "La ley de Ohm",
+      "subtitle": "Un texto completo, repartido en columnas",
+      "text": "La ley de Ohm relaciona tres magnitudes que aparecen en cualquier circuito: la tensión, la intensidad y la resistencia. Dice que, en muchos materiales y a temperatura constante, la corriente que circula es proporcional a la tensión aplicada. Si se duplica la tensión, se duplica la corriente.\n\n## Qué significa cada magnitud\n\nLa tensión es la diferencia de potencial entre dos puntos y se mide en voltios. La intensidad es la carga que atraviesa una sección del conductor cada segundo y se mide en amperios. La resistencia expresa cuánto se opone el material al paso de la corriente y se mide en ohmios.\n\n> La resistencia no gasta corriente: transforma energía.\n\nUna confusión habitual es pensar que la corriente se consume al atravesar una resistencia. En un circuito en serie, la intensidad es la misma antes y después. Lo que disminuye es la energía de cada unidad de carga, que se transforma en calor.\n\n## Cuándo deja de cumplirse\n\nNo todos los componentes son óhmicos. En una bombilla de incandescencia, el filamento se calienta y su resistencia aumenta, así que la gráfica de tensión e intensidad se curva. Un diodo apenas conduce en un sentido y conduce con facilidad en el otro.\n\n- Conductores metálicos a temperatura constante: se cumple bien.\n- Filamentos calientes: la resistencia cambia con la temperatura.\n- Diodos y transistores: hace falta otro modelo.\n\n## Cómo se usa\n\nEn la práctica, la ley sirve para elegir componentes. Si se conoce la tensión de la fuente y la corriente que soporta un LED, se calcula la resistencia que hay que poner en serie."
+    },
+    {
+      "type": "formula",
+      "title": "La ley en una línea",
+      "formula": "I = \\frac{V}{R}",
+      "text": "A más tensión, más corriente; a más resistencia, menos.",
+      "terms": [
+        {
+          "symbol": "I",
+          "text": "Intensidad de corriente",
+          "unit": "amperios (A)"
+        },
+        {
+          "symbol": "V",
+          "text": "Tensión o diferencia de potencial",
+          "unit": "voltios (V)"
+        },
+        {
+          "symbol": "R",
+          "text": "Resistencia",
+          "unit": "ohmios (Ω)"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "title": "Si la tensión se duplica, ¿qué pasa con la corriente?",
+      "options": [
+        {
+          "text": "Se reduce a la mitad"
+        },
+        {
+          "text": "Se duplica",
+          "correct": true
+        },
+        {
+          "text": "No cambia"
+        },
+        {
+          "text": "Se multiplica por cuatro"
+        }
+      ],
+      "explanation": "I = V / R: con R constante, la corriente es proporcional a la tensión. Lo que se multiplica por cuatro es la potencia.",
+      "subtitle": "La resistencia no cambia."
+    },
+    {
+      "type": "article",
+      "title": "Con una imagen al lado",
+      "text": "La ley de Ohm relaciona tres magnitudes que aparecen en cualquier circuito: la tensión, la intensidad y la resistencia. Dice que, en muchos materiales y a temperatura constante, la corriente que circula es proporcional a la tensión aplicada. Si se duplica la tensión, se duplica la corriente.\n\n## Qué significa cada magnitud\n\nLa tensión es la diferencia de potencial entre dos puntos y se mide en voltios. La intensidad es la carga que atraviesa una sección del conductor cada segundo y se mide en amperios. La resistencia expresa cuánto se opone el material al paso de la corriente y se mide en ohmios.\n\n> La resistencia no gasta corriente: transforma energía.",
+      "image": "https://placehold.co/900x1200?text=Imagen",
+      "caption": "El texto pasa a ocupar dos columnas como máximo."
+    },
+    {
+      "type": "formula",
+      "title": "Una ecuación más larga",
+      "subtitle": "Soluciones de la ecuación de segundo grado",
+      "formula": "x = \\frac{-b \\pm \\sqrt{b^2 - 4 a c}}{2 a}",
+      "terms": [
+        {
+          "symbol": "a",
+          "text": "Coeficiente de x², distinto de cero"
+        },
+        {
+          "symbol": "b",
+          "text": "Coeficiente de x"
+        },
+        {
+          "symbol": "c",
+          "text": "Término independiente"
+        },
+        {
+          "symbol": "b^2 - 4 a c",
+          "text": "Discriminante: si es negativo, no hay soluciones reales"
+        }
+      ]
+    },
+    {
+      "type": "glossary",
+      "title": "Glosario",
+      "items": [
+        {
+          "term": "Tensión",
+          "desc": "Diferencia de potencial eléctrico entre dos puntos. Se mide en voltios."
+        },
+        {
+          "term": "Intensidad",
+          "desc": "Carga que atraviesa una sección del conductor por unidad de tiempo. Se mide en amperios."
+        },
+        {
+          "term": "Resistencia",
+          "desc": "Oposición de un componente al paso de la corriente. Se mide en ohmios."
+        },
+        {
+          "term": "Resistividad",
+          "desc": "Propiedad del material que, con la longitud y la sección, determina la resistencia de un conductor."
+        },
+        {
+          "term": "Potencia",
+          "desc": "Energía transformada por unidad de tiempo. En un componente es la tensión por la intensidad."
+        },
+        {
+          "term": "Componente óhmico",
+          "desc": "El que mantiene constante la relación entre tensión e intensidad."
+        }
+      ]
+    },
+    {
+      "type": "references",
+      "title": "Referencias",
+      "items": [
+        {
+          "author": "Ohm, G. S.",
+          "year": "1827",
+          "title": "Die galvanische Kette, mathematisch bearbeitet",
+          "source": "T. H. Riemann, Berlín"
+        },
+        {
+          "author": "Horowitz, P. y Hill, W.",
+          "year": "2015",
+          "title": "The Art of Electronics",
+          "source": "3.ª ed., Cambridge University Press"
+        },
+        {
+          "author": "Tufte, E. R.",
+          "year": "1983",
+          "title": "The Visual Display of Quantitative Information",
+          "source": "Graphics Press"
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Gracias"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Diagramas de arquitectura",
+    "date": "Diciembre 2026",
+    "theme": "ocean",
+    "transition": "fade"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "Diagramas de arquitectura",
+      "subtitle": "Escritos en código Mermaid, dibujados por el motor. Todos los sistemas son de ejemplo."
+    },
+    {
+      "type": "diagram",
+      "title": "Una tienda en la nube",
+      "subtitle": "Pulsa un elemento para ver sus conexiones. Rueda para acercar, arrastra para mover.",
+      "code": [
+        "flowchart LR",
+        "  user((Cliente)) -->|HTTPS| gw[API Gateway]",
+        "  subgraph nube[Red privada]",
+        "    gw --> auth[Identidad]",
+        "    gw --> ped[Pedidos]",
+        "    gw --> cat[Catálogo]",
+        "    ped --> pg[(PostgreSQL)]",
+        "    cat --> cache[(Redis)]",
+        "    ped -.->|evento| bus{{Kafka}}",
+        "    bus -.-> env[Envíos]",
+        "  end",
+        "  ped -->|cobro| pago[Pasarela de pago]"
+      ],
+      "notes": "Ejemplo inventado. Botones abajo a la derecha: alejar, acercar, ver entero y ampliar."
+    },
+    {
+      "type": "diagram",
+      "title": "El camino de un pedido",
+      "subtitle": "Cada clic muestra una parte y la explica.",
+      "code": [
+        "flowchart LR",
+        "  user((Cliente)) --> gw[API Gateway]",
+        "  gw --> ped[Pedidos]",
+        "  ped --> pg[(PostgreSQL)]",
+        "  ped -.-> bus{{Kafka}}",
+        "  bus -.-> env[Envíos]",
+        "  bus -.-> mail[Avisos]"
+      ],
+      "steps": [
+        {
+          "show": "user, gw",
+          "text": "El cliente entra siempre por el API Gateway."
+        },
+        {
+          "show": "ped, pg",
+          "text": "Pedidos valida la compra y la guarda."
+        },
+        {
+          "show": "bus, ped>bus",
+          "text": "Después publica un evento, sin esperar a nadie."
+        },
+        {
+          "show": "env, mail",
+          "text": "Envíos y Avisos reaccionan por su cuenta."
+        },
+        {
+          "show": "ped>bus",
+          "text": "Este es el punto que los desacopla."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "Secuencia de inicio de sesión",
+      "subtitle": "Con build, cada mensaje sale con un clic.",
+      "build": true,
+      "code": [
+        "sequenceDiagram",
+        "  actor U as Usuario",
+        "  participant W as Web",
+        "  participant I as Identidad",
+        "  participant A as API",
+        "  U->>W: Entrar",
+        "  W->>I: Pide autorización",
+        "  I-->>W: Código",
+        "  W->>I: Cambia el código por un token",
+        "  I-->>W: Token",
+        "  W->>A: Petición con el token",
+        "  A-->>W: Datos"
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "C4: contenedores",
+      "code": [
+        "C4Container",
+        "  Person(cliente, \"Cliente\", \"Compra en la web\")",
+        "  System_Boundary(tienda, \"Tienda\") {",
+        "    Container(web, \"Web\", \"React\", \"Interfaz de compra\")",
+        "    Container(api, \"API\", \"Java\", \"Reglas de negocio\")",
+        "    ContainerDb(bd, \"Base de datos\", \"PostgreSQL\", \"Pedidos y clientes\")",
+        "  }",
+        "  System_Ext(pago, \"Pasarela de pago\", \"Cobra con tarjeta\")",
+        "  Rel(cliente, web, \"Usa\", \"HTTPS\")",
+        "  Rel(web, api, \"Llama\", \"JSON\")",
+        "  Rel(api, bd, \"Lee y escribe\")",
+        "  Rel(api, pago, \"Cobra\")"
+      ],
+      "subtitle": "Modelo C4, nivel 2."
+    },
+    {
+      "type": "diagram",
+      "title": "Infraestructura",
+      "code": [
+        "architecture-beta",
+        "  group vpc(cloud)[Red privada]",
+        "  service lb(internet)[Balanceador]",
+        "  service app(server)[Aplicación] in vpc",
+        "  service db(database)[Base de datos] in vpc",
+        "  service files(disk)[Archivos] in vpc",
+        "  lb:R --> L:app",
+        "  app:R --> L:db",
+        "  app:B --> T:files"
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "Modelo de datos",
+      "code": [
+        "erDiagram",
+        "  direction LR",
+        "  CLIENTE ||--o{ PEDIDO : hace",
+        "  PEDIDO ||--|{ LINEA : contiene",
+        "  PRODUCTO ||--o{ LINEA : aparece",
+        "  CLIENTE {",
+        "    int id PK",
+        "    string email",
+        "  }",
+        "  PEDIDO {",
+        "    int id PK",
+        "    int cliente_id FK",
+        "    date fecha",
+        "  }",
+        "  LINEA {",
+        "    int pedido_id FK",
+        "    int producto_id FK",
+        "    int cantidad",
+        "  }",
+        "  PRODUCTO {",
+        "    int id PK",
+        "    string nombre",
+        "  }"
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "Estados de un pedido",
+      "theme": "dark",
+      "stepMode": "focus",
+      "code": [
+        "stateDiagram-v2",
+        "  direction LR",
+        "  [*] --> Creado",
+        "  Creado --> Pagado : cobro correcto",
+        "  Creado --> Cancelado : caduca",
+        "  Pagado --> Enviado",
+        "  Enviado --> Entregado",
+        "  Entregado --> [*]",
+        "  Cancelado --> [*]"
+      ],
+      "steps": [
+        {
+          "show": "Creado, Pagado, Enviado, Entregado",
+          "text": "El camino normal."
+        },
+        {
+          "show": "Creado, Cancelado",
+          "text": "Si no se paga a tiempo, se cancela."
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "title": "Clases del cobro",
+      "code": [
+        "classDiagram",
+        "  direction LR",
+        "  class Pago {",
+        "    +importe",
+        "    +cobrar()",
+        "  }",
+        "  class Tarjeta {",
+        "    +numero",
+        "  }",
+        "  class Transferencia {",
+        "    +iban",
+        "  }",
+        "  Pago <|-- Tarjeta",
+        "  Pago <|-- Transferencia",
+        "  Pedido \"1\" --> \"1\" Pago"
+      ]
+    },
+    {
+      "type": "closing",
+      "title": "Del repositorio a la reunión",
+      "subtitle": "El mismo código Mermaid de vuestra documentación, sin volver a dibujar nada."
+    }
+  ]
+}

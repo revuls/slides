@@ -31,6 +31,7 @@ const isLocal = v => !/^[a-z]+:|^\/\//i.test(v) && existsSync(resolve(ROOT, v));
 
 /* Per-type rules.
    req: required string fields · any: at least one of these · arr: { field: [min, max, itemRule] }  (aliases separated by "|") */
+const MERMAID_KINDS = /^(flowchart|graph|swimlane|sequenceDiagram|classDiagram|stateDiagram|erDiagram|C4|c4|architecture|block|gitGraph|gantt|journey|timeline|mindmap|pie|quadrantChart|requirement|sankey|xychart|packet|kanban|radar|treemap|treeView|zenuml|venn|usecase|eventmodeling|ishikawa|wardley|cynefin|agentflow|railroad)/;
 const R = {
   cover: { req: ['title'] },
   hero: { req: ['title', 'image'], url: ['image'] },
@@ -71,12 +72,23 @@ const R = {
   'image-cards': { req: ['title'], arr: { 'cards|items': [2, 4, { req: ['image', 'title'], url: ['image'] }] } },
   video: { req: ['title'], custom: 'video' },
   embed: { req: ['src'], custom: 'embed' },
+  diagram: { enums: { stepMode: ['reveal', 'focus'] }, custom: 'diagram' },
   logos: { req: ['title'], arr: { 'items|logos': [1, 8, { str: true }] } },
   animation: { custom: 'animation' },
   aside: { req: ['title'], custom: 'aside' },
   figure: { req: ['title'], custom: 'figure' },
   scorecard: { req: ['title'], arr: { items: [1, 10, { req: ['title'], enums: { status: ['done', 'partial', 'fail', 'na'] } }] } },
-  wordcloud: { req: ['title'], arr: { words: [3, 40, { str: true, req: ['text'], enums: { color: ['orange', 'navy', 'blue', 'gray'] } }] }, custom: 'wordcloud' }
+  wordcloud: { req: ['title'], arr: { words: [3, 40, { str: true, req: ['text'], enums: { color: ['orange', 'navy', 'blue', 'gray'] } }] }, custom: 'wordcloud' },
+  // Reading slides. long: the general limit of the "text" field does not apply (see custom.article)
+  article: { req: ['title', 'text'], url: ['image'], long: true, custom: 'article' },
+  glossary: { req: ['title'], arr: { items: [2, 12, { req: ['term', 'desc'] }] } },
+  references: { req: ['title'], arr: { items: [1, 10, { str: true, req: ['title'] }] } },
+  quiz: { req: ['title'], arr: { options: [2, 6, { req: ['text'] }] }, custom: 'quiz' },
+  formula: { req: ['title', 'formula'], custom: 'formula' },
+  mindmap: { req: ['title', 'center'], arr: { branches: [2, 6, { req: ['title'] }] }, custom: 'mindmap' },
+  comparison: { req: ['title'], custom: 'comparison' },
+  roadmap: { req: ['title'], arr: { columns: [2, 4, { req: ['title'], arr: { items: [1, 5, { str: true, req: ['title'] }] } }] } },
+  heatmap: { req: ['title'], custom: 'heatmap' }
 };
 export const KNOWN_TYPES = Object.keys(R);
 export const RULES = R;
@@ -132,7 +144,7 @@ export function validateDeck(deck, file) {
         E(i, '"build" must be true, a number of elements per click (e.g. 2) or an array of element indexes (an inner array appears in one click), e.g. [0, [1, 2], 3]');
       else if (s.build.length > 12) W(i, `"build" has ${s.build.length} clicks: consider splitting the slide`);
     } else if (s.build === true && s.type === 'animation') W(i, '"build" on an animation slide only affects its text box');
-    if (idx > 0 && types[idx - 1] === s.type && s.type !== 'section') W(i, `Same slide type "${s.type}" twice in a row: vary the rhythm`);
+    if (idx > 0 && types[idx - 1] === s.type && s.type !== 'section' && s.type !== 'diagram' && !(s.type === 'article' && s.part)) W(i, `Same slide type "${s.type}" twice in a row: vary the rhythm`);
     if (s.title && words(s.title) > 10) W(i, `Title has ${words(s.title)} words (aim for ≤ 8)`);
     if (s.subtitle && words(s.subtitle) > 28) W(i, `Subtitle has ${words(s.subtitle)} words (aim for ≤ 20)`);
 
@@ -163,7 +175,7 @@ function checkRule(obj, rule, slide, E, W, path = '') {
       ['text', 'desc'].forEach(f => { if (words(it[f]) > 55) W(slide, `"${key}[${k}].${f}" has ${words(it[f])} words (aim for ≤ 40)`); });
     });
   });
-  ['text', 'subtitle'].forEach(f => { if (!path && words(obj[f]) > 80) W(slide, `"${f}" has ${words(obj[f])} words (aim for ≤ 60)`); });
+  ['text', 'subtitle'].forEach(f => { const long = f === 'text' && rule.long; if (!path && !long && words(obj[f]) > 80) W(slide, `"${f}" has ${words(obj[f])} words (aim for ≤ 60)`); });
 }
 
 const custom = {
@@ -198,6 +210,62 @@ const custom = {
       if (!isArr(side.items) || side.items.length < 2) E(i, `"${n}.items" needs at least 2 items`);
       else if (side.items.length > 5) W(i, `"${n}.items" has ${side.items.length} items (3–5 recommended)`);
     });
+  },
+  article(s, i, E, W) {
+    if (s.columns != null && ![1, 2, 3].includes(s.columns)) E(i, '"columns" must be 1, 2 or 3 (omit it to choose by length)');
+    if (s.image && s.columns === 3) W(i, 'With an "image" the text has at most 2 columns');
+    // Measured in the browser: every paragraph, subheading or list item costs about 10 words of room, and a subtitle about 40
+    const n = words(s.text), room = s.image ? 310 : s.columns === 1 ? 250 : 440, used = String(s.text).split('\n').filter(l => l.trim()).length * 10 + (s.subtitle ? 40 : 0);
+    if (n + used > room) W(i, `"text" has ${n} words (about ${Math.max(0, room - used)} fit with this structure and layout): split it into several article slides (the editor has a button), numbered with "part"`);
+  },
+  mindmap(s, i, E, W) {
+    (isArr(s.branches) ? s.branches : []).forEach((b, k) => {
+      if (b?.items != null && (!isArr(b.items) || b.items.some(x => typeof x !== 'string'))) E(i, `branches[${k}].items must be an array of strings`);
+      else if ((b?.items ?? []).length > 4) W(i, `branches[${k}].items has ${b.items.length} items (max 4; the rest are cut)`);
+    });
+  },
+  comparison(s, i, E, W) {
+    custom.table(s, i, E, W);
+    if (isArr(s.headers) && s.headers.length > 6) W(i, `comparison has ${s.headers.length - 1} options (max 5 recommended)`);
+    if (s.highlight === 0) W(i, '"highlight" 0 is the criteria column: use 1 for the first option');
+  },
+  heatmap(s, i, E, W) {
+    if (!isArr(s.headers) || s.headers.length < 3) return E(i, '"headers" must have the row title plus at least 2 columns');
+    if (!isArr(s.rows) || s.rows.length < 2) return E(i, '"rows" needs at least 2 rows');
+    if (s.headers.length > 13) W(i, `heatmap has ${s.headers.length - 1} columns (max 12; the rest are cut)`);
+    if (s.rows.length > 10) W(i, `heatmap has ${s.rows.length} rows (max 10; the rest are cut)`);
+    s.rows.forEach((r, k) => { if (!isArr(r) || r.length !== s.headers.length) E(i, `rows[${k}] must have ${s.headers.length} cells`); });
+    if (!s.rows.some(r => isArr(r) && r.slice(1).some(v => /\d/.test(String(v))))) E(i, 'heatmap cells need numbers');
+    ['min', 'max'].forEach(k => { if (s[k] != null && typeof s[k] !== 'number') E(i, `"${k}" must be a number`); });
+  },
+  quiz(s, i, E, W) {
+    const o = isArr(s.options) ? s.options : [];
+    o.forEach((k, j) => { if (k?.correct != null && typeof k.correct !== 'boolean') E(i, `options[${j}].correct must be true or false`); });
+    if (!o.some(k => k?.correct === true)) E(i, 'quiz needs at least one option with "correct": true');
+  },
+  diagram(s, i, E, W) {
+    if (!(typeof s.code === 'string' || (isArr(s.code) && s.code.every(l => typeof l === 'string')))) return E(i, '"code" (Mermaid text, or an array of lines) is required');
+    if (s.steps != null && !isArr(s.steps)) E(i, '"steps" must be an array');
+    if (s.steps?.length > 12) W(i, `"steps" has ${s.steps.length} items (aim for ≤ 12)`);
+    const src = (isArr(s.code) ? s.code.join('\n') : s.code).replace(/^\s*```\s*(?:mermaid)?[^\S\n]*\n/, '').replace(/^\s*---\n[\s\S]*?\n\s*---\s*\n/, '').replace(/%%[^\n]*/g, '').trim(), kind = src.split(/\s/)[0];
+    if (!src) return E(i, '"code" is empty');
+    if (/^@start/.test(kind)) return E(i, 'PlantUML is not supported: write the diagram in Mermaid');
+    if (!MERMAID_KINDS.test(kind)) W(i, `The diagram code starts with "${kind.slice(0, 30)}", which is not a known Mermaid diagram type`);
+    if (src.split('\n').filter(l => l.trim()).length > 40) W(i, 'The diagram has more than 40 lines: its text may be too small to read; split it');
+    (isArr(s.steps) ? s.steps : []).forEach((k, j) => {
+      const ids = isArr(k?.show) ? k.show : String(k?.show ?? '').split(',');
+      if (!k?.text && !ids.some(x => String(x).trim())) E(i, `steps[${j}] needs "show" (ids of the diagram) or "text"`);
+      ids.flatMap(x => String(x).split(/\s*[-=.]*>+\s*/)).map(x => x.replace(/#\d+$/, '').trim()).filter(x => x && !/^\d+$/.test(x)).forEach(x => { if (!src.includes(x)) E(i, `steps[${j}].show: "${x}" is not in the diagram code`); });
+    });
+    if (s.steps?.length && s.build) W(i, '"build" is ignored when the diagram has "steps"');
+  },
+  formula(s, i, E, W) {
+    const bal = v => { let d = 0; for (const c of String(v ?? '').replace(/\\[{}]/g, '')) { if (c === '{') d++; if (c === '}' && --d < 0) return false; } return d === 0; };
+    if (!bal(s.formula)) E(i, '"formula" has unbalanced braces { }');
+    if (/\\(begin|end|matrix|cases)\b/.test(String(s.formula))) W(i, '"formula" uses LaTeX environments (matrices, cases), which are not supported');
+    if (s.terms != null && !isArr(s.terms)) return E(i, '"terms" must be an array');
+    if ((s.terms ?? []).length > 6) W(i, `"terms" has ${s.terms.length} items (max 6)`);
+    (s.terms ?? []).forEach((k, j) => { if (!isStr(k?.symbol) || !isStr(k?.text)) E(i, `terms[${j}] needs "symbol" and "text"`); else if (!bal(k.symbol)) E(i, `terms[${j}].symbol has unbalanced braces { }`); });
   },
   code(s, i, E, W) {
     const lines = String(s.code).split('\n').length;
