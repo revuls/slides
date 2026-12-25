@@ -5,7 +5,7 @@ description: Modify the slides engine itself (index.html, scripts/, validator): 
 
 # Extend the engine
 
-The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). External dependencies are limited to Chart.js, Phosphor Icons, Google Fonts and, only for decks with a `diagram` slide, Mermaid (CDN). Do not add libraries lightly; a 3D library (three.js) was tried and removed because it did not improve on the 2D canvas animations.
+The engine is **one file**, `index.html` (HTML + CSS + vanilla JS, no build). External dependencies are limited to Chart.js, Phosphor Icons, Google Fonts and, only for decks with a `diagram` or `before-after` slide, Mermaid (CDN). Do not add libraries lightly; a 3D library (three.js) was tried and removed because it did not improve on the 2D canvas animations.
 
 ## Map of `index.html`
 
@@ -40,8 +40,9 @@ Public runtime API: `Slides.load(deck, { untrusted: true })` (trusted unless `un
 - **App UI is keyboard-operable**: dock buttons get their `aria-label` from `data-tip`, controls show a `:focus-visible` ring, and Space/Enter on a focused control must not also change slide (see the `keydown` handler).
 - **Answers** (`quiz`): elements marked `data-reveal` (they also need `data-a`) form one extra last step, added in `wireSlide()` after the slide's own `build`; `buildables()` skips them.
 - **Diagrams** (`diagram`): `dgDraw()` renders Mermaid **synchronously** (`mermaid.renderSync`) inside the renderer, so thumbnails, the editor, the presenter view and print share one path. What cannot be drawn yet (library, font or diagram module still loading) is left as `[data-wait]` and filled by `dgLoad()`; anything that needs finished slides must `await dgDone()`. Colors are `--mermaid-*` variables set on `.dg` from theme tokens, so themes and dark mode need no redraw. `dgClean()` is a second barrier over Mermaid's own sanitizing: do not remove it, and keep `securityLevel` at `strict` (`stricter` for untrusted decks). Steps and highlighting read the `data-ast` attributes of the SVG (`dgParts()`). To upgrade Mermaid, change `MERMAID.src` and `MERMAID.integrity` together (`openssl dgst -sha384 -binary mermaid.min.js | openssl base64 -A`) and check every slide of `data/demo-diagramas.json`.
+- **Diagram links and code steps**: `dgLinks()` marks the linked elements, `follow()` jumps by slide `id` and pushes `{ from, step, to }` on `G.trail`, `goBack()` pops it; from a hidden detail slide, next/previous also return. `stepsOf()` chooses the click-by-click steps of a slide by type (`diagram`, `code`). `before-after` compares two drawn diagrams with `dgDiff()`, by element id.
 - **Formulas**: `texMath()` turns the LaTeX subset into MathML and escapes every token; keep it that way, it receives deck text.
-- **Hidden slides** (`slide.hidden`): move with `beside(±1)`, number with `G.num[i]` / `G.shown` (what `chrome` gets as `c.i` / `c.total`), never with the raw index.
+- **Hidden slides** (`slide.hidden`; a diagram link can still open one): move with `beside(±1)`, number with `G.num[i]` / `G.shown` (what `chrome` gets as `c.i` / `c.total`), never with the raw index.
 - **Presenter view** (`ui/presenter.js`): built and driven from this page, in a window opened by `openPresenter()`. It follows the deck through `G.onMove`, called by `setStep()`, `setTheme()` and `toggleTheme()`: anything else that changes what is on screen must call it too.
 - **Single-file export** (`ui/export-html.js`) rewrites `index.html`: every external stylesheet or script tag must stay in the form it recognizes, and engine code that loads a file at run time must first look for its embedded copy (`ownFile()`, `animReg`, `SLIDES_PAGES`). After touching either, export a deck and open it offline.
 - **Chart.js** canvases are sized in layout pixels (not CSS-scaled) and re-created when the stage scale changes.

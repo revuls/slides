@@ -73,7 +73,7 @@ npm test
 
 Then open both of these and run `await Slides.audit()` in the console:
 
-- `/?style=<id>`: the default deck, with 50 of the 55 slide types.
+- `/?style=<id>`: the default deck, with 56 of the 61 slide types.
 - `/?src=data/demo-estilos.json&style=<id>`: the comparison deck.
 - `/?src=data/catalogo-tipos.json&style=<id>`: every slide type.
 

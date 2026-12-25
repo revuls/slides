@@ -3,7 +3,7 @@
 A **JSON-driven web presentation engine**: write a deck as one JSON file and present it in the browser with animated transitions, charts, counters, interchangeable layout styles, color themes, speaker notes, PDF export and **full-screen JavaScript animations**. It ships with a complete set of **AI agents and skills** that work with **Claude Code, GitHub Copilot and Codex**, so an assistant can research, write, animate and review presentations for you.
 
 - **One HTML file, no build.** `index.html` is vanilla HTML/CSS/JS. Open it, or serve the folder.
-- **55 slide types** — covers, interactive architecture diagrams from Mermaid code, long-read articles, quizzes, formulas, KPIs, charts, heatmaps, word clouds, timelines, roadmaps, Gantt, funnels, mind maps, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **61 slide types** — covers, interactive architecture diagrams from Mermaid code, before/after architectures, decisions (ADR), risk matrices, API endpoints, platform layers, long-read articles, quizzes, formulas, KPIs, charts, waterfalls, heatmaps, word clouds, timelines, roadmaps, Gantt, funnels, mind maps, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
 - **To present or to read** — short slides for a talk, or full text in columns (`article`) for a handout or report in slide format.
 - **Animated by default** — directional transitions, staggered entrances, counters that count up, drawing charts, word-by-word titles, tilt cards.
 - **Looping canvas animations** that fill a whole slide, to explain processes, algorithms and systems visually.
@@ -42,9 +42,9 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/llm-wiki-karpathy.json` | Karpathy's "LLM Wiki" pattern | 14 | 2 | `classic` |
 | `data/historia-ia-generativa.json` | History of generative AI | 26 | 0 | `violeta` |
 | `data/revolucion-francesa.json` | The French Revolution | 29 | 0 | `carmin` |
-| `data/catalogo-tipos.json` | **Catalogue**: one example of each of the 55 slide types, labelled with its `type` | 60 | 1 | `classic` |
+| `data/catalogo-tipos.json` | **Catalogue**: one example of each of the 61 slide types, labelled with its `type` | 66 | 1 | `classic` |
 | `data/demo-lectura.json` | Reading and teaching slides (article, formula, quiz, glossary, references) | 9 | 0 | `ocean` |
-| `data/demo-diagramas.json` | Diagrams from Mermaid code: cloud, sequence, C4, infrastructure, data model, states, classes | 10 | 0 | `ocean` |
+| `data/demo-diagramas.json` | Diagrams from Mermaid code: cloud, sequence, C4, infrastructure, data model, states, classes, before/after; the first one opens the detail of its elements | 12 | 0 | `ocean` |
 | `data/demo-animaciones.json` | Animation showcase | 5 | 3 | `classic` |
 | `data/demo-embed.json` | Embedded HTML pages (`embed` slide, framed and full screen) | 5 | 0 | `classic` |
 | `data/demo-estilos.json` | Style showcase: press `S` to compare layouts | 11 | 0 | `papel` (`editorial` style) |
@@ -53,7 +53,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/coaches.json` | From great coaches to great engineering managers (English) | 29 | 0 | `classic` |
 | `data/bloque-ii-materiales-fabricacion.json` | Materials and manufacturing, Bloque II (full course unit) | 102 | 41 | `classic` |
 
-With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck (55 slides, 50 of the types), also at `?demo`.
+With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck (61 slides, 56 of the types), also at `?demo`.
 
 ---
 
@@ -70,6 +70,7 @@ With `npm run serve` and no `?src=` you get **your decks**: every file in `data/
 | `C` | Cycle color themes |
 | `N` | Speaker notes |
 | `P` | Presenter view in a second window |
+| `B` | Back to the diagram, after opening the detail of an element |
 | `M` | Mute / unmute animation sound (remembered in this browser) |
 | `?` | Shortcut help · `Esc` closes panels |
 
@@ -88,7 +89,8 @@ Press `E` (or the pencil in the dock) to edit the open deck: slides on the left,
 - **Slides**: add from a gallery of all types (`N`), duplicate (`Ctrl/Cmd+D`), delete (`Del`), drag to reorder (or `Alt+↑/↓`), change a slide's type keeping its text.
 - **Long text**: when an `article` does not fit, *Dividir en varios slides* spreads it over as many numbered slides as it needs (1/3, 2/3…), cutting between paragraphs or sentences.
 - **Several slides at once**: `Ctrl/Cmd` or `Shift` + click (or `Shift+↑/↓`, `Ctrl/Cmd+A`) selects them; then move, duplicate, delete, hide, copy or cut. `Ctrl/Cmd+C` and `Ctrl/Cmd+V` also work between decks and tabs, and pasting slides as JSON from a chat works too.
-- **Hidden slides** (`H`): kept in the deck but skipped when presenting, in the page numbers and in the PDF.
+- **Hidden slides** (`H`): kept in the deck but skipped when presenting, in the page numbers and in the PDF. A diagram can still open them as the detail of one of its elements.
+- **Diagram links**: in a `diagram`, *Enlaces a otros slides* connects an element with the slide that explains it.
 - **Write on the slide**: click any text in the preview and type; `Enter` finishes, `Shift+Enter` breaks the line. Its field in the form follows. Text with links or inline styles is edited in the form.
 - **Version history** (clock button): look at the previous versions in `data/.backups/`, restore one, or save one now.
 - **Content**: lists with add, remove, duplicate and drag; spreadsheet-style grids for tables and chart data; icon picker; image upload (click or drop). `Ctrl/Cmd+B` makes the selection bold.
@@ -104,7 +106,7 @@ URL options: `?src=data/x.json` · `&edit` (open in the editor) · `&style=edito
 
 **Share a deck as a link**: `L` (or the link button) copies `…/index.html#d=<compressed deck>`: no server or account needed, the recipient just opens it (a 100-slide deck is ~20 KB). Very long links (>30 KB) may be cut by chat apps; host the JSON and share `?src=<url>` instead.
 
-**Export to one HTML file**: the HTML button in the dock downloads the deck as a single `.html` that opens with a double click, offline and without a server: engine, style, animations, images, fonts, icons and charts included (usually 1.5–4 MB). Speaker notes and hidden slides are left out unless you tick them. It tells you what still needs the internet (YouTube, images that refuse to be copied). It needs the app open over HTTP.
+**Export to one HTML file**: the HTML button in the dock downloads the deck as a single `.html` that opens with a double click, offline and without a server: engine, style, animations, images, fonts, icons and charts included (usually 1.5–4 MB). Speaker notes and hidden slides are left out unless you tick them (a hidden slide that a diagram links to is always kept). It tells you what still needs the internet (YouTube, images that refuse to be copied). It needs the app open over HTTP.
 
 **Export to PDF**: open the deck in Chrome/Edge → printer button in the dock (or `Ctrl/Cmd+P`) → *Save as PDF* → Landscape, margins *None*, *Background graphics* on. One 1920×1080 page per slide; animation slides print as a still frame, and `quiz` slides show their answer.
 
@@ -140,8 +142,9 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 | Opening & structure | `cover` `section` `agenda` `closing` |
 | Impact | `hero` `statement` `big-number` `quote` |
 | Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `comparison` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
-| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `heatmap` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
-| Process & time | `timeline` `roadmap` `process` `cycle` `gantt` `pyramid` `venn` `mindmap` `org` `diagram` |
+| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `heatmap` `waterfall` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
+| Process & time | `timeline` `roadmap` `process` `cycle` `gantt` `pyramid` `venn` `mindmap` `org` |
+| Software architecture | `diagram` `before-after` `layers` `decision` `risks` `api` |
 | Reading & teaching | `article` `glossary` `references` `quiz` `formula` |
 | People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `embed` `logos` `code` `figure` |
 | Motion | `animation` |
@@ -157,6 +160,31 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 ```
 
 While presenting: click an element to highlight its connections, zoom with the wheel, a pinch or the buttons, drag to move, and expand it to the whole slide (`Esc` returns). `steps` tells the diagram click by click (`"stepMode": "focus"` highlights parts of a diagram that is already visible); `"build": true` reveals it element by element, or message by message in a sequence. The PDF shows the whole diagram with the numbered explanations. A mistake in the code shows the line and column. Mermaid (≈ 2.7 MB, pinned version) is downloaded only by decks with diagrams; your code never leaves the browser. PlantUML is not supported.
+
+**From a diagram to its detail.** Give a slide an `"id"` and link an element of the diagram to it:
+
+```json
+{ "type": "diagram", "title": "The shop", "code": ["flowchart LR", "  gw[Gateway] --> ord[Orders]"], "links": [ { "node": "ord", "to": "orders-detail" } ] },
+{ "type": "diagram", "id": "orders-detail", "hidden": true, "title": "Orders inside", "code": ["flowchart LR", "  api[API] --> db[(Orders)]"] }
+```
+
+Linked elements show an arrow; clicking one opens its slide, and the *Volver* button or `B` returns to the same point. With `"hidden": true` the detail is reached only from the diagram: it is not printed in the PDF. In the editor, choose the target slide from a list and the `id` is written for you.
+
+**Architecture reviews** have their own types:
+
+| Type | Shows |
+|---|---|
+| `before-after` | Two Mermaid diagrams, today and target. Use the same id for the same element in both and the slide marks what is new, what changes and what disappears. |
+| `layers` | A platform from top to bottom (2–6 layers), plus columns for what affects all of them, such as security. |
+| `decision` | A decision record (ADR): status, context, options, choice and consequences. |
+| `risks` | A 5×5 matrix of probability and impact, with the mitigation of each risk (up to 8; 6 read best). |
+| `api` | One endpoint: parameters, request, response and errors. |
+
+Ask an agent for an "architecture review" and it combines them. `data/demo-diagramas.json` and `data/catalogo-tipos.json` have examples.
+
+**Code step by step**: in a `code` slide, `"steps": [ { "lines": "4-5", "text": "Why these lines matter" } ]` highlights some lines and explains them on each click. The PDF shows the whole code with the numbered explanations.
+
+**From one figure to another** (`waterfall`): each item adds or subtracts, and an item with `"total": true` and no value is computed for you.
 
 **Equations** (`formula`) use a subset of LaTeX (`\\frac{a}{b}`, `x^2`, `\\sqrt{x}`, Greek letters; every backslash doubled in JSON), drawn by the browser without extra libraries.
 

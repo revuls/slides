@@ -43,7 +43,7 @@ for (const t of KNOWN_TYPES) {
 }
 
 // Chat prompts: a model can only use the types, fields and styles it reads there
-const COMMON = ['kicker', 'notes', 'stagger', 'build', 'chrome', 'hidden'];
+const COMMON = ['kicker', 'id', 'notes', 'stagger', 'build', 'chrome', 'hidden'];
 const keys = fields => fields.flatMap(f => [f.k, ...(Array.isArray(f.fields) ? keys(f.fields) : [])]).filter(k => k && k !== 'chart' && !COMMON.includes(k));
 for (const [file, skip] of [['prompt.md', []], ['prompt.en.md', ['animation', 'embed']], ['prompt-animations.en.md', []]]) {
   const doc = readFileSync(resolve(ROOT, file), 'utf8'), at = t => doc.search(new RegExp(`"type": ?"${t}"`));

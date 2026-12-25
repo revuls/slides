@@ -73,6 +73,12 @@ const R = {
   video: { req: ['title'], custom: 'video' },
   embed: { req: ['src'], custom: 'embed' },
   diagram: { enums: { stepMode: ['reveal', 'focus'] }, custom: 'diagram' },
+  'before-after': { req: ['title'], enums: { layout: ['columns', 'rows'] }, custom: 'before-after' },
+  decision: { req: ['title', 'decision'], enums: { status: ['proposed', 'accepted', 'rejected', 'superseded'] }, custom: 'decision' },
+  risks: { req: ['title'], arr: { items: [1, 8, { req: ['title'] }] }, custom: 'risks' },
+  api: { req: ['title', 'path'], enums: { method: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS', 'WS', 'RPC'] }, custom: 'api' },
+  layers: { req: ['title'], arr: { layers: [2, 6, { req: ['title'] }] }, custom: 'layers' },
+  waterfall: { req: ['title'], arr: { items: [3, 10, { req: ['label'] }] }, custom: 'waterfall' },
   logos: { req: ['title'], arr: { 'items|logos': [1, 8, { str: true }] } },
   animation: { custom: 'animation' },
   aside: { req: ['title'], custom: 'aside' },
@@ -128,6 +134,8 @@ export function validateDeck(deck, file) {
   const anims = types.filter(t => t === 'animation').length;
   if (anims > 4) W(0, `${anims} animation slides: use animations sparingly (1–3 per deck)`);
 
+  const ids = new Map();                                 // slide.id: what the links of a diagram point to
+  slides.forEach((s, k) => { if (s?.id == null) return; const id = String(s.id); if (!id.trim()) return E(k + 1, '"id" is empty'); if (ids.has(id)) E(k + 1, `"id" "${id}" is already used by slide ${ids.get(id)}`); else ids.set(id, k + 1); });
   slides.forEach((s, idx) => {
     const i = idx + 1;
     if (!s || typeof s !== 'object') return E(i, 'Slide must be an object');
@@ -150,6 +158,7 @@ export function validateDeck(deck, file) {
 
     checkRule(s, T, i, E, W);
     if (T.custom) custom[T.custom](s, i, E, W);
+    if (s.type === 'diagram' && isArr(s.links)) s.links.forEach((k, j) => { if (isStr(k?.to) || typeof k?.to === 'number') { const t = ids.get(String(k.to)); if (!t) E(i, `links[${j}].to: no slide has the "id" "${k.to}"`); else if (t === i) W(i, `links[${j}] points to its own slide`); } });
   });
   return out;
 }
@@ -243,15 +252,75 @@ const custom = {
     o.forEach((k, j) => { if (k?.correct != null && typeof k.correct !== 'boolean') E(i, `options[${j}].correct must be true or false`); });
     if (!o.some(k => k?.correct === true)) E(i, 'quiz needs at least one option with "correct": true');
   },
+  // Mermaid text of a diagram, checked; returns the code without comments and front matter, or null
+  mermaid(o, i, E, W, at = '') {
+    if (!(typeof o?.code === 'string' || (isArr(o?.code) && o.code.every(l => typeof l === 'string')))) return E(i, `"${at}code" (Mermaid text, or an array of lines) is required`), null;
+    const src = (isArr(o.code) ? o.code.join('\n') : o.code).replace(/^\s*```\s*(?:mermaid)?[^\S\n]*\n/, '').replace(/^\s*---\n[\s\S]*?\n\s*---\s*\n/, '').replace(/%%[^\n]*/g, '').trim(), kind = src.split(/\s/)[0];
+    if (!src) return E(i, `"${at}code" is empty`), null;
+    if (/^@start/.test(kind)) return E(i, 'PlantUML is not supported: write the diagram in Mermaid'), null;
+    if (!MERMAID_KINDS.test(kind)) W(i, `The diagram code starts with "${kind.slice(0, 30)}", which is not a known Mermaid diagram type`);
+    if (src.split('\n').filter(l => l.trim()).length > (at ? 25 : 40)) W(i, `The diagram has more than ${at ? 25 : 40} lines: its text may be too small to read; split it`);
+    return src;
+  },
+  'before-after'(s, i, E, W) {
+    const kinds = ['before', 'after'].map(k => (s[k] && typeof s[k] === 'object' ? custom.mermaid(s[k], i, E, W, k + '.') : (E(i, `"${k}" must be an object with "code" (Mermaid)`), null))?.split(/\s/)[0]);
+    if (kinds[0] && kinds[1] && kinds[0].replace('graph', 'flowchart') !== kinds[1].replace('graph', 'flowchart')) W(i, 'before and after use different kinds of diagram: what changes cannot be marked');
+  },
+  decision(s, i, E, W) {
+    const op = s.options ?? [], ef = s.consequences ?? [];
+    if (!isArr(op) || !isArr(ef)) return E(i, '"options" and "consequences" must be arrays');
+    if (op.length > 4) W(i, `"options" has ${op.length} items (max 4; the rest are cut)`);
+    if (ef.length > 6) W(i, `"consequences" has ${ef.length} items (max 6; the rest are cut)`);
+    op.forEach((k, j) => { if (!isStr(k?.title)) E(i, `options[${j}].title is required`); });
+    if (op.length && op.filter(k => k?.chosen === true).length !== 1 && s.status !== 'rejected' && s.status !== 'proposed') W(i, 'Mark the option that was chosen with "chosen": true (only one)');
+    ef.forEach((k, j) => { if (!isStr(k) && !isStr(k?.text)) E(i, `consequences[${j}] needs "text"`); if (k?.type != null && !['good', 'bad', 'neutral'].includes(k.type)) E(i, `consequences[${j}].type must be one of: good, bad, neutral`); });
+    if (ef.length && !ef.some(k => k?.type === 'bad')) W(i, 'No consequence is marked "bad": a decision record should also say what it costs');
+  },
+  risks(s, i, E, W) {
+    (isArr(s.items) ? s.items : []).forEach((k, j) => {
+      ['probability', 'impact'].forEach(f => { if (!(Number.isInteger(k?.[f]) && k[f] >= 1 && k[f] <= 5)) E(i, `items[${j}].${f} must be a whole number from 1 to 5`); });
+      if (!isStr(k?.mitigation)) W(i, `items[${j}] has no "mitigation"`);
+    });
+  },
+  api(s, i, E, W) {
+    const text = k => k == null || typeof k.code === 'string' || (isArr(k.code) && k.code.every(l => typeof l === 'string'));
+    ['request', 'response'].forEach(f => { if (!text(s[f])) E(i, `"${f}.code" must be text or an array of lines`); });
+    const n = f => (s[f]?.code == null ? 0 : (isArr(s[f].code) ? s[f].code.join('\n') : String(s[f].code)).trimEnd().split('\n').length);
+    if (n('request') + n('response') > 22) W(i, `request and response have ${n('request') + n('response')} lines together (aim for ≤ 22)`);
+    [['params', 'name', 6], ['errors', 'status', 5]].forEach(([f, req, max]) => {
+      if (s[f] == null) return; if (!isArr(s[f])) return E(i, `"${f}" must be an array`);
+      if (s[f].length > max) W(i, `"${f}" has ${s[f].length} items (max ${max}; the rest are cut)`);
+      s[f].forEach((k, j) => { if (!isStr(k?.[req]) && typeof k?.[req] !== 'number') E(i, `${f}[${j}].${req} is required`); });
+    });
+    if ((s.params?.length ?? 0) + (s.errors?.length ?? 0) > 9) W(i, 'More than 9 parameters and errors together are hard to read: split the endpoint in two slides');
+    if (!s.request && !s.response && !s.params?.length) W(i, 'The endpoint shows neither "params", "request" nor "response"');
+  },
+  layers(s, i, E, W) {
+    (isArr(s.layers) ? s.layers : []).forEach((k, j) => { if (k?.items != null && !isArr(k.items)) E(i, `layers[${j}].items must be an array`); else if (k?.items?.length > 6) W(i, `layers[${j}].items has ${k.items.length} items (max 6; the rest are cut)`); else (k?.items ?? []).forEach((t, n) => { if (!isStr(t) && !isStr(t?.title)) E(i, `layers[${j}].items[${n}] needs "title"`); }); });
+    if (s.across != null && !isArr(s.across)) E(i, '"across" must be an array'); else if (s.across?.length > 3) W(i, `"across" has ${s.across.length} items (max 3; the rest are cut)`);
+  },
+  waterfall(s, i, E, W) {
+    const num = v => { const t = String(v ?? '').trim(), m = t.match(/\d[\d.,]*/); if (!m) return null; const d = m[0].replace(/[.,]+$/, ''); const n = /^\d{1,3}([.,]\d{3})+$/.test(d) ? +d.replace(/[.,]/g, '') : parseFloat(d.replace(',', '.')); return /^[-−–]/.test(t) ? -n : n; };
+    let sum = 0; const it = isArr(s.items) ? s.items : [];
+    it.forEach((k, j) => {
+      const v = num(k?.value);
+      if (k?.total != null && typeof k.total !== 'boolean') E(i, `items[${j}].total must be true or false`);
+      if (v == null && !k?.total) return E(i, `items[${j}].value must be a number, or text with one ("−12 M€")`);
+      if (v == null && !j) return E(i, 'items[0].value is required: it is the starting amount');
+      if (k?.total && j && v != null && Math.abs(v - sum) > Math.max(Math.abs(sum), 1) * .005) E(i, `items[${j}] ("${k.label}") says ${k.value}, but the steps before it add up to ${+sum.toFixed(2)}`);
+      sum = k?.total ? v ?? sum : sum + v;
+    });
+    if (it.length && !it[0]?.total) W(i, 'The first item is usually the starting amount: add "total": true');
+  },
   diagram(s, i, E, W) {
-    if (!(typeof s.code === 'string' || (isArr(s.code) && s.code.every(l => typeof l === 'string')))) return E(i, '"code" (Mermaid text, or an array of lines) is required');
+    const src = custom.mermaid(s, i, E, W); if (src == null) return;
+    if (s.links != null && !isArr(s.links)) E(i, '"links" must be an array');
+    (isArr(s.links) ? s.links : []).forEach((k, j) => {
+      if (!isStr(k?.node) || !(isStr(k?.to) || typeof k?.to === 'number')) return E(i, `links[${j}] needs "node" (an id of the diagram) and "to" (the "id" of a slide)`);
+      k.node.split(/\s*[-=.]*>+\s*/).map(x => x.trim()).filter(Boolean).forEach(x => { if (!src.includes(x)) E(i, `links[${j}].node: "${x}" is not in the diagram code`); });
+    });
     if (s.steps != null && !isArr(s.steps)) E(i, '"steps" must be an array');
     if (s.steps?.length > 12) W(i, `"steps" has ${s.steps.length} items (aim for ≤ 12)`);
-    const src = (isArr(s.code) ? s.code.join('\n') : s.code).replace(/^\s*```\s*(?:mermaid)?[^\S\n]*\n/, '').replace(/^\s*---\n[\s\S]*?\n\s*---\s*\n/, '').replace(/%%[^\n]*/g, '').trim(), kind = src.split(/\s/)[0];
-    if (!src) return E(i, '"code" is empty');
-    if (/^@start/.test(kind)) return E(i, 'PlantUML is not supported: write the diagram in Mermaid');
-    if (!MERMAID_KINDS.test(kind)) W(i, `The diagram code starts with "${kind.slice(0, 30)}", which is not a known Mermaid diagram type`);
-    if (src.split('\n').filter(l => l.trim()).length > 40) W(i, 'The diagram has more than 40 lines: its text may be too small to read; split it');
     (isArr(s.steps) ? s.steps : []).forEach((k, j) => {
       const ids = isArr(k?.show) ? k.show : String(k?.show ?? '').split(',');
       if (!k?.text && !ids.some(x => String(x).trim())) E(i, `steps[${j}] needs "show" (ids of the diagram) or "text"`);
@@ -270,6 +339,14 @@ const custom = {
   code(s, i, E, W) {
     const lines = String(s.code).split('\n').length;
     if (lines > 14) W(i, `Code has ${lines} lines (max 14 recommended)`);
+    if (s.steps != null && !isArr(s.steps)) return E(i, '"steps" must be an array');
+    if (s.steps?.length > 8) W(i, `"steps" has ${s.steps.length} items (aim for ≤ 8)`);
+    (s.steps ?? []).forEach((k, j) => {
+      const ls = (isArr(k?.lines) ? k.lines : String(k?.lines ?? '').split(',')).map(x => String(x).trim()).filter(Boolean);
+      if (!ls.length && !k?.text) E(i, `steps[${j}] needs "lines" (e.g. "2-4, 7") or "text"`);
+      ls.forEach(x => { const m = /^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(x); if (!m || +m[1] < 1 || +(m[2] ?? m[1]) > lines || +(m[2] ?? m[1]) < +m[1]) E(i, `steps[${j}].lines: "${x}" is not a line or range within 1–${lines}`); });
+    });
+    if (s.steps?.length && s.build) W(i, '"build" is ignored when the code has "steps"');
     (s.highlight ?? []).forEach(h => { if (!Number.isInteger(h) || h < 1 || h > lines) E(i, `highlight line ${h} is outside 1–${lines}`); });
   },
   org(s, i, E, W) {

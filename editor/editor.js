@@ -122,6 +122,7 @@
   // Puts copies of the given slides after the selection, and leaves them selected
   function insertSlides(list) {
     endInline(true);
+    list.forEach(s => { if (s.id != null && slides().some(x => x.id === s.id)) delete s.id; });   // an id names one slide: the copy goes without
     const at = picked().at(-1) + 1; slides().splice(at, 0, ...list);
     G.cur = at; state.anchor = at; state.sel = new Set(list.length > 1 ? list.map((_, k) => at + k) : []);
     commit('deck');
@@ -194,7 +195,7 @@
     const s = current(), cols = articleCols(s), lines = String(s.text ?? '').split(/\r?\n/), units = [];
     lines.forEach((l, i) => { if (!l.trim()) return; units.push({ t: l, sep: i && lines[i - 1].trim() ? '\n' : '\n\n' }); });
     const join = u => u.map((x, i) => (i ? x.sep : '') + x.t).join('');
-    const make = (u, k) => { const o = { ...clone(s), text: join(u), columns: cols, part: '9/9' }; if (k) ['subtitle', 'image', 'caption', 'notes'].forEach(f => delete o[f]); return o; };
+    const make = (u, k) => { const o = { ...clone(s), text: join(u), columns: cols, part: '9/9' }; if (k) ['id', 'subtitle', 'image', 'caption', 'notes'].forEach(f => delete o[f]); return o; };
     const fits = (u, k) => {
       const box = document.createElement('div'), o = make(u, k); box.innerHTML = slideHTML(G.untrusted ? sanitizeDeck(o) : o, G.cur, true);
       const n = box.firstElementChild; G.els[G.cur].parentElement.append(n);
@@ -228,7 +229,7 @@
   function changeType(type) {
     const old = current(), T = S.types[type], next = clone(T.sample);
     const hasField = k => T.fields.some(f => f.k === k);
-    ['notes', 'theme', 'chrome', 'hidden'].forEach(k => { if (old[k] != null) next[k] = old[k]; });
+    ['id', 'notes', 'theme', 'chrome', 'hidden'].forEach(k => { if (old[k] != null) next[k] = old[k]; });
     ['kicker', 'title', 'subtitle', 'image', 'text'].forEach(k => { if (old[k] != null && hasField(k)) next[k] = old[k]; });
     if (old.title && !hasField('title') && hasField('text')) next.text = old.title;
     if (old.text && !old.title && hasField('title')) next.title = plain(old.text);
@@ -305,6 +306,20 @@
     select(f, o) {
       const opts = dynOptions(f), cur = o[f.k] ?? f.def ?? '', all = opts.some(x => String(x[0]) === String(cur)) ? opts : [...opts, [cur, String(cur)]];
       const sel = el('select', { onchange: e => { const v = all.find(x => String(x[0]) === e.target.value)?.[0]; setValue(o, f, v === '' ? undefined : v); commit(f.rebuild ? 'style' : 'slide'); if (f.redraw && !f.rebuild) buildPanel(); } }, all.map(([v, l]) => el('option', { value: String(v), selected: String(v) === String(cur) }, l)));
+      return wrap(f, sel);
+    },
+    // Another slide, by its "id". Choosing a slide that has none gives it one, made from its title
+    slide(f, o) {
+      const cur = o[f.k] ?? '', all = slides(), known = all.some(s => s.id != null && String(s.id) === String(cur));
+      const sel = el('select', { onchange: e => {
+        const s = all[+e.target.value]; if (!s) return;
+        if (s.id == null || s.id === '') {
+          const base = plain(s.title || s.type).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || 'slide';
+          let id = base, k = 2; while (all.some(x => x.id === id)) id = `${base}-${k++}`; s.id = id;
+        }
+        setValue(o, f, s.id); commit('deck');
+      } }, !known && el('option', { value: '', selected: true }, cur ? `No existe: ${cur}` : 'Elige un slide'),
+      all.map((s, i) => s !== current() && el('option', { value: String(i), selected: known && String(s.id) === String(cur) }, `${i + 1}. ${plain(s.title || s.text || s.type).slice(0, 50)}${s.hidden === true ? ' (oculto)' : ''}`)));
       return wrap(f, sel);
     },
     // Fixed options plus a free value (a custom word for the connector, a #hex colour…)

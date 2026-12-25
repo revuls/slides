@@ -23,7 +23,7 @@ Errors must be fixed. Warnings are judgment calls: fix them unless there is a re
    await Slides.audit()      // → { ok, slides, theme, issues: [{ slide, type, severity, message }] }
    ```
    It reports render errors, content that overflowed and was auto-shrunk, content outside the safe area, images replaced by placeholders and animations that fail or do not run. Slides with `zoom` shrinking are usually too dense: shorten or split.
-4. Visual spot-check (screenshots if you can): cover, the densest slide, every `animation`, every `table`/`charts`/`heatmap`/`figure`/`scorecard`/`article`/`formula`/`diagram`, the closing slide. Look for text over busy areas, clipped labels, low contrast, awkward empty space.
+4. Visual spot-check (screenshots if you can): cover, the densest slide, every `animation`, every `table`/`charts`/`heatmap`/`figure`/`scorecard`/`article`/`formula`/`diagram`/`before-after`/`api`/`risks`, every `links` target (click it and come back with `B`), the closing slide. Look for text over busy areas, clipped labels, low contrast, awkward empty space.
 5. Press `G` (overview) to see the rhythm of the whole deck, `T` for dark mode, `C` to cycle themes. If the deck sets `meta.style`, the audit result reports it in `style`; an error at slide 0 means the style failed to load.
 
 No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user to run `await Slides.audit()` and paste the result.
@@ -40,7 +40,8 @@ No browser? Say so, run Pass 1 and review the JSON by reading it; ask the user t
 **Images & logos**: no fabricated third-party logos; placeholders replaced or acknowledged; alt-worthy context in captions. Local images (`assets/<deck>/…`) exist and are the author's own or credited in `source`; drawings and schematics use `figure` (never a cropping type such as `image-text` or `hero`).
 **Technical / academic decks**: `scorecard` statuses agree with their `evidence` and with the results slides; `aside` side columns hold ≤ 4 short blocks; claims about what works are backed by a test or capture.
 **Reading and teaching slides**: the parts of a long `article` share the title and are numbered in order, with nothing lost between them; each `quiz` marks the right option and its `explanation` agrees (the PDF shows the answer); every symbol of a `formula` is explained in `terms`; `references` exist and are used in the deck.
-**Diagrams**: the audit reports code that does not draw (with its line), text that ends up too small and `steps` that name something missing. Check that the direction of every arrow is right, that names match the rest of the deck, and click through the steps.
+**Diagrams**: the audit reports code that does not draw (with its line), text that ends up too small and `steps` that name something missing. Check that the direction of every arrow is right, that names match the rest of the deck, and click through the steps. Every `links` target must be the right detail, and a detail that is hidden must not hold anything the PDF needs. In `before-after`, an element that did not change must have the same id on both sides: otherwise it is marked as removed and new.
+**Architecture reviews**: each `decision` has a chosen option that matches its text and lists its drawbacks too; `risks` scores are sourced or labelled as estimates and every high risk has a mitigation; `api` examples hold no real keys or customer data; `waterfall` steps add up to the total.
 **Comparisons**: `comparison` and `heatmap` cells are sourced or labelled as examples; the highlighted option follows from the criteria shown.
 **Language**: consistent language and sentence case; no typos; terminology consistent.
 

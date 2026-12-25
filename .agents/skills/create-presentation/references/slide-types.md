@@ -11,6 +11,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 | `theme` | Slide mode: `"light"`, `"dark"` or `"orange"` (filled with the deck's brand color). Each type has a default (see *Default modes*). |
 | `chrome` | `false` hides the logo, footer and page number. |
 | `stagger` | How the content appears on entry: `false` all at once (right after the title), `true` one element after another. Omitted: the deck's `meta.stagger` (one after another if that is omitted too). |
+| `id` | Optional unique name of the slide (`"orders-detail"`), the target of a `diagram`'s `links`. |
 | `hidden` | `true` keeps the slide in the deck but skips it when presenting, in the page numbers and in the exports. |
 | `build` | Click-by-click reveal, like PowerPoint builds. `true`: every content element (not the title block) appears one per click (→ / space), grouped by item. A number `n` (e.g. `2`): the same elements, `n` appearing together on each click. Or an array of element indexes, one entry per click, an inner array appearing together: `[0, [1, 2], 3]`. Indexes count the slide's outermost animated elements in DOM order, title included, so they depend on the style: prefer `true`, or pick them in the editor (*Aparición al hacer clic*). `←` hides the last step; going back from the next slide shows it fully built; overview, editor and PDF show everything. Use it for a few slides where the order of ideas matters, not on every slide. |
 
@@ -35,7 +36,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 
 **Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
 
-**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist` and `scorecard`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
+**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist`, `scorecard`, `before-after`, `decision`, `risks` and `api`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
 
 **Default modes**: `cover`, `section`, `closing` → dark · `statement` → orange · `hero`, `quote`, `big-number`, `animation` → dark · everything else → light.
 
@@ -187,6 +188,12 @@ Size follows `weight` (any positive number, e.g. mentions); without weights the 
 ```
 Same shape as `table`: the first cell of each row is its label, the rest are numbers (or strings with a unit such as `"45%"`); `null` = no data. The scale goes from the lowest to the highest value unless `min`/`max` are set. `showValues: false` leaves only the colour.
 
+### `waterfall` — how one figure becomes another (3–10 bars)
+```json
+{"type":"waterfall","title":"…","subtitle":"optional","unit":"k€","items":[{"label":"Today","value":420,"total":true},{"label":"Licences","value":-70},{"label":"Cloud","value":95},{"label":"Target","total":true}],"caption":"optional source"}
+```
+`value` is a plain number: positive adds, negative subtracts. `total: true` draws a full bar from zero; without `value` it is computed. A total with a `value` must match the sum.
+
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
 {"type":"funnel","title":"…","subtitle":"…","stages":[{"label":"Visits","value":"120.000","desc":"optional"}]}
@@ -264,8 +271,43 @@ A row may use `"span"` instead of `"end"`. `"todayLabel"` changes the marker tex
  "code":["flowchart LR","  user((User)) -->|HTTPS| gw[API Gateway]","  subgraph cloud[Private network]","    gw --> svc[Orders]","    svc --> db[(PostgreSQL)]","  end"],
  "steps":[{"show":"user, gw","text":"What this part does"},{"show":"svc, db, gw>svc","text":"…"}],"stepMode":"reveal | focus"}
 ```
-`code` is Mermaid (an array of lines, or one string with `\n`): `flowchart`, `sequenceDiagram`, `C4Context`/`C4Container`, `architecture-beta`, `classDiagram`, `erDiagram`, `stateDiagram-v2`, `block-beta`, `gitGraph`, `requirementDiagram`… Escape double quotes in labels (`\"`). No PlantUML, no `click` callbacks, no theme settings (the slide's colors are applied). Prefer `LR` (slides are wide), short labels and ≤ ≈ 12 elements; split bigger diagrams into several slides. The audience can click an element to see its connections, zoom and drag.
+`code` is Mermaid (an array of lines, or one string with `\n`): `flowchart`, `sequenceDiagram`, `C4Context`/`C4Container`, `architecture-beta`, `classDiagram`, `erDiagram`, `stateDiagram-v2`, `block-beta`, `gitGraph`, `requirementDiagram`… Escape double quotes in labels (`\"`). No PlantUML, no `click` callbacks (use `links`), no theme settings (the slide's colors are applied). Prefer `LR` (slides are wide), short labels and ≤ ≈ 12 elements; split bigger diagrams into several slides. The audience can click an element to see its connections, zoom and drag.
 `steps` (optional, ≤ 12, one click each): `show` lists ids of the code, separated by commas, and `a>b` for a connection (in a sequence, also the number of the message); a connection appears with its second end unless you name it. What no step names is visible from the start; repeating something already shown highlights it. `"stepMode":"focus"`: everything is visible and each step highlights its part. Without `steps`, `"build": true` reveals the elements in the order of the code (messages, in a sequence). The PDF shows the whole diagram and the numbered texts.
+`links` (optional): `[{"node":"ord","to":"orders-detail"}]` turns an element into a door to the slide whose `id` is `to` (C4: context → container → component). The element gets an arrow badge; the *Volver* button or `B` returns to where the presenter was. Give the detail slide `"hidden": true` to reach it only from the diagram: it is not printed in the PDF, but the HTML export keeps it.
+
+### `before-after` — two Mermaid diagrams, today and target, with the changes marked
+```json
+{"type":"before-after","title":"…","subtitle":"optional","before":{"title":"Today","code":["flowchart LR","  web[Web] --> app[Monolith]"]},
+ "after":{"title":"Target","code":["flowchart LR","  web[Web] --> gw[Gateway]","  gw --> ord[Orders]"]},"layout":"rows","caption":"optional","labels":{"added":"New","changed":"Changed","removed":"Removed"}}
+```
+The engine compares both by id: use the **same id for the same element** in the two codes. New elements are filled, changed labels outlined, removed ones dashed. `layout` (`columns` | `rows`) is chosen automatically when omitted. Keep each side to ≤ ≈ 8 elements. Not the same as `compare`, which compares two images.
+
+### `decision` — an architecture decision record (ADR): context, options, choice, consequences
+```json
+{"type":"decision","title":"…","subtitle":"optional","number":"ADR-007","status":"accepted","date":"…","owner":"…","context":"Why a decision is needed",
+ "options":[{"title":"…","text":"…"},{"title":"…","text":"…","chosen":true}],"decision":"What was decided, in one sentence",
+ "consequences":[{"text":"…","type":"good"},{"text":"…","type":"bad"},{"text":"…","type":"neutral"}],"labels":{"context":"Context","options":"Options","decision":"Decision","consequences":"Consequences","accepted":"Accepted"}}
+```
+`status`: `proposed` | `accepted` | `rejected` | `superseded`. ≤ 4 options, ≤ 6 consequences. Never invent an ADR number, date or owner. `labels` translates the fixed words.
+
+### `risks` — 5×5 matrix of probability and impact, with the mitigation of each risk (≤ 8; ≤ 6 reads best)
+```json
+{"type":"risks","title":"…","items":[{"title":"…","probability":4,"impact":5,"mitigation":"…","owner":"…"}],"labels":{"probability":"Probability","impact":"Impact","high":"High","medium":"Medium","low":"Low"}}
+```
+Both scales are integers from 1 to 5. The level is their product: high from 15, medium from 6. If the scores are your estimate, say so in the subtitle.
+
+### `api` — one endpoint: parameters, request, response and errors
+```json
+{"type":"api","title":"…","subtitle":"optional","method":"POST","path":"/v1/orders","auth":"OAuth 2.0","params":[{"name":"customer_id","type":"string","required":true,"desc":"…"}],
+ "request":{"code":["{","  \"customer_id\": \"C-81\"","}"]},"response":{"status":"201 Created","code":["{ \"id\": \"P-1\" }"]},"errors":[{"status":"400","text":"…"}],"labels":{"params":"Parameters","required":"Required.","request":"Request","response":"Response","errors":"Errors"}}
+```
+≤ 6 parameters, ≤ 5 errors, ≤ 9 between both, and ≈ 16 lines of code in total. Never put real keys, tokens or customer data in the examples.
+
+### `layers` — a platform by layers (2–6, top to bottom) with the pieces of each one
+```json
+{"type":"layers","title":"…","subtitle":"optional","layers":[{"title":"Channels","text":"optional","items":["Web",{"title":"App","icon":"ph-device-mobile","highlight":true}]}],"across":["Security",{"title":"Observability","icon":"ph-pulse"}]}
+```
+≤ 6 pieces per layer. `across` (≤ 3): what affects every layer, drawn as vertical columns.
 
 ## People, images and media
 
@@ -317,6 +359,7 @@ Use text names or generic icons; never fabricate real third-party logos.
 {"type":"code","title":"…","subtitle":"…","file":"app.py","code":"line 1\nline 2","highlight":[2],"caption":"optional"}
 ```
 `highlight` holds 1-based line numbers.
+`steps` (optional, ≤ 8, one click each): `[{"lines":"1-3, 5","text":"What these lines do"}]` highlights those lines and dims the rest. The PDF shows the whole code with the numbered texts. Use it instead of `highlight` to walk through code.
 
 ## Reading slides (decks that are read, not presented)
 

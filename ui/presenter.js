@@ -55,9 +55,9 @@ UI.presenter = function (w) {
     if (queued) return; queued = true;
     queueMicrotask(() => {                               // go() and setStep() call this half way: wait until they finish
       queued = false; if (w.closed || !G.els.length || G.cur < 0) return;
-      const i = G.cur, steps = G.els[i]._steps.length, more = G.step < steps, k = more ? i : beside(1), last = !more && k === i;
+      const i = G.cur, steps = G.els[i]._steps.length, more = G.step < steps, back = !more && G.hid[i] && atDetail(), k = more ? i : back ? G.trail.at(-1).from : beside(1), last = !more && k === i;
       show(now, i, G.step);
-      after.node.hidden = last; end.hidden = !last; if (!last) show(after, k, more ? G.step + 1 : 0);
+      after.node.hidden = last; end.hidden = !last; if (!last) show(after, k, more ? G.step + 1 : back ? G.trail.at(-1).step : 0);
       nextName.textContent = more ? 'Al siguiente clic' : 'A continuación';
       step.textContent = steps ? `Clic ${G.step} de ${steps}` : '';
       count.textContent = `${G.num[i]} / ${G.shown}`;

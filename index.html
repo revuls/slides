@@ -720,6 +720,112 @@ strong{color:var(--fg);font-weight:700}
 .slide:has(.dg.max) .chrome{opacity:0}
 .static .dg-bar,body.editing .dg-bar,body.preview .dg-bar{display:none}
 
+/* enlaces de un diagrama a otro slide (links) y botón para volver */
+.dg-go{color:var(--accent)}.dg-go circle{fill:currentColor;stroke:var(--bg);stroke-width:2}.dg-go path{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.static .dg-go{display:none}
+.dg-svg [role=link]:hover .dg-go circle{fill:var(--fg)}
+.dg-svg [role=link]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+#back{position:absolute;left:44px;top:34px;z-index:9;display:flex;align-items:center;gap:12px;height:60px;padding:0 26px 0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 24px var(--font-body);cursor:pointer;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+#back[hidden]{display:none}#back:hover{background:var(--brand-d)}#back:focus-visible{outline:4px solid var(--brand);outline-offset:3px}
+body.editing #back,body.preview #back,body.ov #back{display:none}
+
+/* before-after — dos diagramas; lo que cambia se marca solo comparando el código de ambos */
+.t-before-after .inner{padding-bottom:104px}.t-before-after .hd{margin-bottom:26px}
+.bab{grid-template-rows:minmax(0,1fr) auto;gap:18px}
+.ba-g{display:grid;grid-template-columns:1fr 1fr;gap:36px;min-height:0}.ba-g.rows{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:22px}
+.ba-p{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;min-height:0;min-width:0;padding:22px 28px;border-radius:24px;background:var(--bg);border:1px solid var(--card-bd)}
+.ba-g.rows .ba-p{grid-template-rows:minmax(0,1fr);grid-template-columns:200px minmax(0,1fr);align-items:center;gap:24px}.ba-g.rows .dg{align-self:stretch}
+.ba-p h3{margin:0;font-family:var(--font-head);font-size:28px;line-height:1.2;font-weight:700;color:var(--muted)}.ba-p.now h3{color:var(--accent)}
+@media(hover:hover){.ba-p .dg:not(:hover,:focus-within,.max) .dg-bar{opacity:0}}
+.ba-f{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;font-size:20px;color:var(--muted)}.ba-f span{display:flex;align-items:center;gap:12px}.ba-f p{margin:0 0 0 auto;color:var(--text)}
+.ba-f i{width:34px;height:22px;border-radius:6px;border:3px solid var(--accent)}.ba-f .n{background:color-mix(in srgb,var(--accent) 38%,var(--bg))}.ba-f .x{border:3px dashed var(--muted)}
+.orange .ba-f .n{background:var(--ink)}
+.dg-svg .ba-new:not(.ba-e) :is(rect,polygon,circle,ellipse,path){fill:color-mix(in srgb,var(--dg-mix) 38%,var(--bg))!important;stroke:var(--accent)!important;stroke-width:3px!important}
+.dg-svg .ba-chg:not(.ba-e) :is(rect,polygon,circle,ellipse,path){stroke:var(--accent)!important;stroke-width:4px!important}
+.dg-svg .ba-old:not(.ba-e) :is(rect,polygon,circle,ellipse,path){stroke:var(--muted)!important;stroke-width:3px!important;stroke-dasharray:8 6!important}
+.dg-svg .ba-old text{opacity:.7}
+.dg-svg path.ba-e:is(.ba-new,.ba-chg),.dg-svg .ba-e:is(.ba-new,.ba-chg) :is(path,line,polyline){stroke:var(--accent)!important;stroke-width:3.5px!important}
+.dg-svg .ba-e.ba-old{opacity:.5}
+
+/* code: pasos */
+.static:not(.steps) .many .win pre{font-size:calc(var(--cf)*.8);padding:12px 24px}.static:not(.steps) .many .dg-say{gap:8px 28px}.static:not(.steps) .many .dg-say p{font-size:16px;line-height:1.3}
+.cdb{align-content:safe center;gap:24px}.cdb .win pre{padding:22px 24px}.cdb .cap{margin:0}
+.win.stp .ln{transition:opacity .35s,background .35s!important}
+.slide:is(:not(.static),.steps) .win.foc .ln:not(.on){opacity:.3!important;background:none;border-left-color:transparent}
+.slide:is(:not(.static),.steps) .win.foc .ln.on{background:rgba(var(--brand-rgb),.18);border-left-color:var(--brand-t,var(--brand-l))}
+
+/* decision — registro de una decisión de arquitectura (ADR) */
+.dcb{grid-template-columns:1.12fr 1fr;grid-template-rows:auto minmax(0,1fr);gap:26px 52px;align-content:start}
+.dc-m{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;font-size:22px;color:var(--muted)}
+.dc-m b{display:inline-flex;gap:10px;align-items:center;padding:8px 20px;border-radius:999px;background:var(--tag-bg);color:var(--tag-fg);font-weight:700}
+.dc-c{display:grid;gap:26px;align-content:start;min-width:0}
+.dcb h4{margin:0 0 12px;font-size:22px;font-weight:700;color:var(--muted)}
+.dc-t{margin:0;font-size:25px;line-height:1.45;color:var(--text)}
+.dcb ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dc-o li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:16px 22px;border-radius:16px;border:2px solid var(--card-bd);background:var(--card);font-size:21px;line-height:1.38;color:var(--muted)}
+.dc-o li>i{font-size:36px;color:var(--muted)}.dc-o li strong{display:block;font-size:25px;line-height:1.35;color:var(--fg)}
+.dc-o li.on{border-color:var(--accent);color:var(--text)}.dc-o li.on>i{color:var(--accent)}
+.dc-d{padding:30px 34px;border-radius:22px;background:color-mix(in srgb,var(--accent) 11%,var(--bg))}.orange .dc-d{background:var(--soft)}
+.dc-d h4{color:var(--accent)}.dc-d p{margin:0;font-size:31px;line-height:1.35;font-weight:600;color:var(--fg)}
+.dc-e li{display:grid;grid-template-columns:34px 1fr;gap:16px;font-size:23px;line-height:1.4;color:var(--text)}.dc-e li>i{font-size:30px;margin-top:1px;color:var(--muted)}.dc-e li.good>i{color:var(--accent)}.dc-e li.bad>i{color:var(--fg)}
+
+.dcb.dense{gap:18px 44px}.dense .dc-c{gap:18px}.dcb.dense h4{margin-bottom:8px}.dense .dc-t{font-size:21px}.dense .dc-o{gap:8px}.dense .dc-o li{padding:9px 18px;font-size:18px}.dense .dc-o li strong{font-size:21px}.dense .dc-o li>i{font-size:30px}.dense .dc-d{padding:20px 26px}.dense .dc-d p{font-size:25px}.dcb.dense .dc-e{gap:8px}.dense .dc-e li{font-size:20px}.dense .dc-e li>i{font-size:26px}
+
+/* risks — probabilidad × impacto */
+.rkb{--rk:var(--accent);grid-template-columns:minmax(0,780px) minmax(0,1fr);gap:56px;align-items:center}.orange .rkb{--rk:var(--ink)}
+.rk-m{display:grid;grid-template-columns:44px 1fr;grid-template-rows:minmax(0,1fr) 44px;gap:10px;height:100%;max-height:660px}
+.rk-y,.rk-x{display:flex;align-items:center;justify-content:space-between;font-size:20px;color:var(--muted)}.rk-y b,.rk-x b{color:var(--fg);font-weight:700}
+.rk-y{writing-mode:vertical-rl;rotate:180deg}.rk-x{grid-column:2}
+.rk-g{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:6px}
+.rk-g>div{border-radius:10px;background:color-mix(in srgb,var(--rk) var(--p),var(--bg));display:flex;flex-wrap:wrap;gap:6px;align-items:center;align-content:center;justify-content:center;padding:4px}
+.rk-n{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-size:22px;font-weight:800;box-shadow:0 0 0 3px var(--bg)}
+.rk-g>div:has(>:nth-child(5)){gap:4px}.rk-g>div:has(>:nth-child(5)) .rk-n{width:30px;height:30px;font-size:16px}
+.rk-l{list-style:none;margin:0;padding:0;display:grid;gap:var(--gp)}
+.rk-l li{display:grid;grid-template-columns:46px 1fr auto;gap:4px 18px;align-items:start}
+.rk-l h4{margin:0;padding-top:6px;font-size:var(--rf);line-height:1.3;font-weight:700;color:var(--fg)}
+.rk-l em{margin-top:5px;font-style:normal;font-size:19px;font-weight:700;padding:5px 14px;border-radius:999px;background:var(--soft);color:var(--muted)}.rk-l em.high{background:var(--accent);color:var(--bg)}.rk-l em.medium{background:var(--tag-bg);color:var(--tag-fg)}
+.rk-l p{grid-column:2/-1;margin:0;font-size:20px;line-height:1.38;color:var(--text)}.rk-l.dense p{font-size:18px}.rk-l.dense h4{padding-top:0}.rk-l.dense em{margin-top:0;font-size:17px;padding:4px 12px}.rk-l small{font-size:inherit;color:var(--muted)}
+
+/* api — un endpoint: parámetros, petición, respuesta y errores */
+.apb{grid-template-rows:auto minmax(0,1fr);gap:28px}
+.ap-u{display:flex;align-items:center;gap:24px;font:600 34px 'JetBrains Mono',ui-monospace,monospace;color:var(--fg);overflow-wrap:anywhere}
+.ap-u b{padding:10px 24px;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:700;font-size:28px}
+.ap-u span{margin-left:auto;display:flex;gap:10px;align-items:center;font:500 22px var(--font-body);color:var(--muted);white-space:nowrap}
+.ap-g{display:grid;grid-template-columns:1fr 1.12fr;gap:48px;min-height:0;align-items:start}.ap-g.one{grid-template-columns:1fr}
+.ap-c{display:grid;gap:26px;min-width:0}
+.ap-c h4{margin:0 0 10px;font-size:22px;font-weight:700;color:var(--muted)}
+.ap-c dl{margin:0;display:grid}
+.ap-c dl>div{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:4px 20px;padding:11px 0;border-top:1px solid var(--line);font-size:21px;line-height:1.38}
+.ap-c dt{font:600 21px/1.4 'JetBrains Mono',ui-monospace,monospace;color:var(--fg);overflow-wrap:anywhere}.ap-c dt small{display:block;font-size:18px;font-weight:500;color:var(--muted)}
+.ap-c dd{margin:0;color:var(--text)}.ap-c dd em{font-style:normal;font-weight:700;color:var(--accent)}
+.apb .win{align-self:start;border-radius:18px;box-shadow:none}.apb .win-bar{height:50px;padding:0 24px}.apb .win-bar span{margin:0;color:rgba(255,255,255,.75)}.apb .win-bar em{margin-left:auto;font:700 20px 'JetBrains Mono',monospace;color:#fff}
+.apb .win pre{padding:16px 10px;line-height:1.5}
+
+.apb.dense{gap:18px}.dense .ap-c{gap:14px}.dense .ap-c h4{margin-bottom:4px}.dense .ap-c dl>div{padding:5px 0;font-size:18px;line-height:1.3}.dense .ap-c dt{font-size:18px;line-height:1.3}.dense .ap-c dt small{display:inline;margin-left:10px;font-size:16px}.apb.dense .win pre{padding:10px;line-height:1.4}.apb.dense .win-bar{height:42px}
+
+/* layers — capas de una plataforma, con lo que las cruza a un lado */
+.lyb{grid-template-columns:minmax(0,1fr) auto;gap:22px}
+.ly-s{display:grid;grid-auto-rows:minmax(0,1fr);gap:16px}
+.ly-r{display:grid;grid-template-columns:330px minmax(0,1fr);gap:34px;align-items:center;padding:10px 32px;border-radius:20px;background:color-mix(in srgb,var(--accent) var(--k),var(--bg))}
+.ly-r h3{margin:0;font-family:var(--font-head);font-size:30px;line-height:1.2;font-weight:700;color:var(--fg)}.ly-r small{display:block;margin-top:5px;font-size:20px;line-height:1.35;color:var(--text)}
+.ly-r ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.ly-r li{display:flex;align-items:center;gap:12px;padding:var(--lp);border-radius:12px;background:var(--bg);border:1px solid var(--card-bd);font-size:var(--lf);line-height:1.25;font-weight:600;color:var(--fg)}.ly-r li i{font-size:30px;color:var(--accent)}
+.ly-r li.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}.ly-r li.on i{color:inherit}
+.ly-x{display:flex;gap:16px}.ly-x>div{width:92px;display:flex;align-items:center;justify-content:center;gap:14px;writing-mode:vertical-rl;rotate:180deg;border-radius:20px;border:2px solid color-mix(in srgb,var(--accent) 55%,var(--bg));font-size:26px;font-weight:700;color:var(--fg);text-align:center}.ly-x i{display:block;rotate:90deg;color:var(--accent);font-size:32px}
+
+/* waterfall — de un total a otro, paso a paso */
+.wfb{grid-template-rows:minmax(0,1fr) auto;gap:18px}
+.wf{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));min-height:0}
+.wf-c{display:grid;grid-template-rows:minmax(0,1fr) 84px;min-height:0;min-width:0}
+.wf-p{position:relative;margin-top:44px}
+.wf-p::before{content:"";position:absolute;left:0;right:0;bottom:var(--z);height:2px;background:var(--line)}
+.wf-p i{position:absolute;left:12%;right:12%;bottom:var(--b);height:max(var(--h),4px);border-radius:8px;background:color-mix(in srgb,var(--accent) 38%,var(--bg))}
+.wf-c.up .wf-p i{background:var(--accent)}.wf-c.tot .wf-p i{background:var(--fg)}
+.wf-p b{position:absolute;left:0;right:0;bottom:calc(var(--b) + var(--h) + 8px);text-align:center;font-size:var(--vf);line-height:1.2;font-weight:700;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wf-p u{position:absolute;left:88%;width:24%;bottom:var(--e);height:2px;background:var(--muted);opacity:.6}
+.wf-c>span{padding:14px 8px 0;text-align:center;font-size:var(--lf);line-height:1.25;color:var(--text);overflow-wrap:break-word}.wf-c.tot>span{font-weight:700;color:var(--fg)}
+.wfb .cap{margin:0}
+
 /* embed — página HTML local en un iframe aislado (sandbox sin allow-same-origin) */
 .emb{grid-template-rows:minmax(0,1fr) auto;gap:20px}
 .em{position:relative;border-radius:24px;overflow:hidden;background:var(--ink);box-shadow:var(--shadow)}
@@ -1098,7 +1204,7 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{overflow:visible!important;height:auto!important;background:#fff!important}
-  #bg,#dock,#overview,#notes,#help,#toast,#drop,#progress,#ptrack,.fx,.orb{display:none!important}
+  #bg,#dock,#back,#overview,#notes,#help,#toast,#drop,#progress,#ptrack,.fx,.orb{display:none!important}
   #viewport{position:static!important}
   #stage{position:static!important;transform:none!important;width:1920px!important;height:auto!important;border-radius:0!important;box-shadow:none!important;animation:none!important;overflow:visible!important}
   .slide{position:relative!important;opacity:1!important;visibility:visible!important;width:1920px!important;height:1080px!important;break-after:page;page-break-after:always;animation:none!important;translate:none!important;filter:none!important}
@@ -1133,6 +1239,7 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
     <div id="ptrack"></div>
     <div id="progress"></div>
     <div id="slides"></div>
+    <button id="back" type="button" hidden><i class="ph ph-arrow-left"></i>Volver</button>
   </div>
 </div>
 
@@ -1177,6 +1284,7 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
     <dt><kbd>→</kbd><kbd>Espacio</kbd></dt><dd>Siguiente elemento o slide</dd>
     <dt><kbd>←</kbd></dt><dd>Slide anterior</dd>
     <dt><kbd>Inicio</kbd><kbd>Fin</kbd></dt><dd>Primer / último slide</dd>
+    <dt><kbd>B</kbd></dt><dd>Volver al diagrama desde un slide de detalle</dd>
     <dt><kbd>E</kbd></dt><dd>Editar la presentación</dd>
     <dt><kbd>G</kbd></dt><dd>Vista general (cuadrícula)</dd>
     <dt><kbd>F</kbd></dt><dd>Pantalla completa</dd>
@@ -1359,7 +1467,36 @@ const defaultJSON = {
         { date: "Q4 2026", title: "Asistente IA", desc: "Asistente virtual con IA generativa en la app." }
       ] },
     { type: "diagram", title: "Cómo encaja el asistente IA", subtitle: "Escrito en código Mermaid. Pulsa un elemento para ver con qué se conecta.",
-      code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> gw[API Gateway]", "  subgraph banco[Red del banco]", "    gw --> ia[Asistente IA]", "    gw --> cta[Cuentas]", "    ia --> con[(Base de conocimiento)]", "    ia -.->|consulta| cta", "  end", "  ia -->|si no lo resuelve| ag[Agente humano]"] },
+      code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> gw[API Gateway]", "  subgraph banco[Red del banco]", "    gw --> ia[Asistente IA]", "    gw --> cta[Cuentas]", "    ia --> con[(Base de conocimiento)]", "    ia -.->|consulta| cta", "  end", "  ia -->|si no lo resuelve| ag[Agente humano]"],
+      links: [ { node: "ia", to: "cambio-asistente" } ] },
+    { type: "before-after", id: "cambio-asistente", title: "Qué cambia con el asistente", subtitle: "El motor marca solo lo que cambia entre los dos diagramas.",
+      before: { title: "Hoy", code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> cta[Cuentas]", "  cli -->|teléfono| ag[Agente humano]"] },
+      after: { title: "Con asistente", code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> cta[Cuentas]", "  app --> ia[Asistente IA]", "  ia -.->|consulta| cta", "  ia --> ag[Agente humano]"] } },
+    { type: "layers", title: "La plataforma por capas", subtitle: "Qué hay en cada nivel y qué afecta a todos.",
+      layers: [
+        { title: "Canales", text: "Por donde entra el cliente", items: [ { title: "App", icon: "ph-device-mobile" }, { title: "Web", icon: "ph-browser" }, { title: "Oficinas", icon: "ph-storefront" } ] },
+        { title: "Servicios", text: "Un equipo por servicio", items: [ "Cuentas", "Pagos", { title: "Asistente IA", highlight: true } ] },
+        { title: "Datos", items: [ "Clientes", "Movimientos", "Base de conocimiento" ] }
+      ], across: [ { title: "Seguridad", icon: "ph-shield-check" }, { title: "Observabilidad", icon: "ph-pulse" } ] },
+    { type: "decision", title: "Quién resuelve las dudas complejas", number: "ADR-012", status: "accepted", owner: "Equipo de plataforma",
+      context: "El asistente contesta bien lo frecuente, pero no debe improvisar cuando la consulta afecta al dinero del cliente.",
+      options: [ { title: "Todo lo contesta la IA", text: "Más rápido, con más riesgo de error." }, { title: "Pasar el caso a una persona", text: "El agente recibe la conversación completa.", chosen: true }, { title: "Solo preguntas cerradas", text: "Seguro, pero poco útil." } ],
+      decision: "Si el asistente no está seguro, pasa la conversación a un agente.",
+      consequences: [ { text: "El cliente no repite su problema.", type: "good" }, { text: "Los agentes siguen siendo necesarios.", type: "bad" }, { text: "Hay que definir cuándo se deriva.", type: "neutral" } ] },
+    { type: "risks", title: "Riesgos del lanzamiento", subtitle: "Probabilidad e impacto de 1 a 5. Valores de ejemplo.",
+      items: [
+        { title: "Respuestas incorrectas", probability: 3, impact: 5, mitigation: "Derivar a un agente si hay dudas.", owner: "Producto" },
+        { title: "Datos personales expuestos", probability: 1, impact: 5, mitigation: "Ocultarlos antes de consultar.", owner: "Seguridad" },
+        { title: "Picos de consultas", probability: 4, impact: 2, mitigation: "Límite de uso y pruebas de carga.", owner: "Plataforma" },
+        { title: "Poco uso", probability: 2, impact: 2, mitigation: "Presentarlo dentro de la app." }
+      ] },
+    { type: "api", title: "Preguntar al asistente", method: "POST", path: "/v1/asistente/mensajes", auth: "OAuth 2.0",
+      params: [ { name: "texto", type: "string", required: true, desc: "La pregunta del cliente." }, { name: "sesion", type: "string", desc: "Para seguir una conversación." } ],
+      request: { code: ["{", "  \"texto\": \"¿Cuándo llega mi tarjeta?\"", "}"] },
+      response: { status: "200 OK", code: ["{", "  \"respuesta\": \"Está en camino.\",", "  \"derivado\": false", "}"] },
+      errors: [ { status: "401", text: "Falta iniciar sesión." }, { status: "429", text: "Demasiadas preguntas seguidas." } ] },
+    { type: "waterfall", title: "Del coste actual al previsto", subtitle: "Atención al cliente, miles de euros al año. Datos de ejemplo.", unit: "k€",
+      items: [ { label: "Hoy", value: 900, total: true }, { label: "Llamadas evitadas", value: -260 }, { label: "Menos papel", value: -40 }, { label: "Asistente IA", value: 120 }, { label: "Formación", value: 30 }, { label: "Previsto", total: true } ] },
     { type: "roadmap", title: "Prioridades del producto", subtitle: "Qué va primero, sin comprometer fechas.",
       columns: [
         { title: "Ahora", when: "En marcha", items: [ { title: "App 4.0 para todos", text: "Despliegue progresivo por grupos." }, { title: "APIs PSD2 mejoradas", text: "Piloto con tres partners." } ] },
@@ -1422,7 +1559,8 @@ const defaultJSON = {
         { icon: "ph-house-line", title: "Hipotecas", desc: "Vivienda", color: "navy" },
         { icon: "ph-credit-card", title: "Tarjetas", desc: "Pagos", color: "orange" }
       ] },
-    { type: "code", title: "Scoring de riesgo en tiempo real", subtitle: "Así de simple es consumir el nuevo servicio desde cualquier squad.", file: "risk_scoring.py", highlight: [5, 6],
+    { type: "code", title: "Scoring de riesgo en tiempo real", subtitle: "Así de simple es consumir el nuevo servicio desde cualquier squad.", file: "risk_scoring.py",
+      steps: [ { lines: "4-5", text: "El modelo devuelve una puntuación entre 0 y 1." }, { lines: "6-7", text: "Por encima de 0,82 se aprueba sin intervención." }, { lines: "9-10", text: "El resto lo decide una persona." } ],
       code: "# Evalúa una solicitud con el modelo de riesgo\nfrom risk import Model\n\nmodel = Model.load(\"credit-v4\")\nscore = model.predict(applicant)\nif score > 0.82:\n    return approve(applicant, limit=12000)\n\n# Derivar a revisión manual\nreturn review(applicant)",
       caption: "Latencia media de respuesta: 38 ms" },
     { type: "image-cards", title: "Casos de éxito", subtitle: "Tres iniciativas que ya generan valor.",
@@ -1654,6 +1792,8 @@ const MERMAID = { src: 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid
 const Dg = { lib: null, fail: false, cfg: '', fonts: new Set(), tried: new Set(), cache: new Map(), jobs: new Map(), n: 0, busy: Promise.resolve() };
 const dgCode = s => (Array.isArray(s.code) ? s.code.join('\n') : String(s.code ?? '')).replace(/^\s*```\s*(?:mermaid)?[^\S\n]*\n|\n?\s*```\s*$/g, '').trim();
 const dgSteps = s => (Array.isArray(s.steps) ? s.steps : []).map(k => ({ ids: (Array.isArray(k?.show) ? k.show : String(k?.show ?? '').split(',')).map(x => String(x).replace(/&gt;/g, '>').trim().replace(/\s*[-=.]*>+\s*/, '>')).filter(Boolean), text: k?.text }));
+const sayHTML = l => { const says = l.map((k, i) => (k.text ? `<p><b>${i + 1}</b>${rt(k.text)}</p>` : '<p hidden></p>')), n = l.filter(k => k.text).length; return n ? `<div class="dg-say" style="--n:${Math.min(n, 4)}">${says.join('')}</div>` : ''; };
+const dgBar = c => { const btn = (a, i, t) => `<button type="button" data-dgz="${a}" title="${t}" aria-label="${t}">${ic(i)}</button>`; return c.static ? '' : `<div class="dg-bar">${btn('out', 'minus', 'Alejar')}${btn('in', 'plus', 'Acercar')}${btn('fit', 'arrows-in', 'Ver entero')}${btn('max', 'corners-out', 'Ampliar o reducir')}</div>`; };
 const dgLib = () => Dg.lib || (Dg.lib = window.mermaid ? Promise.resolve() : new Promise((ok, ko) => {
   const sc = document.createElement('script'); sc.src = MERMAID.src; sc.integrity = MERMAID.integrity; sc.crossOrigin = 'anonymous'; sc.onload = ok; sc.onerror = () => { Dg.lib = null; ko(new Error('Mermaid')); }; document.head.append(sc);
 }));
@@ -1699,11 +1839,24 @@ function dgDraw(code) {
   Dg.cache.set(key, out);
   return out;
 }
+/* before-after: marca en un dibujo lo que no está en el otro (ba-new / ba-old) y lo que tiene otro texto (ba-chg) */
+function dgDiff(svg, other, cls) {
+  const read = x => new DOMParser().parseFromString(x, 'image/svg+xml').documentElement;
+  const root = read(svg), tops = r => $$('[data-ast]', r).filter(n => !n.parentElement.closest('[data-ast]')), key = n => n.dataset.ast.replace(/#\d+$/, '');
+  const tag = (r, n) => $$('.mm-edgeLabel', r).filter(l => l.dataset.id && l.dataset.id === n.dataset.id && l !== n), say = (r, n) => [n, ...tag(r, n)].map(x => x.textContent.trim()).join('|');
+  const o = read(other), was = new Map(tops(o).map(n => [key(n), say(o, n)]));
+  tops(root).forEach(n => {
+    const k = key(n), c = !was.has(k) ? cls : was.get(k) !== say(root, n) && !/mm-(cluster|c4-boundary|architecture-group)/.test(n.getAttribute('class') || '') ? 'ba-chg' : '';
+    if (c) [n, ...tag(root, n)].forEach((x, i) => { x.classList.add(c); if (!i && /^(e|m|rel|edge):/.test(k)) x.classList.add('ba-e'); });
+  });
+  return new XMLSerializer().serializeToString(root);
+}
 function dgInner(s) {
-  const code = dgCode(s), r = code ? dgDraw(code) : { err: 'Falta "code": el código Mermaid del diagrama.' };
+  const code = dgCode(s); let r = code ? dgDraw(code) : { err: 'Falta "code": el código Mermaid del diagrama.' }, need = code;
+  if (r?.svg && s.vs) { const o = dgDraw(s.vs); if (!o) { r = null; need = s.vs; } else if (o.svg) r = { svg: dgDiff(r.svg, o.svg, s.mark) }; }
   if (r?.svg) return `<div class="dg-in">${r.svg.replaceAll('dgID', 'dg' + ++Dg.n).replace('<svg ', `<svg aria-label="${escText(strip(s.title || 'Diagrama'))}" `)}</div>`;
   if (r) return `<div class="dg-in"><div class="dg-err"><b>No se pudo dibujar el diagrama</b><pre>${escText(r.err)}</pre></div></div>`;
-  const tok = ++Dg.n; Dg.jobs.set(String(tok), s); dgLoad(code);
+  const tok = ++Dg.n; Dg.jobs.set(String(tok), s); dgLoad(need);
   return `<div class="dg-in" data-wait="${tok}"><span class="dg-wait">Dibujando el diagrama…</span></div>`;
 }
 function dgLoad(code) {
@@ -1714,7 +1867,7 @@ function dgLoad(code) {
       const s = Dg.jobs.get(n.dataset.wait); if (!s) return;
       const el = n.closest('.slide'), i = G.els.indexOf(el); Dg.jobs.delete(n.dataset.wait);
       n.outerHTML = dgInner(s);
-      if (i >= 0) { el.classList.add('dg-first'); el._steps = dgWire(el, s); markSteps(el); setStep(i, el._want ?? 0); el.offsetWidth; el.classList.remove('dg-first'); }
+      if (i >= 0) { el.classList.add('dg-first'); el._steps = stepsOf(el, G.deck.slides[i]); markSteps(el); setStep(i, el._want ?? 0); el.offsetWidth; el.classList.remove('dg-first'); }
     }));
   Dg.busy = Promise.allSettled([Dg.busy, job]);
 }
@@ -1723,7 +1876,7 @@ const dgDone = async () => { let b; do { b = Dg.busy; await b; } while (b !== Dg
 
 /* Piezas del dibujo: Mermaid marca cada una con data-ast ("n:gw" elemento, "e:gw>svc" conexión, "s:dmz" grupo). Con eso se resaltan y se muestran por pasos */
 function dgParts(svg) {
-  const out = $$('[data-ast]', svg).filter(n => !n.parentElement.closest('[data-ast]')).map(n => {
+  const out = ($$('.dg-go', svg).forEach(n => n.remove()), $$('[data-ast]', svg)).filter(n => !n.parentElement.closest('[data-ast]')).map(n => {
     const m = /^(?:e|m|rel|edge):(.+?)-?>(.+)$/.exec(n.dataset.ast), up = n.parentElement, el = m && up !== svg && up.dataset.id && up.dataset.id === n.dataset.id ? up : n;
     if (m) return { els: [el], edge: true, a: m[1], b: m[2].replace(/#\d+$/, ''), id: `${m[1]}>${m[2]}`, msg: n.dataset.ast[0] === 'm', key: n.dataset.id };
     return { els: [el], id: n.dataset.ast.replace(/^[\w-]+:/, ''), box: /mm-(cluster|fragment|c4-boundary|architecture-group|statediagram-cluster)\b/.test(el.getAttribute('class') || '') };
@@ -1763,6 +1916,7 @@ function dgWire(el, s) {
     steps = Array.from({ length: Math.ceil(seq.length / per) }, (_, k) => seq.slice(k * per, (k + 1) * per));
   }
   el._dgMissing = dgSteps(s).flatMap(k => k.ids).filter(id => !dgFind(parts, id).length);
+  dgLinks(el, s, parts);
   if (!steps.length) return [];
   if (!focus) {
     steps.forEach((g, k) => g.forEach(p => { if (!at.has(p)) at.set(p, k + 1); }));
@@ -1779,6 +1933,32 @@ function dgWire(el, s) {
   };
   return groups;
 }
+/* links: [{ node, to }] → pulsar esa pieza lleva al slide con ese "id"; un botón (y la tecla B) devuelve al punto de partida.
+   Los slides de detalle pueden ir ocultos ("hidden"): no salen en el recorrido normal, y al avanzar desde ellos se vuelve. */
+const slideById = id => (id == null || id === '' ? -1 : G.deck.slides.findIndex(x => x.id != null && String(x.id) === String(id)));
+function dgLinks(el, s, parts) {
+  const NS = 'http://www.w3.org/2000/svg', make = (n, a, ...kids) => { const x = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => x.setAttribute(k, v)); x.append(...kids); return x; };
+  (Array.isArray(s.links) ? s.links : []).forEach(k => {
+    const id = String(k?.node ?? '').replace(/&gt;/g, '>').trim(), p = dgFind(parts, id)[0], to = slideById(k?.to);
+    if (!p) { if (id) el._dgMissing.push(id); return; }
+    if (to < 0 || to === G.els.indexOf(el)) return;
+    const n = p.els[0], b = n.getBBox(); p.go = k.to;
+    n.append(make('g', { class: 'dg-go', transform: `translate(${b.x + b.width - 3} ${b.y + 3})` }, make('circle', { r: 11 }), make('path', { d: 'M-3.5 3.5 3.5-3.5M-2.5-3.5h6v6' })));
+    n.setAttribute('role', 'link'); n.setAttribute('tabindex', '0'); n.setAttribute('aria-label', 'Ver en detalle: ' + (strip(G.deck.slides[to].title) || id));
+  });
+}
+function follow(to) {
+  const n = slideById(to), top = G.trail.at(-1); if (n < 0 || n === G.cur) return;
+  if (top?.from === n && top.to === G.cur) return goBack();
+  G.trail.push({ from: G.cur, step: G.step, to: n }); go(n);
+}
+function goBack() {
+  const t = G.trail.pop(); if (!t) return;
+  go(t.from); setStep(t.from, t.step); paintBack();
+}
+const atDetail = () => G.trail.at(-1)?.to === G.cur;
+const paintBack = () => { $('#back').hidden = !atDetail(); };
+
 /* Interacción: rueda, pellizco y botones para el zoom; arrastrar mueve; clic en una pieza resalta sus conexiones */
 function dgView(box, k = 1, x = 0, y = 0) {
   const inn = $('.dg-in', box), W = inn.offsetWidth, H = inn.offsetHeight;
@@ -1805,7 +1985,12 @@ function dgInit() {
   });
   const up = e => { const p = pts.get(e.pointerId); if (!p) return; pts.delete(e.pointerId); gap = 0; p.b.classList.remove('pan'); };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  stage.addEventListener('keydown', e => {
+    const n = e.target.closest?.('.dg-svg [role=link]'), b = n && dgLive(n); if (!b || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation(); n.blur(); follow($('.dg-svg', b)._parts.find(x => x.els.includes(n))?.go);
+  });
   stage.addEventListener('click', e => {
+    if (e.target.closest('#back')) { e.target.closest('#back').blur(); return goBack(); }
     const b = dgLive(e.target); if (!b) return;
     const act = e.target.closest('[data-dgz]')?.dataset.dgz;
     if (act) {
@@ -1815,6 +2000,7 @@ function dgInit() {
     }
     if (moved > 6 || e.target.closest('a[href]')) return;
     const svg = $('.dg-svg', b), id = e.target.closest('[data-dg]'), p = id && svg._parts?.find(x => x.els.includes(id));
+    if (p?.go != null) return follow(p.go);
     if (!p || svg._sel === p) { svg._sel = null; b.closest('.slide')._onStep ? b.closest('.slide')._onStep(G.step) : dgFocus(svg); return; }
     svg._sel = p;
     dgFocus(svg, p.edge || p.box ? [p] : [p, ...svg._parts.filter(x => x.edge && (x.a === p.id || x.b === p.id))]);
@@ -2066,18 +2252,78 @@ const TYPES = {
     return `<div class="inner">${hd(s)}<div class="body vid"><div class="vframe" data-a="zoom">${media}</div>${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${s.caption}</p>` : '<span></span>'}</div></div>`; } },
 
   /* diagrama a partir de código Mermaid (dgDraw); interactivo en el slide activo, quieto en miniaturas y PDF */
-  diagram: { render: (s, c) => {
-    const says = dgSteps(s).map((k, i) => (k.text ? `<p><b>${i + 1}</b>${rt(k.text)}</p>` : '<p hidden></p>')), n = says.filter(x => !/hidden/.test(x.slice(0, 10))).length;
-    const btn = (a, i, t) => `<button type="button" data-dgz="${a}" title="${t}" aria-label="${t}">${ic(i)}</button>`;
-    return `
+  diagram: { render: (s, c) => `
     <div class="inner">${s.title ? hd(s) : ''}
       <div class="body dgm">
-        <div class="dg" data-a="fade">${dgInner(s)}${c.static ? '' : `<div class="dg-bar">${btn('out', 'minus', 'Alejar')}${btn('in', 'plus', 'Acercar')}${btn('fit', 'arrows-in', 'Ver entero')}${btn('max', 'corners-out', 'Ampliar o reducir')}</div>`}</div>
-        ${n ? `<div class="dg-say" style="--n:${Math.min(n, 4)}">${says.join('')}</div>` : ''}
+        <div class="dg" data-a="fade">${dgInner(s)}${dgBar(c)}</div>
+        ${sayHTML(dgSteps(s))}
         ${s.caption ? `<p class="dg-cap">${rt(s.caption)}</p>` : ''}
       </div>
-    </div>`;
-  } },
+    </div>` },
+
+  'before-after': { render: (s, c) => {
+    const A = s.before || {}, B = s.after || {}, L = s.labels || {}, a = dgCode(A), b = dgCode(B);
+    const rows = s.layout ? s.layout === 'rows' : [a, b].every(x => /^(flowchart|graph)\s+(LR|RL)\b/.test(x));
+    const side = (k, code, vs, mark, now) => `<section class="ba-p ${now ? 'now' : ''}" data-a="fade"><h3>${k.title || (now ? 'Después' : 'Antes')}</h3><div class="dg">${dgInner({ title: k.title || s.title, code, vs, mark })}${dgBar(c)}</div></section>`;
+    return `<div class="inner">${hd(s)}<div class="body bab">
+      <div class="ba-g ${rows ? 'rows' : ''}">${side(A, a, b, 'ba-old')}${side(B, b, a, 'ba-new', 1)}</div>
+      <div class="ba-f"><span><i class="n"></i>${L.added || 'Nuevo'}</span><span><i></i>${L.changed || 'Cambia'}</span><span><i class="x"></i>${L.removed || 'Desaparece'}</span>${s.caption ? `<p>${rt(s.caption)}</p>` : ''}</div>
+    </div></div>`; } },
+
+  decision: { render: (s) => {
+    const L = s.labels || {}, st = { proposed: ['circle-dashed', 'Propuesta'], accepted: ['check-circle', 'Aceptada'], rejected: ['x-circle', 'Rechazada'], superseded: ['arrows-clockwise', 'Sustituida'] }[s.status];
+    const ef = { good: 'plus-circle', bad: 'minus-circle' };
+    const sec = (h, x) => (x ? `<section>${`<h4 data-a="up">${h}</h4>`}${x}</section>` : '');
+    return `<div class="inner">${hd(s)}<div class="body dcb ${(s.options || []).length > 3 || (s.consequences || []).length > 4 || strip(s.context).length > 260 ? 'dense' : ''}">
+      ${st || s.number || s.date || s.owner ? `<div class="dc-m" data-a="fade">${st ? `<b>${ic(st[0], 'fill')}${L[s.status] || st[1]}</b>` : ''}${[s.number, s.date, s.owner].filter(Boolean).map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+      <div class="dc-c">${sec(L.context || 'Contexto', s.context && `<p class="dc-t" data-a="up">${rt(s.context)}</p>`)}
+        ${sec(L.options || 'Opciones', (s.options || []).length && `<ul class="dc-o">${s.options.slice(0, 4).map(k => `<li class="${k.chosen ? 'on' : ''}" data-a="up">${ic(k.chosen ? 'check-circle' : 'circle', k.chosen ? 'fill' : '')}<div><strong>${k.title ?? ''}</strong>${rt(k.text)}</div></li>`).join('')}</ul>`)}</div>
+      <div class="dc-c"><div class="dc-d" data-a="zoom"><h4>${L.decision || 'Decisión'}</h4><p>${rt(s.decision)}</p></div>
+        ${sec(L.consequences || 'Consecuencias', (s.consequences || []).length && `<ul class="dc-e">${s.consequences.slice(0, 6).map(k => (typeof k === 'string' ? { text: k } : k)).map(k => `<li class="${ef[k.type] ? k.type : ''}" data-a="up">${ic(ef[k.type] || 'arrow-right', ef[k.type] ? 'fill' : '')}<span>${rt(k.text)}</span></li>`).join('')}</ul>`)}</div>
+    </div></div>`; } },
+
+  risks: { render: (s) => {
+    const L = s.labels || {}, lv = v => Math.max(1, Math.min(5, Math.round(+v) || 1)), it = (s.items || []).slice(0, 8).map((k, i) => ({ ...k, n: i + 1, p: lv(k.probability), m: lv(k.impact) }));
+    const rate = k => (k.p * k.m >= 15 ? 'high' : k.p * k.m >= 6 ? 'medium' : 'low'), name = { high: L.high || 'Alto', medium: L.medium || 'Medio', low: L.low || 'Bajo' };
+    const cell = (p, m) => `<div style="--p:${8 + Math.round((p * m - 1) / 24 * 78)}%">${it.filter(k => k.p === p && k.m === m).map(k => `<span class="rk-n">${k.n}</span>`).join('')}</div>`;
+    return `<div class="inner">${hd(s)}<div class="body rkb">
+      <div class="rk-m" data-a="zoom"><div class="rk-y"><span>1</span><b>${L.probability || 'Probabilidad'}</b><span>5</span></div>
+        <div class="rk-g">${[5, 4, 3, 2, 1].map(p => [1, 2, 3, 4, 5].map(m => cell(p, m)).join('')).join('')}</div>
+        <div class="rk-x"><span>1</span><b>${L.impact || 'Impacto'}</b><span>5</span></div></div>
+      <ol class="rk-l ${it.length > 6 ? 'dense' : ''}" style="--gp:${it.length > 6 ? 9 : it.length > 4 ? 20 : 30}px;--rf:${it.length > 6 ? 22 : 26}px">${it.map(k => `<li data-a="up"><span class="rk-n">${k.n}</span><h4>${k.title ?? ''}</h4><em class="${rate(k)}">${name[rate(k)]}</em>${k.mitigation || k.owner ? `<p>${rt(k.mitigation)}${k.owner ? ` <small>${k.owner}</small>` : ''}</p>` : ''}</li>`).join('')}</ol>
+    </div></div>`; } },
+
+  api: { render: (s) => {
+    const L = s.labels || {}, txt = k => (Array.isArray(k?.code) ? k.code.join('\n') : String(k?.code ?? '')).replace(/\t/g, '  ').replace(/\s+$/, '');
+    const req = txt(s.request), res = txt(s.response), n = (req ? req.split('\n').length + 2 : 0) + (res ? res.split('\n').length + 2 : 0), cf = n > 24 ? 17 : n > 19 ? 19 : 21;
+    const win = (h, x, code) => (code ? `<div class="win" data-a="up"><div class="win-bar"><span>${h}</span>${x ? `<em>${x}</em>` : ''}</div><pre style="--cf:${cf}px"><code>${code.split('\n').map(l => `<span class="ln">${hl(l) || ' '}</span>`).join('')}</code></pre></div>` : '');
+    const list = (h, x) => (x ? `<section data-a="up"><h4>${h}</h4><dl>${x}</dl></section>` : '');
+    const left = list(L.params || 'Parámetros', (s.params || []).slice(0, 6).map(k => `<div><dt>${k.name ?? ''}${k.type ? `<small>${k.type}</small>` : ''}</dt><dd>${k.required ? `<em>${L.required || 'Obligatorio'}.</em> ` : ''}${rt(k.desc)}</dd></div>`).join(''))
+      + list(L.errors || 'Errores', (s.errors || []).slice(0, 5).map(k => `<div><dt>${k.status ?? ''}</dt><dd>${rt(k.text)}</dd></div>`).join(''));
+    const right = win(L.request || 'Petición', '', req) + win(L.response || 'Respuesta', s.response?.status, res);
+    return `<div class="inner">${hd(s)}<div class="body apb ${(s.params || []).length + (s.errors || []).length > 7 || n > 19 ? 'dense' : ''}">
+      <div class="ap-u" data-a="up"><b>${s.method || 'GET'}</b>${s.path ?? ''}${s.auth ? `<span>${ic('lock-simple')}${s.auth}</span>` : ''}</div>
+      <div class="ap-g ${left && right ? '' : 'one'}">${left ? `<div class="ap-c">${left}</div>` : ''}${right ? `<div class="ap-c">${right}</div>` : ''}</div>
+    </div></div>`; } },
+
+  layers: { render: (s) => {
+    const l = (s.layers || []).slice(0, 6), n = l.length || 1, x = (s.across || []).slice(0, 3);
+    return `<div class="inner">${hd(s)}<div class="body lyb" style="--lf:${n > 4 ? 20 : 25}px;--lp:${n > 4 ? '8px 16px' : '12px 22px'}"><div class="ly-s">${l.map((k, i) => `
+      <div class="ly-r" data-a="up" style="--k:${Math.round(8 + i / Math.max(1, n - 1) * 20)}%"><div><h3>${k.title ?? ''}</h3>${k.text ? `<small>${rt(k.text)}</small>` : ''}</div>
+        <ul>${(k.items || []).slice(0, 6).map(t => (typeof t === 'string' ? { title: t } : t)).map(t => `<li class="${t.highlight ? 'on' : ''}">${t.icon ? ic(t.icon) : ''}${t.title ?? ''}</li>`).join('')}</ul></div>`).join('')}</div>
+      ${x.length ? `<div class="ly-x">${x.map(k => (typeof k === 'string' ? { title: k } : k)).map(k => `<div data-a="fade">${k.icon ? ic(k.icon) : ''}${k.title ?? ''}</div>`).join('')}</div>` : ''}
+    </div></div>`; } },
+
+  waterfall: { render: (s) => {
+    let sum = 0; const it = (s.items || []).slice(0, 10).map(k => {
+      const v = signed(k.value), from = k.total ? 0 : sum, to = k.total ? v ?? sum : sum + (v ?? 0); sum = to;
+      const show = k.value != null && typeof k.value !== 'number' ? k.value : `${(k.total ? to : v ?? 0) < 0 ? '−' : k.total ? '' : '+'}${Math.abs(k.total ? to : v ?? 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}${s.unit ? ' ' + s.unit : ''}`;
+      return { ...k, from, to, show }; });
+    const n = it.length || 1, all = it.flatMap(k => [k.from, k.to]), lo = Math.min(0, ...all), hi = Math.max(0, ...all), pc = v => ((v - lo) / (hi - lo || 1) * 100).toFixed(2) + '%';
+    return `<div class="inner">${hd(s)}<div class="body wfb"><div class="wf" style="--n:${n};--z:${pc(0)};--vf:${n > 8 ? 22 : 27}px;--lf:${n > 8 ? 19 : 22}px">${it.map((k, i) => `
+      <div class="wf-c ${k.total ? 'tot' : k.to >= k.from ? 'up' : 'dn'}" data-a="up"><div class="wf-p" style="--b:${pc(Math.min(k.from, k.to))};--h:${(Math.abs(k.to - k.from) / (hi - lo || 1) * 100).toFixed(2)}%;--e:${pc(k.to)}"><i></i><b>${k.show}</b>${i < n - 1 ? '<u></u>' : ''}</div><span>${k.label ?? ''}</span></div>`).join('')}</div>
+      ${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${rt(s.caption)}</p>` : ''}
+    </div></div>`; } },
 
   /* página HTML local (embeds/…) en un iframe aislado; en miniaturas, PDF y modo seguro se ve la portada */
   embed: { render: (s, c) => {
@@ -2186,11 +2432,11 @@ const TYPES = {
 
   code: { render: (s) => {
     const lines = String(s.code ?? '').replace(/\t/g, '  ').split('\n'), marks = new Set(s.highlight || []);
-    const cf = lines.length > 14 ? 20 : lines.length > 11 ? 23 : 26;
-    return `<div class="inner">${hd(s)}<div class="body"><div class="win" data-a="up">
+    const st = codeSteps(s), cf = st.length ? (lines.length > 14 ? 17 : lines.length > 11 ? 19 : lines.length > 8 ? 22 : 26) : lines.length > 14 ? 20 : lines.length > 11 ? 23 : 26;
+    return `<div class="inner">${hd(s)}<div class="body ${st.length ? 'cdb' : ''} ${st.length > 4 ? 'many' : ''}"><div class="win" data-a="up">
       <div class="win-bar"><i></i><i></i><i></i><span>${s.file ?? ''}</span></div>
       <pre style="--cf:${cf}px"><code>${lines.map((l, i) => `<span class="ln ${marks.has(i + 1) ? 'hl' : ''}" data-a="fade" style="--d:${700 + i * 70}"><b class="no">${i + 1}</b>${hl(l)}${i === lines.length - 1 ? '<span class="cur"></span>' : ''}</span>`).join('')}</code></pre>
-    </div>${s.caption ? `<p class="cap" data-a="up" style="--d:1200">${ic('info')} ${s.caption}</p>` : ''}</div></div>`; } },
+    </div>${sayHTML(st)}${s.caption ? `<p class="cap" data-a="up" style="--d:1200">${ic('info')} ${s.caption}</p>` : ''}</div></div>`; } },
 
   aside: { render: (s) => {
     const it = (s.items || []).slice(0, 8).map(k => typeof k === 'string' ? { text: k } : k), side = (s.side || []).slice(0, 4);
@@ -2307,7 +2553,7 @@ const TYPES = {
 
   heatmap: { render: (s) => {
     const hs = (s.headers || []).slice(0, 13), rows = (s.rows || []).slice(0, 10), show = s.showValues !== false;
-    const num = v => { const t = String(v ?? '').trim(), p = parseNum(t); return p ? (/^[-−]/.test(t) ? -p.val : p.val) : null; };
+    const num = signed;
     const all = rows.flatMap(r => (r || []).slice(1, hs.length).map(v => ({ v, n: num(v) }))).filter(x => x.n != null).sort((a, b) => a.n - b.n);
     const lim = (v, d) => (v == null || v === '' || isNaN(+v) ? d : +v), lo = lim(s.min, all[0]?.n ?? 0), hi = lim(s.max, all.at(-1)?.n ?? 1);
     const td = v => { const n = num(v); if (n == null) return `<td class="na">${show ? v || '–' : ''}</td>`;
@@ -2480,7 +2726,7 @@ function renderDeck(data, opts) {
   G.els = $$('.slide', slidesEl);
   G.anims = new Map();
   G.els.forEach((el, i) => wireSlide(el, i));
-  G.cur = -1;
+  G.cur = -1; G.trail = [];
   (document.fonts?.ready || Promise.resolve()).then(() => G.els.forEach(fitSlide));
   const fromHash = opts.slide != null ? opts.slide + 1 : hashSlide();
   go(fromHash > 0 && fromHash <= G.els.length ? fromHash - 1 : G.hid.indexOf(false), true);
@@ -2488,6 +2734,24 @@ function renderDeck(data, opts) {
   $('#dock [data-act=theme] i').className = 'ph ' + (G.forceDark ? 'ph-sun' : 'ph-moon-stars');
 }
 
+/* code.steps: [{ lines: "1-3, 5", text }] → cada clic resalta esas líneas y atenúa el resto */
+const codeSteps = s => (Array.isArray(s.steps) ? s.steps : []).map(k => ({ text: k?.text, on: new Set((Array.isArray(k?.lines) ? k.lines : String(k?.lines ?? '').split(',')).flatMap(x => { const [a, b = a] = String(x).split(/[-–]/).map(Number); return a > 0 && b >= a && b - a < 200 ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : []; })) }));
+function codeWire(el, s) {
+  const st = codeSteps(s), win = $('.win', el), ln = $$('.ln', win), says = $$('.dg-say p', el);
+  el._onStep = k => {
+    const on = st[k - 1]?.on; if (k > 0) win.classList.add('stp');
+    win.classList.toggle('foc', !!on?.size); ln.forEach((n, i) => n.classList.toggle('on', !!on?.has(i + 1)));
+    says.forEach((p, j) => p.classList.toggle('on', j === k - 1));
+  };
+  return st.map(() => []);
+}
+// Los clics de un slide, según su tipo
+function stepsOf(el, s) {
+  if (s.type === 'diagram') return dgWire(el, s);
+  if (s.type === 'code' && codeSteps(s).length && $('.win .ln', el)) return codeWire(el, s);
+  if (s.type === 'before-after') $$('.dg-svg', el).forEach(v => { v._parts = dgParts(v); });
+  return buildSteps(el, s);
+}
 function wireSlide(el, i) {
   if ($('.an-cv', el)) G.anims.set(i, new Anim(el, G.deck.slides[i], i));
   let k = 0;
@@ -2495,7 +2759,7 @@ function wireSlide(el, i) {
   $$('.count', el).forEach(initCounter);
   const cv = $('canvas.fx', el);
   if (cv) G.fx.set(i, new FX(cv));
-  el._steps = G.deck.slides[i].type === 'diagram' ? dgWire(el, G.deck.slides[i]) : buildSteps(el, G.deck.slides[i]);
+  el._steps = stepsOf(el, G.deck.slides[i]);
   const rev = $$('[data-reveal]', el); if (rev.length) el._steps.push(rev);   // a quiz answer: always one more click, after the slide's own build steps
   const sg = G.deck.slides[i]?.stagger ?? G.deck.meta?.stagger;   // the slide's own value, else the deck's (meta.stagger)
   if (sg === false) {   // everything at once on entry: the title block keeps its order, the content appears together right after it
@@ -2567,6 +2831,7 @@ function refreshSlide(i) {
 /* ============================================================
    5. CONTADORES ANIMADOS
    ============================================================ */
+const signed = v => { const t = String(v ?? '').trim(), p = parseNum(t); return p ? (/^[-−–]/.test(t) ? -p.val : p.val) : null; };   // "−12 M€" → -12
 function parseNum(str) {
   const m = String(str).match(/^(\D*?)(\d[\d.,]*)([\s\S]*)$/);
   if (!m) return null;
@@ -2952,6 +3217,8 @@ function go(n, instant = false, built = false) {
   const prev = G.cur, from = G.els[prev], to = G.els[n];
   stage.dataset.dir = n > prev ? 'next' : 'prev';
   G.cur = n; G.step = 0;
+  if (G.trail.at(-1)?.from === n) G.trail.pop();
+  paintBack();
   setStep(n, built ? Infinity : 0);
   if (from) {
     from.classList.remove('is-active', 'enter'); from.classList.add('is-leaving');
@@ -2981,8 +3248,8 @@ function go(n, instant = false, built = false) {
 // → reveals the next build step of the slide before moving on; ← hides the last one, and lands on the previous slide fully built
 // Neighbouring slide that is not hidden (the current one when there is none)
 const beside = d => { let k = G.cur + d; while (G.hid[k]) k += d; return k in G.els ? k : G.cur; };
-const next = () => { const st = G.els[G.cur]?._steps; if (st && G.step < st.length && !editing()) setStep(G.cur, G.step + 1); else go(beside(1)); };
-const prev = () => { if (G.step > 0 && !editing()) setStep(G.cur, G.step - 1); else go(beside(-1), false, true); };
+const next = () => { const st = G.els[G.cur]?._steps; if (st && G.step < st.length && !editing()) setStep(G.cur, G.step + 1); else if (G.hid[G.cur] && atDetail()) goBack(); else go(beside(1)); };
+const prev = () => { if (G.step > 0 && !editing()) setStep(G.cur, G.step - 1); else if (G.hid[G.cur] && atDetail()) goBack(); else go(beside(-1), false, true); };
 
 function resetCharts(animate = false) {
   G.charts.forEach((_, i) => killCharts(i));
@@ -3100,6 +3367,7 @@ addEventListener('keydown', e => {
     case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': if (!ov) { e.preventDefault(); prev(); } break;
     case 'Home': if (!ov) go(G.hid.indexOf(false)); break;
     case 'End': if (!ov) go(G.hid.lastIndexOf(false)); break;
+    case 'b': case 'B': if (!ov) goBack(); break;
     case 'e': case 'E': if (!G.exported) openEditor(); break;
     case 'g': case 'G': case 'o': case 'O': ov ? closeOverview() : openOverview(); break;
     case 'f': case 'F': toggleFS(); break;
@@ -3401,13 +3669,15 @@ async function auditDeck({ animations = true, wait = 1600 } = {}) {
       if (mb > safe.bottom) add(i, 'warning', `Content reaches y=${Math.round(mb)}px (safe area ends at ~${safe.bottom}px)`);
       if (mr > safe.right) add(i, 'warning', `Content reaches x=${Math.round(mr)}px (safe area ends at ~${safe.right}px)`);
     }
-    const de = $('.dg-err pre', el), sv = $('.dg-svg', el);
+    $$('.dg', el).forEach(box => {
+    const de = $('.dg-err pre', box), sv = $('.dg-svg', box);
     if (de) add(i, 'error', 'Diagram not drawn: ' + de.textContent);
     if (sv) {
-      const bx = $('.dg-in', el), fs = $$('text', sv).map(t => parseFloat(getComputedStyle(t).fontSize) || 16).sort((a, b) => a - b), px = (fs[fs.length >> 1] || 16) * Math.min(2.2, bx.offsetWidth / sv.dataset.w, bx.offsetHeight / sv.dataset.h);
+      const bx = $('.dg-in', box), fs = $$('text', sv).map(t => parseFloat(getComputedStyle(t).fontSize) || 16).sort((a, b) => a - b), px = (fs[fs.length >> 1] || 16) * Math.min(2.2, bx.offsetWidth / sv.dataset.w, bx.offsetHeight / sv.dataset.h);
       if (px < 14) add(i, 'warning', `Diagram text is about ${Math.round(px)}px high: split the diagram or change its direction (LR/TB)`);
-      if (el._dgMissing?.length) add(i, 'warning', `steps refer to ${el._dgMissing.join(', ')}, which is not in the diagram`);
     }
+    });
+    if (el._dgMissing?.length) add(i, 'warning', `steps or links refer to ${el._dgMissing.join(', ')}, which is not in the diagram`);
     const b = G.deck.slides[i]?.build;
     if (Array.isArray(b) && G.deck.slides[i].type !== 'diagram') { const n = buildables(el).length, bad = b.flat().filter(k => !(Number.isInteger(k) && k >= 0 && k < n)); if (bad.length) add(i, 'warning', `build refers to element(s) ${bad.join(', ')}, but this slide has ${n} buildable elements (0–${n - 1}) in this style`); }
     $$('img[data-failed]', el).forEach(im => add(i, 'warning', 'An image failed to load and a placeholder is shown: ' + im.dataset.failed));   // set by FB()

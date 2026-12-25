@@ -791,6 +791,40 @@
       "caption": "Más color, más consultas."
     },
     {
+      "type": "waterfall",
+      "kicker": "waterfall",
+      "title": "Del coste actual al previsto",
+      "subtitle": "Miles de euros al año. Datos de ejemplo.",
+      "unit": "k€",
+      "items": [
+        {
+          "label": "Coste actual",
+          "value": 420,
+          "total": true
+        },
+        {
+          "label": "Servidores propios",
+          "value": -160
+        },
+        {
+          "label": "Licencias",
+          "value": -70
+        },
+        {
+          "label": "Nube",
+          "value": 95
+        },
+        {
+          "label": "Formación",
+          "value": 25
+        },
+        {
+          "label": "Coste previsto",
+          "total": true
+        }
+      ]
+    },
+    {
       "type": "funnel",
       "kicker": "funnel",
       "title": "Embudo de Captación Digital",
@@ -1236,6 +1270,237 @@
       ]
     },
     {
+      "type": "before-after",
+      "kicker": "before-after",
+      "title": "De un bloque a servicios",
+      "before": {
+        "title": "Hoy",
+        "code": [
+          "flowchart LR",
+          "  user((Cliente)) --> app[Aplicación única]",
+          "  app --> db[(Base de datos)]",
+          "  app --> mail[Correo]"
+        ]
+      },
+      "after": {
+        "title": "Objetivo",
+        "code": [
+          "flowchart LR",
+          "  user((Cliente)) --> gw[API Gateway]",
+          "  gw --> ped[Pedidos]",
+          "  ped --> db[(Base de datos)]",
+          "  ped --> bus{{Cola}}",
+          "  bus --> mail[Correo y avisos]"
+        ]
+      },
+      "caption": "Los cambios se marcan solos."
+    },
+    {
+      "type": "layers",
+      "kicker": "layers",
+      "title": "La plataforma por capas",
+      "layers": [
+        {
+          "title": "Canales",
+          "text": "Por donde entra el cliente",
+          "items": [
+            {
+              "title": "Web",
+              "icon": "ph-browser"
+            },
+            {
+              "title": "App móvil",
+              "icon": "ph-device-mobile"
+            },
+            {
+              "title": "Tiendas",
+              "icon": "ph-storefront"
+            }
+          ]
+        },
+        {
+          "title": "Entrada",
+          "items": [
+            "API Gateway",
+            "Identidad"
+          ]
+        },
+        {
+          "title": "Servicios",
+          "text": "Un equipo por servicio",
+          "items": [
+            "Catálogo",
+            {
+              "title": "Pedidos",
+              "highlight": true
+            },
+            "Pagos",
+            "Envíos"
+          ]
+        },
+        {
+          "title": "Datos",
+          "items": [
+            "PostgreSQL",
+            "Redis",
+            "Cola de eventos"
+          ]
+        }
+      ],
+      "across": [
+        {
+          "title": "Seguridad",
+          "icon": "ph-shield-check"
+        },
+        {
+          "title": "Observabilidad",
+          "icon": "ph-pulse"
+        }
+      ]
+    },
+    {
+      "type": "decision",
+      "kicker": "decision",
+      "title": "Cómo se avisan los servicios entre sí",
+      "number": "ADR-007",
+      "status": "accepted",
+      "date": "Octubre de 2026",
+      "owner": "Equipo de plataforma",
+      "context": "Pedidos llama hoy a Envíos y a Avisos de forma directa. Si uno de los dos falla, la compra se queda a medias.",
+      "options": [
+        {
+          "title": "Llamadas directas con reintentos",
+          "text": "Poco cambio, pero Pedidos sigue esperando a los demás."
+        },
+        {
+          "title": "Eventos en una cola",
+          "text": "Pedidos publica y termina; cada servicio lee cuando puede.",
+          "chosen": true
+        },
+        {
+          "title": "Proceso nocturno",
+          "text": "Sencillo, aunque el cliente se entera al día siguiente."
+        }
+      ],
+      "decision": "Pedidos publica un evento por cada compra y los demás servicios reaccionan a él.",
+      "consequences": [
+        {
+          "text": "Un fallo en Envíos ya no detiene la compra.",
+          "type": "good"
+        },
+        {
+          "text": "Añadir un servicio nuevo no obliga a tocar Pedidos.",
+          "type": "good"
+        },
+        {
+          "text": "Hay que operar y vigilar la cola.",
+          "type": "bad"
+        },
+        {
+          "text": "Los datos tardan unos segundos en cuadrar.",
+          "type": "bad"
+        }
+      ]
+    },
+    {
+      "type": "risks",
+      "kicker": "risks",
+      "title": "Riesgos de la migración",
+      "subtitle": "Escala de 1 a 5. Valores de ejemplo.",
+      "items": [
+        {
+          "title": "Pérdida de datos al copiar",
+          "probability": 2,
+          "impact": 5,
+          "mitigation": "Copia en paralelo y comparación diaria.",
+          "owner": "Datos"
+        },
+        {
+          "title": "La cola se satura en campaña",
+          "probability": 4,
+          "impact": 4,
+          "mitigation": "Prueba de carga antes de cada campaña.",
+          "owner": "Plataforma"
+        },
+        {
+          "title": "Falta de experiencia con eventos",
+          "probability": 4,
+          "impact": 3,
+          "mitigation": "Formación y primer servicio acompañado.",
+          "owner": "Arquitectura"
+        },
+        {
+          "title": "Sobrecoste en la nube",
+          "probability": 3,
+          "impact": 2,
+          "mitigation": "Alertas de gasto por servicio.",
+          "owner": "Finanzas"
+        },
+        {
+          "title": "Retraso de un proveedor",
+          "probability": 2,
+          "impact": 2,
+          "mitigation": "Alternativa ya evaluada.",
+          "owner": "Compras"
+        }
+      ]
+    },
+    {
+      "type": "api",
+      "kicker": "api",
+      "title": "Crear un pedido",
+      "method": "POST",
+      "path": "/v1/pedidos",
+      "auth": "OAuth 2.0",
+      "params": [
+        {
+          "name": "cliente_id",
+          "type": "string",
+          "required": true,
+          "desc": "Quién compra."
+        },
+        {
+          "name": "lineas",
+          "type": "array",
+          "required": true,
+          "desc": "Productos y cantidades."
+        },
+        {
+          "name": "cupon",
+          "type": "string",
+          "desc": "Código de descuento."
+        }
+      ],
+      "request": {
+        "code": [
+          "{",
+          "  \"cliente_id\": \"C-81\",",
+          "  \"lineas\": [{ \"sku\": \"A1\", \"uds\": 2 }]",
+          "}"
+        ]
+      },
+      "response": {
+        "status": "201 Created",
+        "code": [
+          "{",
+          "  \"id\": \"P-1042\",",
+          "  \"estado\": \"creado\",",
+          "  \"total\": 39.80",
+          "}"
+        ]
+      },
+      "errors": [
+        {
+          "status": "400",
+          "text": "Falta un campo o la cantidad es cero."
+        },
+        {
+          "status": "409",
+          "text": "No queda existencia de algún producto."
+        }
+      ]
+    },
+    {
       "type": "org",
       "kicker": "org",
       "title": "Organización del programa",
@@ -1473,12 +1738,26 @@
       "kicker": "code",
       "title": "Scoring de riesgo en tiempo real",
       "file": "risk_scoring.py",
-      "highlight": [
-        5,
-        6
-      ],
       "code": "# Evalúa una solicitud con el modelo de riesgo\nfrom risk import Model\n\nmodel = Model.load(\"credit-v4\")\nscore = model.predict(applicant)\nif score > 0.82:\n    return approve(applicant, limit=12000)\n\n# Derivar a revisión manual\nreturn review(applicant)",
-      "caption": "Código de ejemplo."
+      "subtitle": "Cada clic resalta unas líneas y las explica. Código de ejemplo.",
+      "steps": [
+        {
+          "lines": "4",
+          "text": "Se carga una versión fija del modelo."
+        },
+        {
+          "lines": "5",
+          "text": "El modelo devuelve una puntuación entre 0 y 1."
+        },
+        {
+          "lines": "6-7",
+          "text": "Por encima de 0,82 se aprueba sin intervención."
+        },
+        {
+          "lines": "9-10",
+          "text": "El resto lo decide una persona."
+        }
+      ]
     },
     {
       "type": "animation",

@@ -48,6 +48,14 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Long text to be read, not presented (handout, report, notes) | `article` (split into parts when long) |
 | An idea and its parts, brainstorming result | `mindmap` |
 | Software or cloud architecture, sequence of calls, data model, states, C4 | `diagram` (Mermaid code) |
+| Today vs target architecture, what a change adds and removes | `before-after` (two Mermaid diagrams) |
+| A system with levels of detail (C4) | `diagram` with `links` to the detail slides |
+| A decision and its reasons (ADR) | `decision` |
+| Risks by probability and impact | `risks` |
+| An API endpoint | `api` |
+| A platform by layers | `layers` |
+| Explaining code part by part | `code` with `steps` |
+| How one figure becomes another (costs, budget) | `waterfall` |
 | Several options against several criteria | `comparison` |
 | Priorities without exact dates (now / next / later) | `roadmap` |
 | Intensity across two dimensions (day × hour, team × skill) | `heatmap` |
@@ -88,4 +96,4 @@ Return the path of the new deck, how to open it, and a 3–5 line summary. Do no
 
 ## Examples to imitate
 
-`data/catalogo-tipos.json` has one example of every slide type: check it before using a type for the first time. `data/demo-lectura.json` is a deck to be read. `data/demo-diagramas.json` has one diagram of each architecture kind. `data/sistema-solar.json` (science, 4 animations), `data/segunda-guerra-mundial.json` (history), `data/llm-wiki-karpathy.json` (tech talk, 2 animations), `data/historia-ia-generativa.json` (explainer), `data/revolucion-francesa.json`. Template for animation decks: `data/plantilla-animacion.json`.
+`data/catalogo-tipos.json` has one example of every slide type: check it before using a type for the first time. `data/demo-lectura.json` is a deck to be read. `data/demo-diagramas.json` has one diagram of each architecture kind, linked to their details. `data/sistema-solar.json` (science, 4 animations), `data/segunda-guerra-mundial.json` (history), `data/llm-wiki-karpathy.json` (tech talk, 2 animations), `data/historia-ia-generativa.json` (explainer), `data/revolucion-francesa.json`. Template for animation decks: `data/plantilla-animacion.json`.

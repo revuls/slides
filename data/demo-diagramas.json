@@ -14,7 +14,7 @@
     {
       "type": "diagram",
       "title": "Una tienda en la nube",
-      "subtitle": "Pulsa un elemento para ver sus conexiones. Rueda para acercar, arrastra para mover.",
+      "subtitle": "Los elementos con flecha llevan a su detalle; el botón «Volver» o la tecla B te traen de vuelta.",
       "code": [
         "flowchart LR",
         "  user((Cliente)) -->|HTTPS| gw[API Gateway]",
@@ -29,7 +29,39 @@
         "  end",
         "  ped -->|cobro| pago[Pasarela de pago]"
       ],
-      "notes": "Ejemplo inventado. Botones abajo a la derecha: alejar, acercar, ver entero y ampliar."
+      "notes": "Ejemplo inventado. Pulsa el resto de elementos para ver sus conexiones; rueda para acercar, arrastra para mover. El detalle de Envíos está en un slide oculto: solo se llega desde aquí.",
+      "links": [
+        {
+          "node": "ped",
+          "to": "camino-pedido"
+        },
+        {
+          "node": "auth",
+          "to": "inicio-sesion"
+        },
+        {
+          "node": "pg",
+          "to": "modelo-datos"
+        },
+        {
+          "node": "env",
+          "to": "envios"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": "envios",
+      "hidden": true,
+      "title": "Envíos por dentro",
+      "subtitle": "Slide oculto: solo se llega pulsando «Envíos» en el diagrama anterior.",
+      "code": [
+        "flowchart LR",
+        "  bus{{Kafka}} -.->|evento| lec[Lector]",
+        "  lec --> reg[Reglas de reparto]",
+        "  reg --> bd[(Entregas)]",
+        "  reg --> tr[Transportista]"
+      ]
     },
     {
       "type": "diagram",
@@ -65,7 +97,8 @@
           "show": "ped>bus",
           "text": "Este es el punto que los desacopla."
         }
-      ]
+      ],
+      "id": "camino-pedido"
     },
     {
       "type": "diagram",
@@ -85,7 +118,8 @@
         "  I-->>W: Token",
         "  W->>A: Petición con el token",
         "  A-->>W: Datos"
-      ]
+      ],
+      "id": "inicio-sesion"
     },
     {
       "type": "diagram",
@@ -148,7 +182,8 @@
         "    int id PK",
         "    string nombre",
         "  }"
-      ]
+      ],
+      "id": "modelo-datos"
     },
     {
       "type": "diagram",
@@ -197,6 +232,32 @@
         "  Pago <|-- Transferencia",
         "  Pedido \"1\" --> \"1\" Pago"
       ]
+    },
+    {
+      "type": "before-after",
+      "title": "Qué cambia con la cola",
+      "before": {
+        "title": "Hoy",
+        "code": [
+          "flowchart LR",
+          "  gw[API Gateway] --> ped[Pedidos]",
+          "  ped --> pg[(PostgreSQL)]",
+          "  ped --> env[Envíos]",
+          "  ped --> mail[Avisos]"
+        ]
+      },
+      "after": {
+        "title": "Objetivo",
+        "code": [
+          "flowchart LR",
+          "  gw[API Gateway] --> ped[Pedidos]",
+          "  ped --> pg[(PostgreSQL)]",
+          "  ped -.-> bus{{Kafka}}",
+          "  bus -.-> env[Envíos]",
+          "  bus -.-> mail[Avisos]"
+        ]
+      },
+      "caption": "Mismo identificador, mismo elemento: así se marca solo lo que cambia."
     },
     {
       "type": "closing",

@@ -4,7 +4,7 @@ Instructions for AI coding agents (Codex, GitHub Copilot, Claude Code and others
 
 ## What this repository is
 
-A **JSON-driven web presentation engine**. `index.html` (single file, vanilla HTML/CSS/JS, no build step) renders a deck from a JSON file: 55 slide types, layout **styles** (`styles/*.js`), 7 color themes, animated counters/charts, a vector overview, speaker notes, PDF export, and full-screen **JavaScript canvas animations**. Decks live in `data/`, animations in `animations/`.
+A **JSON-driven web presentation engine**. `index.html` (single file, vanilla HTML/CSS/JS, no build step) renders a deck from a JSON file: 61 slide types, layout **styles** (`styles/*.js`), 7 color themes, animated counters/charts, a vector overview, speaker notes, PDF export, and full-screen **JavaScript canvas animations**. Decks live in `data/`, animations in `animations/`.
 
 ## Commands
 
@@ -69,7 +69,7 @@ Node ≥ 18, no dependencies. In a browser console: `await Slides.audit()` → `
 - **Animation slides execute JavaScript** from the deck: no network, `eval`, storage or DOM access outside `api.root`. Trust is decided by origin: only `?src=` from the page's own origin (and `Slides.load()`) is trusted; uploaded/pasted/`#d=`/cross-origin decks run in safe mode (sanitized text, `code` animations off, `src` only `animations/*.js`). Prefer `src` files over inline `code` in decks meant to be shared. `embed` slides load only local `embeds/*.html` (`SAFE_EMBED`) in an iframe sandboxed **without** `allow-same-origin`, and are disabled in safe mode: do not add `allow-same-origin` or accept URLs without a security review. Do not weaken `sanitizeDeck()`/`SAFE_SRC` without a security review.
 - **Style vs theme**: a new look goes in `styles/<id>.js` (see `create-style`), never in `index.html`. Replace built-in slide types rather than adding style-only ones, so decks keep working in every style. Decks choose a style by id only: do not let deck data load a style from a URL.
 - **Colors** come from theme tokens (`var(--brand)`…) in CSS and `api.colors` in animations; never hard-code a palette.
-- **No new dependencies** (the engine uses Chart.js, Phosphor Icons and Google Fonts from CDNs, and Mermaid, approved by the owner, only in decks with a `diagram` slide: pinned version with an `integrity` hash). A 3D library was evaluated and removed: do not re-add it without a clear need.
+- **No new dependencies** (the engine uses Chart.js, Phosphor Icons and Google Fonts from CDNs, and Mermaid, approved by the owner, only in decks with a `diagram` or `before-after` slide: pinned version with an `integrity` hash). A 3D library was evaluated and removed: do not re-add it without a clear need.
 - **Editor saves**: `scripts/serve.mjs` writes only `data/*.json` decks (saving an existing one, or creating one that never overwrites a file) and images under `assets/<deck>/`, only for requests from this machine (loopback peer, loopback `Host`, same `Origin`). Do not widen this, and do not let an untrusted deck reach it: `sanitizeDeck()` output must never be saved.
 - **Generated files**: edit `.agents/skills/**`, `.agents/agents/*.md` or `scripts/prompt-header.en.md`, then run `npm run sync`. CI fails if they drift.
 - **Git**: do not commit, push or open pull requests unless asked. Never commit secrets.

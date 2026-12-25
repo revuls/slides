@@ -48,7 +48,11 @@ UI.exportHTML = function (opts) {
 
     /* deck: what is on screen, without what the audience should not get */
     const deck = viewedDeck();
-    if (!hidden && !G.hid.every(h => !h)) deck.slides = deck.slides.filter((s, i) => !G.hid[i]);
+    if (!hidden && !G.hid.every(h => !h)) {   // hidden slides stay out, except the ones a diagram links to
+      const keep = new Set(deck.slides.filter((s, i) => !G.hid[i]));
+      for (const s of keep) (Array.isArray(s.links) ? s.links : []).forEach(k => { const t = deck.slides.find(x => x.id != null && String(x.id) === String(k?.to)); if (t) keep.add(t); });
+      deck.slides = deck.slides.filter(s => keep.has(s));
+    }
     if (!notes) deck.slides.forEach(s => delete s.notes);
     const IMG_KEY = /^(image|poster|before|after|logo)$/, isFile = u => /\.(png|jpe?g|gif|webp|avif|svg|mp4|webm)(?:[?#].*)?$/i.test(u);
     async function media(v, key, type) {
@@ -68,7 +72,7 @@ UI.exportHTML = function (opts) {
       const code = await text(src);
       if (/registerAnimation\s*\(/.test(code)) await addFile(src); else scripts.push(`<script data-file="${src}">registerAnimation(function (api) {${safeJS(code)}\n});</script>`);
     }
-    if (deck.slides.some(s => s.type === 'diagram')) {
+    if (deck.slides.some(s => s.type === 'diagram' || s.type === 'before-after')) {
       try { scripts.push(`<script>${safeJS(await text(MERMAID.src))}</script>`, '<script>mermaid.initialize({ startOnLoad: false })</script>'); } catch (e) { missing.add('Los diagramas'); }
     }
     if (deck.meta.style) await addFile(`styles/${deck.meta.style}.js`);

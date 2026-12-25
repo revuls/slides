@@ -13,7 +13,7 @@ REGLAS ESTRICTAS PARA EL JSON:
 8. Para memorias, proyectos técnicos o defensas académicas usa "aside" (contenido + columna de datos clave), "figure" (planos, esquemas y capturas completos) y "scorecard" (objetivos frente a resultados con su evidencia).
 9. Aparición de los elementos: por defecto pon "stagger": false en "meta", para que el contenido de cada slide aparezca todo a la vez. Si se pide otra cosa, cámbialo: quítalo (o pon "stagger": true en un slide) para que los elementos entren uno tras otro, y usa "build" para mostrarlos clic a clic (true = uno por clic, un número = esa cantidad a la vez en cada clic, o grupos de índices como [0, [1, 2], 3]) solo en los slides indicados o donde importe el orden de las ideas.
 10. No inventes datos, citas, fechas, fuentes, autores ni logos de terceros. Si el contenido no trae cifras, usa texto cualitativo o marca las estimaciones con "≈" o rangos.
-11. Elige el tipo más preciso: "mindmap" para una idea y sus partes, "comparison" para varias opciones frente a varios criterios, "roadmap" para prioridades sin fechas exactas ("timeline" o "gantt" si las hay), "heatmap" para la intensidad en dos dimensiones "wordcloud" para términos repetidos y "diagram" (código Mermaid) para arquitectura de software o nube, secuencias de llamadas, modelos de datos y estados: si te doy código Mermaid, consérvalo. En material didáctico añade "quiz" y "formula"; en documentos, "glossary" y "references" (solo fuentes reales que te haya dado o de las que estés seguro).
+11. Elige el tipo más preciso: "mindmap" para una idea y sus partes, "comparison" para varias opciones frente a varios criterios, "roadmap" para prioridades sin fechas exactas ("timeline" o "gantt" si las hay), "heatmap" para la intensidad en dos dimensiones, "wordcloud" para términos repetidos y "diagram" (código Mermaid) para arquitectura de software o nube, secuencias de llamadas, modelos de datos y estados: si te doy código Mermaid, consérvalo. En arquitectura usa además "before-after" (hoy y objetivo), "layers", "decision", "risks" y "api"; "waterfall" explica cómo cambia una cifra. En material didáctico añade "quiz" y "formula"; en documentos, "glossary" y "references" (solo fuentes reales que te haya dado o de las que estés seguro).
 
 ESQUEMA DEL JSON:
 
@@ -41,9 +41,10 @@ CAMPOS OPCIONALES VÁLIDOS EN CUALQUIER SLIDE:
 - "stagger": true | false (gana a meta.stagger en ese slide)
 - "build": true | número | grupos de índices (mostrar clic a clic; ver la regla 9)
 - "chrome": false (oculta logo, pie y número de página)
+- "id": "nombre-unico" (opcional; destino de los "links" de un diagrama)
 - "hidden": true (el slide se conserva pero no se presenta ni se exporta)
 
-ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "labels" en checklist y scorecard, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
+ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "labels" en checklist, scorecard, before-after, decision, risks y api, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
 
 TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
@@ -121,6 +122,7 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
 22. CÓDIGO (máx 14 líneas; "highlight" = números de línea a resaltar, 1-based; usa \n para saltos de línea):
 {"type": "code", "title": "...", "subtitle": "...", "file": "nombre.py", "code": "línea 1\nlínea 2", "highlight": [2], "caption": "Nota opcional"}
+(para explicarlo por partes, en lugar de "highlight": "steps": [ {"lines": "1-3, 5", "text": "Qué hacen estas líneas"} ], un clic por paso, máx 8)
 
 23. CIERRE (oscuro, con contactos y llamada a la acción):
 {"type": "closing", "title": "Gracias", "subtitle": "...", "contacts": [ {"icon": "ph-envelope-simple", "text": "..."} ], "cta": "Texto del botón (opcional)"}
@@ -245,10 +247,29 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 {"type": "diagram", "title": "...", "subtitle": "...", "code": ["flowchart LR", "  user((Usuario)) -->|HTTPS| gw[API Gateway]", "  gw --> svc[Pedidos]", "  svc --> db[(PostgreSQL)]"],
  "steps": [ {"show": "user, gw", "text": "Qué hace esta parte"}, {"show": "svc, db", "text": "..."} ], "stepMode": "reveal" | "focus", "caption": "Fuente o nota (opcional)"}
 ("code" es Mermaid: flowchart, sequenceDiagram, C4Container, architecture-beta, classDiagram, erDiagram, stateDiagram-v2... Escapa las comillas dobles de las etiquetas con \". Mejor en horizontal (LR), con etiquetas cortas y unos 12 elementos como máximo. Sin PlantUML ni colores propios. "steps" es opcional, un clic por paso: "show" son identificadores del código separados por comas, y "a>b" una conexión; con "focus" todo está a la vista y cada paso resalta lo suyo. Sin "steps", "build": true lo muestra elemento a elemento)
+("links" es opcional: [ {"node": "svc", "to": "detalle-pedidos"} ] convierte un elemento en la puerta al slide cuyo "id" es "to"; al presentar, el botón Volver o la tecla B regresan. Con "hidden": true en el detalle, solo se llega desde el diagrama)
+
+55. ANTES Y DESPUÉS DE UNA ARQUITECTURA (dos diagramas Mermaid; el motor marca lo nuevo, lo que cambia y lo que desaparece; usa el MISMO identificador para el mismo elemento en los dos códigos; máx unos 8 elementos por lado):
+{"type": "before-after", "title": "...", "subtitle": "...", "before": {"title": "Hoy", "code": ["flowchart LR", "  web[Web] --> app[Monolito]"]}, "after": {"title": "Objetivo", "code": ["flowchart LR", "  web[Web] --> gw[Gateway]", "  gw --> ped[Pedidos]"]}, "layout": "columns" | "rows", "caption": "Nota (opcional)", "labels": {"added": "Nuevo", "changed": "Cambia", "removed": "Desaparece"}}
+
+56. DECISIÓN DE ARQUITECTURA (ADR; máx 4 opciones y 6 consecuencias; no inventes número, fecha ni responsable):
+{"type": "decision", "title": "...", "subtitle": "...", "number": "ADR-007", "status": "proposed" | "accepted" | "rejected" | "superseded", "date": "...", "owner": "...", "context": "Por qué hay que decidir", "options": [ {"title": "...", "text": "..."}, {"title": "...", "text": "...", "chosen": true} ], "decision": "Lo decidido, en una frase", "consequences": [ {"text": "...", "type": "good" | "bad" | "neutral"} ], "labels": {"context": "Contexto"}}
+
+57. MATRIZ DE RIESGOS (máx 8; probabilidad e impacto, enteros de 1 a 5; si las notas son estimaciones, dilo en el subtítulo):
+{"type": "risks", "title": "...", "subtitle": "...", "items": [ {"title": "...", "probability": 4, "impact": 5, "mitigation": "Qué se hace para evitarlo", "owner": "Responsable (opcional)"} ], "labels": {"high": "Alto", "medium": "Medio", "low": "Bajo"}}
+
+58. ENDPOINT DE UNA API (máx 6 parámetros, 5 errores y unas 16 líneas de código en total; nunca claves ni datos reales):
+{"type": "api", "title": "...", "subtitle": "...", "method": "POST", "path": "/v1/pedidos", "auth": "OAuth 2.0", "params": [ {"name": "cliente_id", "type": "string", "required": true, "desc": "..."} ], "request": {"code": ["{", "  \"cliente_id\": \"C-81\"", "}"]}, "response": {"status": "201 Created", "code": ["{ \"id\": \"P-1\" }"]}, "errors": [ {"status": "400", "text": "Cuándo ocurre"} ], "labels": {"params": "Parámetros"}}
+
+59. CAPAS DE UNA PLATAFORMA (2 a 6 capas de arriba abajo, máx 6 piezas en cada una; "across" = hasta 3 columnas que afectan a todas):
+{"type": "layers", "title": "...", "subtitle": "...", "layers": [ {"title": "Canales", "text": "Detalle (opcional)", "items": ["Web", {"title": "App", "icon": "ph-device-mobile", "highlight": true}]} ], "across": ["Seguridad", {"title": "Observabilidad", "icon": "ph-pulse"}]}
+
+60. CASCADA (cómo se pasa de una cifra a otra; 3 a 10 barras; "value" es un número sin unidad, negativo si resta; un total sin "value" se calcula solo):
+{"type": "waterfall", "title": "...", "subtitle": "...", "unit": "k€", "items": [ {"label": "Hoy", "value": 420, "total": true}, {"label": "Licencias", "value": -70}, {"label": "Nube", "value": 95}, {"label": "Previsto", "total": true} ], "caption": "Fuente (opcional)"}
 
 --- ANIMACIÓN JAVASCRIPT A PANTALLA COMPLETA ---
 
-55. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
+61. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
 {"type": "animation", "kicker": "Etiqueta (opcional)", "title": "Título (opcional)", "caption": "Frase didáctica que explica lo que se ve (opcional)",
  "params": {"speed": 1}, "overlay": true, "chrome": true, "theme": "dark",
  "code": ["línea 1 de JavaScript", "línea 2", "..."]}
