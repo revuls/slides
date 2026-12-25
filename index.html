@@ -729,6 +729,21 @@ strong{color:var(--fg);font-weight:700}
 #back[hidden]{display:none}#back:hover{background:var(--brand-d)}#back:focus-visible{outline:4px solid var(--brand);outline-offset:3px}
 body.editing #back,body.preview #back,body.ov #back{display:none}
 
+/* puntero y lápiz (Ink): los trazos viven en su slide, así siguen sus colores y sus transiciones; no se guardan */
+.ink{position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;overflow:visible}
+.ink path{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.ink .k-f{stroke:var(--fg)}.ink .k-m{stroke-width:38;opacity:.35}
+#laser{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;z-index:60;pointer-events:none;background:var(--brand);box-shadow:0 0 0 3px #fff,0 0 26px 9px rgba(var(--brand-rgb),.55)}
+#laser[hidden],#inkbar[hidden]{display:none}
+body.laser #stage,body.laser #stage *{cursor:none}
+body.pen #stage{cursor:crosshair}body.pen #slides,body.pen #slides *{pointer-events:none!important}
+body:is(.laser,.pen) #stage{touch-action:none}
+#inkbar{position:fixed;left:max(10px,env(safe-area-inset-left));top:50%;translate:0 -50%;z-index:98;display:grid;gap:4px;padding:7px;border-radius:18px;background:rgba(var(--ink-rgb),.86);border:1px solid rgba(255,255,255,.16)}
+#inkbar button{width:42px;height:42px;border:0;border-radius:12px;background:transparent;color:#fff;display:grid;place-items:center;font-size:21px}
+#inkbar button:hover{background:rgba(255,255,255,.14)}#inkbar button[aria-pressed=true]{background:rgba(255,255,255,.24)}#inkbar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#inkbar b{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px #fff}#inkbar .c-m b{width:26px;height:13px;border-radius:4px}
+@media (max-height:380px){#inkbar button{width:36px;height:36px}}
+body:is(.editing,.preview,.home,.ov) :is(#inkbar,#laser){display:none}
+
 /* before-after — dos diagramas; lo que cambia se marca solo comparando el código de ambos */
 .t-before-after .inner{padding-bottom:104px}.t-before-after .hd{margin-bottom:26px}
 .bab{grid-template-rows:minmax(0,1fr) auto;gap:18px}
@@ -825,6 +840,80 @@ body.editing #back,body.preview #back,body.ov #back{display:none}
 .wf-p u{position:absolute;left:88%;width:24%;bottom:var(--e);height:2px;background:var(--muted);opacity:.6}
 .wf-c>span{padding:14px 8px 0;text-align:center;font-size:var(--lf);line-height:1.25;color:var(--text);overflow-wrap:break-word}.wf-c.tot>span{font-weight:700;color:var(--fg)}
 .wfb .cap{margin:0}
+
+/* tech-radar — tecnologías por anillos */
+.trb{--tr:var(--accent);grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:64px;align-items:center}.orange .trb{--tr:var(--ink)}
+.tr-r{height:100%;max-height:680px;min-height:0;display:grid}.tr-r svg{width:100%;height:100%;min-height:0;overflow:visible}
+.tr-r .rg{fill:color-mix(in srgb,var(--tr) var(--k),var(--bg));stroke:var(--bg);stroke-width:3}.tr-r line{stroke:var(--bg);stroke-width:5}
+.tr-r text{font-family:var(--font-body);text-anchor:middle;fill:var(--fg)}.tr-r .qn{font-size:31px;font-weight:700;fill:var(--muted)}
+.tr-r .dt circle{fill:var(--fg);stroke:var(--bg);stroke-width:4}.tr-r .dt text{font-size:23px;font-weight:800;fill:var(--bg)}
+.tr-l{display:grid;grid-template-columns:1fr 1fr;gap:var(--gp) 44px;align-content:center}
+.tr-l h4{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line);font-size:24px;font-weight:700;color:var(--fg)}
+.tr-l ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--ig)}
+.tr-l li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 12px;align-items:start;font-size:var(--tf);line-height:1.3;font-weight:600;color:var(--fg)}
+.tr-l li>b{width:34px;height:34px;margin-top:-1px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-size:18px;font-weight:800}
+.tr-l em{margin-left:10px;font-style:normal;font-size:17px;font-weight:700;color:var(--accent);white-space:nowrap}.tr-l small{grid-column:2;font-size:18px;font-weight:400;line-height:1.35;color:var(--text)}
+
+/* slo — objetivos de servicio y margen de error */
+.sob{align-content:center;gap:var(--gp)}
+.so-r{display:grid;grid-template-columns:minmax(0,1.5fr) 210px 210px minmax(0,1.35fr) 190px;gap:0 36px;align-items:center;padding:var(--pd) 30px;border-radius:18px;background:var(--card);border:1px solid var(--card-bd)}
+.so-h{padding-top:0;padding-bottom:0;background:none;border-color:transparent;font-size:20px;font-weight:700;color:var(--muted)}
+.so-r h4{margin:0;font-size:27px;line-height:1.25;font-weight:700;color:var(--fg)}.so-r small{display:block;margin-top:3px;font-size:19px;line-height:1.35;color:var(--muted)}
+.so-r>b{font-size:27px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.so-r>b.v{font-size:32px;font-weight:800;color:var(--fg)}
+.so-b{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:18px;align-items:center;font-size:22px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.so-b i{display:block;height:16px;border-radius:99px;background:color-mix(in srgb,var(--fg) 13%,transparent);overflow:hidden}.so-b i::after{content:"";display:block;height:100%;width:var(--v);border-radius:99px;background:var(--accent)}.so-b span{text-align:right}
+.sob.dense h4{font-size:24px}.sob.dense small{font-size:17px;margin:0}.sob.dense .cap{margin:0}.so-r .chip{justify-self:start;font-size:19px;white-space:nowrap}
+
+/* incident — qué pasó, por qué y qué se hace */
+.ncb{grid-template-rows:auto minmax(0,1fr);gap:26px}
+.nc-t{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;font-size:23px;color:var(--text)}.nc-t b{padding:8px 20px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:21px;font-weight:700}.nc-t span{display:flex;gap:10px;align-items:center}.nc-t i{font-size:26px;color:var(--accent)}
+.nc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:60px;min-height:0;align-items:start}
+.ncb h4{margin:0 0 14px;font-size:21px;font-weight:700;color:var(--muted)}
+.nc-l{list-style:none;margin:0;padding:0}.nc-l li{position:relative;display:grid;grid-template-columns:96px 22px minmax(0,1fr);gap:0 18px;padding-bottom:var(--ig);font-size:var(--nf);line-height:1.35;color:var(--text)}
+.nc-l li>b{color:var(--fg);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.nc-l li>i{width:20px;height:20px;margin-top:5px;border-radius:50%;background:var(--bg);border:4px solid var(--muted);z-index:1}
+.nc-l li.start>i{background:var(--fg);border-color:var(--fg)}.nc-l li.detect>i{border-color:var(--accent)}.nc-l li.end>i{background:var(--accent);border-color:var(--accent)}
+.nc-l li:not(:last-child)::before{content:"";position:absolute;left:123px;top:14px;bottom:-10px;width:2px;background:var(--line)}.nc-l li:last-child{padding-bottom:0}
+.nc-c{display:grid;gap:22px}.nc-c p{margin:0;font-size:23px;line-height:1.4;color:var(--text)}.nc-c .why{padding:22px 28px;border-radius:18px;background:color-mix(in srgb,var(--accent) 12%,var(--bg))}.nc-c .why h4{color:var(--accent)}.nc-c .why p{font-size:26px;font-weight:600;color:var(--fg)}
+.nc-a{list-style:none;margin:0;padding:0}.nc-a li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:9px 0;border-top:1px solid var(--line);font-size:21px;line-height:1.35;color:var(--text)}.nc-a small{font-size:19px;color:var(--muted)}
+.ncb.dense{gap:18px}.dense .nc-c{gap:14px}.dense .nc-c p{font-size:20px}.dense .nc-c .why{padding:14px 22px}.dense .nc-c .why p{font-size:22px}.dense .nc-a li{padding:6px 0;font-size:19px}.ncb.dense h4{margin-bottom:6px}
+
+/* estimate — coste por partidas */
+.esb{grid-template-columns:minmax(0,1fr) 430px;gap:60px;align-items:center}
+.es-l{display:grid}.es-l>div{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--c),170px);gap:4px 24px;align-items:center;padding:var(--pd) 0;border-top:1px solid var(--line);font-size:24px;color:var(--text);font-variant-numeric:tabular-nums}
+.es-l>div>:not(:first-child){text-align:right}.es-l>.es-h{border:0;padding-top:0;font-size:20px;font-weight:700;color:var(--muted)}
+.es-l h4{margin:0;font-size:25px;line-height:1.25;font-weight:700;color:var(--fg)}.es-l small{display:block;font-size:19px;line-height:1.35;color:var(--muted)}
+.es-l u{display:block;height:8px;margin-top:8px;border-radius:9px;width:max(var(--w),6px);background:var(--accent);text-decoration:none}
+.es-t{padding:44px 42px;border-radius:28px;background:var(--brand);color:#fff;display:grid;gap:26px}.orange .es-t{background:var(--ink)}.es-t span{font-size:22px;font-weight:600;opacity:.92}.es-t b{display:block;margin-top:4px;font-size:var(--sf);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}.es-t b.big{font-size:var(--bf);font-weight:800;letter-spacing:-.02em}
+.esb.dense{gap:14px 60px}.esb.dense h4{font-size:22px}.esb.dense h4+small{display:inline;font-size:17px}.esb.dense h4:not(:last-child){display:inline;margin-right:14px}.esb.dense u{height:5px;margin-top:5px}.esb.dense .es-l>div{font-size:22px}.esb .cap{grid-column:1/-1;margin:0}
+
+/* responsibilities — matriz RACI */
+.rab{align-content:center;gap:28px}
+.ra-t{border-collapse:collapse;width:100%;table-layout:fixed}.ra-t th{padding:0 12px 16px;font-size:23px;line-height:1.25;font-weight:700;color:var(--fg);vertical-align:bottom}.ra-t :is(th,td):first-child{width:var(--fw);text-align:left;padding-left:0}
+.ra-t td{padding:var(--pd) 12px;border-top:1px solid var(--line);text-align:center;font-size:21px;color:var(--text)}.ra-t td:first-child{font-size:var(--rf);font-weight:600;color:var(--fg);line-height:1.3}
+.ra-c{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;font-size:22px;font-weight:800;border:2px solid transparent}.ra-c+.ra-c{margin-left:6px}
+.ra-c.r{background:var(--accent);color:var(--bg)}.ra-c.a{background:var(--fg);color:var(--bg)}.ra-c.c{border-color:var(--accent);color:var(--accent)}.ra-c.i{background:var(--soft);color:var(--text);border-color:var(--line)}
+.ra-k{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:21px;color:var(--text)}.ra-k>span{display:flex;gap:12px;align-items:center}.ra-k .ra-c{width:36px;height:36px;font-size:18px}
+
+/* user-journey — pasos del cliente y cómo se siente */
+.ujb{align-content:center;gap:18px}
+.uj-p{display:flex;gap:12px;align-items:center;font-size:23px;color:var(--text)}.uj-p i{font-size:30px;color:var(--accent)}
+.uj-g{display:grid;grid-template-columns:150px repeat(var(--n),minmax(0,1fr));gap:18px 20px}
+.uj-g>span{align-self:center;font-size:20px;line-height:1.3;font-weight:700;color:var(--muted)}
+.uj-g h4{margin:0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));font-size:var(--hf);line-height:1.25;font-weight:700;color:var(--fg);text-align:center;display:grid;place-items:center}
+.uj-g p{margin:0;font-size:var(--jf);line-height:1.38;color:var(--text);text-align:center}
+.uj-w{position:relative;grid-column:2/-1;height:230px;border-radius:18px;background:var(--soft)}.uj-w svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.uj-w path{fill:none;stroke:var(--accent);stroke-width:5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.uj-w b{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--accent);font-size:60px;line-height:1}.uj-w b.low{color:var(--fg)}
+.uj-x{padding:14px 16px;border-radius:14px;border:2px dashed color-mix(in srgb,var(--fg) 38%,transparent)}.uj-g p.uj-x{color:var(--fg)}
+
+/* scatter — opciones situadas en dos ejes */
+.spb{padding:6px 24px 0 74px;grid-template-rows:minmax(0,1fr) 78px}
+.sp-p{position:relative;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted)}
+.sp-p>u{position:absolute;background:var(--line);text-decoration:none}.sp-p>u.h{left:0;right:0;height:1px}.sp-p>u.v{top:0;bottom:0;width:1px}.sp-p>u.mid{background:none;border:0 dashed var(--muted);opacity:.8}.sp-p>u.mid.h{border-top-width:2px}.sp-p>u.mid.v{border-left-width:2px}
+.sp-p small{position:absolute;font-size:19px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.sp-p small.y{right:100%;margin-right:12px;translate:0 50%}.sp-p small.x{top:100%;margin-top:8px;translate:-50% 0}
+.sp-p>em{position:absolute;font-style:normal;font-size:23px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sp-p>i{position:absolute;width:var(--r);height:var(--r);margin:calc(var(--r)/-2);border-radius:50%;background:color-mix(in srgb,var(--accent) 45%,var(--bg));border:3px solid var(--accent)}.sp-p>i.on{background:var(--accent)}
+.sp-p>b{border-radius:6px;background:color-mix(in srgb,var(--bg) 72%,transparent);position:absolute;font-size:22px;line-height:28px;font-weight:600;color:var(--fg);white-space:nowrap}.sp-p>b.on{font-weight:800}
+.sp-x,.sp-y{font-size:22px;font-weight:700;color:var(--fg)}.sp-x{align-self:end;text-align:center}.sp-y{position:absolute;left:-74px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap}
 
 /* embed — página HTML local en un iframe aislado (sandbox sin allow-same-origin) */
 .emb{grid-template-rows:minmax(0,1fr) auto;gap:20px}
@@ -1204,7 +1293,7 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{overflow:visible!important;height:auto!important;background:#fff!important}
-  #bg,#dock,#back,#overview,#notes,#help,#toast,#drop,#progress,#ptrack,.fx,.orb{display:none!important}
+  #bg,#dock,#back,#laser,#inkbar,.ink,#overview,#notes,#help,#toast,#drop,#progress,#ptrack,.fx,.orb{display:none!important}
   #viewport{position:static!important}
   #stage{position:static!important;transform:none!important;width:1920px!important;height:auto!important;border-radius:0!important;box-shadow:none!important;animation:none!important;overflow:visible!important}
   .slide{position:relative!important;opacity:1!important;visibility:visible!important;width:1920px!important;height:1080px!important;break-after:page;page-break-after:always;animation:none!important;translate:none!important;filter:none!important}
@@ -1240,9 +1329,18 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
     <div id="progress"></div>
     <div id="slides"></div>
     <button id="back" type="button" hidden><i class="ph ph-arrow-left"></i>Volver</button>
+    <div id="laser" hidden></div>
   </div>
 </div>
 
+<div id="inkbar" role="toolbar" aria-label="Lápiz" hidden>
+  <button type="button" data-ink="a" aria-label="Color de la presentación" title="Color de la presentación"><b></b></button>
+  <button type="button" data-ink="f" aria-label="Color del texto" title="Color del texto"><b></b></button>
+  <button type="button" data-ink="m" class="c-m" aria-label="Marcador" title="Marcador"><b></b></button>
+  <button type="button" data-ink="undo" aria-label="Deshacer trazo (Z)" title="Deshacer trazo (Z)"><i class="ph ph-arrow-counter-clockwise"></i></button>
+  <button type="button" data-ink="clear" aria-label="Borrar lo dibujado (X)" title="Borrar lo dibujado (X)"><i class="ph ph-trash"></i></button>
+  <button type="button" data-ink="off" aria-label="Dejar de dibujar (D)" title="Dejar de dibujar (D)"><i class="ph ph-x"></i></button>
+</div>
 <button id="fab" type="button" aria-label="Menú"><i class="ph ph-list"></i></button>
 <div id="rotate"><i class="ph ph-device-rotate"></i><span>Gira el móvil en horizontal para ver la presentación más grande.</span><button type="button" aria-label="Cerrar">×</button></div>
 
@@ -1256,6 +1354,8 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
   <button data-act="overview" data-tip="Vista general (G)"><i class="ph ph-squares-four"></i></button>
   <button data-act="notes" data-tip="Notas (N)"><i class="ph ph-note-pencil"></i></button>
   <button data-act="presenter" data-tip="Vista de presentador (P)"><i class="ph ph-presentation-chart"></i></button>
+  <button data-act="laser" data-tip="Puntero (R)"><i class="ph ph-cursor-click"></i></button>
+  <button data-act="pen" data-tip="Dibujar (D)"><i class="ph ph-scribble-loop"></i></button>
   <button data-act="palette" data-tip="Estilo y colores"><i class="ph ph-palette"></i></button>
   <button data-act="theme" data-tip="Modo oscuro (T)"><i class="ph ph-moon-stars"></i></button>
   <button data-act="fs" data-tip="Pantalla completa (F)"><i class="ph ph-corners-out"></i></button>
@@ -1293,6 +1393,8 @@ html[data-export] #dock :is([data-act=home],[data-act=presenter],[data-act=edit]
     <dt><kbd>T</kbd></dt><dd>Alternar modo oscuro</dd>
     <dt><kbd>N</kbd></dt><dd>Mostrar notas del orador</dd>
     <dt><kbd>P</kbd></dt><dd>Vista de presentador en otra ventana: notas, siguiente slide y tiempo</dd>
+    <dt><kbd>R</kbd></dt><dd>Puntero para señalar</dd>
+    <dt><kbd>D</kbd></dt><dd>Dibujar sobre el slide · <kbd>Z</kbd> deshace, <kbd>X</kbd> borra, <kbd>Mayús</kbd> hace líneas rectas</dd>
     <dt><kbd>M</kbd></dt><dd>Activar / silenciar el sonido de las animaciones</dd>
     <dt><kbd>Ctrl/⌘</kbd><kbd>V</kbd></dt><dd>Pegar un JSON y abrirlo</dd>
     <dt><kbd>L</kbd></dt><dd>Copiar enlace para compartir la presentación</dd>
@@ -1382,6 +1484,7 @@ const defaultJSON = {
         ["17–20 h", 48, 51, 46, 43, 27, 18, 12],
         ["20–23 h", 19, 22, 24, 21, 14, 16, 9]
       ] },
+    { type: "scatter", "title": "Qué mejoras hacer primero", "subtitle": "Valoración de ejemplo.", "axes": {"x": "Esfuerzo (semanas)", "y": "Valor para el cliente (1–10)"}, "zones": ["Hacer ya", "Planificar", "Si sobra tiempo", "Descartar"], "items": [{"label": "Tarjeta al instante", "x": 3, "y": 9, "highlight": true}, {"label": "Asistente IA", "x": 9, "y": 8}, {"label": "Avisos de ahorro", "x": 2, "y": 6}, {"label": "Tema oscuro", "x": 2.5, "y": 3}, {"label": "Nueva web pública", "x": 10, "y": 4}]},
     { type: "logos", title: "Ecosistema de partners", subtitle: "Alianzas que amplían nuestra capacidad de entrega.",
       items: [ { name: "Fintech Labs", icon: "ph-flask" }, { name: "CloudCore", icon: "ph-cloud" }, { name: "SecureID", icon: "ph-fingerprint" }, { name: "DataWorks", icon: "ph-database" }, { name: "PayFlow", icon: "ph-credit-card" }, { name: "GreenFund", icon: "ph-leaf" }, { name: "TrustChain", icon: "ph-link" }, { name: "InsightAI", icon: "ph-brain" } ] },
     { type: "section", number: "02", title: "Estrategia y modelo", subtitle: "Principios, decisiones y diferencias frente al modelo tradicional" },
@@ -1466,6 +1569,7 @@ const defaultJSON = {
         { date: "Q3 2026", title: "Open Banking", desc: "APIs PSD2 mejoradas para agregación financiera." },
         { date: "Q4 2026", title: "Asistente IA", desc: "Asistente virtual con IA generativa en la app." }
       ] },
+    { type: "user-journey", "title": "Abrir una cuenta desde el móvil", "persona": "<strong>Lucía</strong>, 29 años, abre su primera cuenta con nosotros. Ejemplo inventado.", "steps": [{"title": "Descarga", "action": "Instala la app", "feeling": 4}, {"title": "Se identifica", "action": "Fotografía su DNI", "feeling": 2, "pain": "La foto falla con poca luz"}, {"title": "Firma", "action": "Lee y acepta el contrato", "feeling": 3, "pain": "Texto largo en pantalla pequeña"}, {"title": "Usa la cuenta", "action": "Hace su primer pago", "feeling": 5}]},
     { type: "diagram", title: "Cómo encaja el asistente IA", subtitle: "Escrito en código Mermaid. Pulsa un elemento para ver con qué se conecta.",
       code: ["flowchart LR", "  cli((Cliente)) --> app[App 4.0]", "  app --> gw[API Gateway]", "  subgraph banco[Red del banco]", "    gw --> ia[Asistente IA]", "    gw --> cta[Cuentas]", "    ia --> con[(Base de conocimiento)]", "    ia -.->|consulta| cta", "  end", "  ia -->|si no lo resuelve| ag[Agente humano]"],
       links: [ { node: "ia", to: "cambio-asistente" } ] },
@@ -1495,8 +1599,12 @@ const defaultJSON = {
       request: { code: ["{", "  \"texto\": \"¿Cuándo llega mi tarjeta?\"", "}"] },
       response: { status: "200 OK", code: ["{", "  \"respuesta\": \"Está en camino.\",", "  \"derivado\": false", "}"] },
       errors: [ { status: "401", text: "Falta iniciar sesión." }, { status: "429", text: "Demasiadas preguntas seguidas." } ] },
+    { type: "tech-radar", "title": "Nuestro radar tecnológico", "subtitle": "Clasificación de ejemplo.", "quadrants": ["Lenguajes", "Plataformas", "Herramientas", "Prácticas"], "items": [{"name": "Kotlin", "ring": "adopt", "quadrant": 1}, {"name": "Kubernetes", "ring": "adopt", "quadrant": 2}, {"name": "Revisión de código", "ring": "adopt", "quadrant": 4}, {"name": "IA generativa", "ring": "trial", "quadrant": 3, "moved": "in"}, {"name": "Pruebas de caos", "ring": "assess", "quadrant": 4, "moved": "new"}, {"name": "Servidores a mano", "ring": "hold", "quadrant": 2, "moved": "out"}]},
+    { type: "slo", "title": "Cómo va el servicio", "subtitle": "Últimos 30 días. Datos de ejemplo.", "items": [{"name": "App móvil", "desc": "Disponibilidad", "target": "99,9 %", "value": "99,95 %"}, {"name": "Pagos", "desc": "Disponibilidad", "target": "99,95 %", "value": "99,96 %"}, {"name": "Asistente IA", "desc": "Respuestas en menos de 2 s", "target": "95 %", "value": "94 %"}]},
+    { type: "incident", "title": "El asistente no respondió durante 25 minutos", "severity": "Gravedad media", "date": "3 de junio de 2026", "duration": "25 min", "impact": "Las consultas pasaron a los agentes. Ejemplo inventado.", "cause": "Un cambio de configuración redujo el límite de uso.", "timeline": [{"time": "09:10", "text": "Se publica el cambio", "type": "start"}, {"time": "09:16", "text": "Salta la alerta", "type": "detect"}, {"time": "09:28", "text": "Se deshace el cambio", "type": "action"}, {"time": "09:35", "text": "Servicio recuperado", "type": "end"}], "actions": [{"text": "Probar los cambios de configuración antes de publicarlos", "owner": "Plataforma"}, {"text": "Publicar por fases", "owner": "Producto"}]},
     { type: "waterfall", title: "Del coste actual al previsto", subtitle: "Atención al cliente, miles de euros al año. Datos de ejemplo.", unit: "k€",
       items: [ { label: "Hoy", value: 900, total: true }, { label: "Llamadas evitadas", value: -260 }, { label: "Menos papel", value: -40 }, { label: "Asistente IA", value: 120 }, { label: "Formación", value: 30 }, { label: "Previsto", total: true } ] },
+    { type: "estimate", "title": "Cuánto cuesta el asistente", "subtitle": "Importes de ejemplo.", "currency": "€", "items": [{"label": "Uso del modelo", "desc": "Según las consultas", "monthly": 4200}, {"label": "Servidores", "monthly": 2300}, {"label": "Supervisión", "desc": "Revisión de respuestas", "monthly": 3500}, {"label": "Puesta en marcha", "once": 18000}]},
     { type: "roadmap", title: "Prioridades del producto", subtitle: "Qué va primero, sin comprometer fechas.",
       columns: [
         { title: "Ahora", when: "En marcha", items: [ { title: "App 4.0 para todos", text: "Despliegue progresivo por grupos." }, { title: "APIs PSD2 mejoradas", text: "Piloto con tres partners." } ] },
@@ -1542,6 +1650,7 @@ const defaultJSON = {
         { name: "David Ruiz", role: "Seguridad", children: [ { name: "SOC", role: "Operaciones" } ] },
         { name: "Sofía Chen", role: "Datos & IA", children: [ { name: "Data Eng.", role: "Ingeniería" }, { name: "Data Sci.", role: "Modelos" } ] }
       ] } },
+    { type: "responsibilities", "title": "Quién hace qué en el lanzamiento", "headers": ["Tarea", "Producto", "Tecnología", "Legal", "Atención"], "rows": [["Definir qué contesta el asistente", "R/A", "C", "C", "C"], ["Construirlo y probarlo", "A", "R", "I", "C"], ["Revisar la privacidad", "C", "C", "R/A", "I"], ["Formar a los agentes", "C", "I", "", "R/A"]]},
     { type: "team", title: "Líderes de Transformación", subtitle: "El talento ejecutivo detrás de nuestra estrategia digital.",
       members: [
         { name: "Elena Torres", role: "Head of Digital", image: "https://randomuser.me/api/portraits/women/44.jpg", desc: "Experta en arquitectura Cloud y producto digital." },
@@ -2325,6 +2434,86 @@ const TYPES = {
       ${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${rt(s.caption)}</p>` : ''}
     </div></div>`; } },
 
+  'tech-radar': { render: (s) => {
+    const L = s.labels || {}, R = ['adopt', 'trial', 'assess', 'hold'], name = [L.adopt || 'Adoptar', L.trial || 'Probar', L.assess || 'Evaluar', L.hold || 'Evitar'], mv = { new: L.new || 'Nuevo', in: L.in || 'Sube', out: L.out || 'Baja' };
+    const qs = (s.quadrants || []).slice(0, 4), nq = qs.length === 4 ? 4 : 1, out = [180, 285, 380, 460], mid = [112, 236, 335, 422];
+    const it = (s.items || []).slice(0, 16).map(k => ({ ...k, r: Math.max(0, R.indexOf(k.ring)), q: nq === 4 ? Math.max(1, Math.min(4, Math.round(+k.quadrant) || 1)) - 1 : 0 })).sort((a, b) => a.r - b.r || a.q - b.q).map((k, i) => ({ ...k, n: i + 1 }));
+    const dots = it.map(k => { const g = it.filter(x => x.r === k.r && x.q === k.q), j = g.indexOf(k), span = 360 / nq, step = span / (g.length + 1), a = (k.q * span + step * (j + 1) + (nq === 1 ? k.r * 50 : g.length < 3 ? [0, 12, -12, 8][k.r] : 0)) * Math.PI / 180;
+      const tight = mid[k.r] * step * Math.PI / 180 < 50, rad = mid[k.r] + (tight ? (j % 2 ? 26 : -30) : 0); return `<g class="dt" data-a="pop" transform="translate(${(Math.sin(a) * rad).toFixed(1)} ${(-Math.cos(a) * rad).toFixed(1)})"><circle r="21"/><text y="8">${k.n}</text></g>`; }).join('');
+    const dense = it.length > 9;
+    return `<div class="inner">${hd(s)}<div class="body trb" style="--gp:${dense ? 26 : 40}px;--ig:${dense ? 9 : 14}px;--tf:${dense ? 21 : 24}px">
+      <div class="tr-r" data-a="zoom"><svg viewBox="-470 -470 940 940" aria-hidden="true">${[3, 2, 1, 0].map(r => `<circle class="rg" r="${out[r]}" style="--k:${[48, 32, 19, 9][r]}%"/>`).join('')}
+        ${nq === 4 ? '<line x1="-460" x2="460"/><line y1="-460" y2="460"/>' : ''}${qs.length === 4 ? qs.map((q, i) => `<text class="qn" x="${i < 2 ? 465 : -465}" y="${i % 3 ? 460 : -440}" style="text-anchor:${i < 2 ? 'end' : 'start'}">${strip(q)}</text>`).join('') : ''}${dots}</svg></div>
+      <div class="tr-l">${R.map((_, r) => it.filter(k => k.r === r)).map((g, r) => (g.length ? `<section data-a="up"><h4>${name[r]}</h4><ul>${g.map(k => `<li><b>${k.n}</b><span>${k.name ?? ''}${mv[k.moved] ? `<em>${mv[k.moved]}</em>` : ''}</span>${k.text && !dense ? `<small>${rt(k.text)}</small>` : ''}</li>`).join('')}</ul></section>` : '')).join('')}</div>
+    </div></div>`; } },
+
+  slo: { render: (s) => {
+    const L = s.labels || {}, it = (s.items || []).slice(0, 7), n = it.length, name = { ok: L.ok || 'Cumple', risk: L.risk || 'En riesgo', breached: L.breached || 'Incumple' };
+    const row = k => { const b = sloBudget(k), st = name[k.status] ? k.status : b == null ? '' : b < 0 ? 'breached' : b < 25 ? 'risk' : 'ok';
+      return `<div class="so-r" data-a="up"><div><h4>${k.name ?? ''}</h4>${k.desc ? `<small>${rt(k.desc)}</small>` : ''}</div><b>${k.target ?? ''}</b><b class="v">${k.value ?? ''}</b>
+        <div class="so-b">${b == null ? '' : `<i style="--v:${Math.max(0, Math.min(100, b)).toFixed(1)}%"></i><span>${b < 0 ? '−' : ''}${Math.abs(Math.round(b))} %</span>`}</div>
+        ${st ? `<span class="chip ${{ ok: 'g', risk: 'a', breached: 'r' }[st]}">${ic({ ok: 'check', risk: 'warning', breached: 'x' }[st], 'bold')}${name[st]}</span>` : '<span></span>'}</div>`; };
+    return `<div class="inner">${hd(s)}<div class="body sob ${n > 5 ? 'dense' : ''}" style="--gp:${n > 5 ? 8 : 16}px;--pd:${n > 5 ? 8 : n > 4 ? 13 : 20}px">
+      <div class="so-r so-h" data-a="fade"><span>${L.name || 'Servicio'}</span><span>${L.target || 'Objetivo'}</span><span>${L.value || 'Real'}</span><span>${L.budget || 'Margen de error que queda'}</span><span></span></div>${it.map(row).join('')}
+      ${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${rt(s.caption)}</p>` : ''}</div></div>`; } },
+
+  incident: { render: (s) => {
+    const L = s.labels || {}, t = (s.timeline || []).slice(0, 8), a = (s.actions || []).slice(0, 5), kind = { start: 1, detect: 1, action: 1, end: 1 };
+    const dense = t.length > 6 || a.length > 3 || strip(s.impact).length + strip(s.cause).length > 260, sec = (h, x, c = '') => (x ? `<section class="${c}" data-a="up"><h4>${h}</h4>${x}</section>` : '');
+    const right = sec(L.impact || 'Impacto', s.impact && `<p>${rt(s.impact)}</p>`) + sec(L.cause || 'Causa', s.cause && `<p>${rt(s.cause)}</p>`, 'why')
+      + sec(L.actions || 'Para que no se repita', a.length && `<ul class="nc-a">${a.map(k => (typeof k === 'string' ? { text: k } : k)).map(k => `<li><span>${rt(k.text)}</span><small>${[k.owner, k.date].filter(Boolean).join(' · ')}</small></li>`).join('')}</ul>`);
+    return `<div class="inner">${hd(s)}<div class="body ncb ${dense ? 'dense' : ''}" style="--nf:${t.length > 6 ? 21 : 23}px;--ig:${t.length > 6 ? 14 : t.length > 4 ? 32 : 50}px">
+      <div class="nc-t" data-a="up">${s.severity ? `<b>${s.severity}</b>` : ''}${s.date ? `<span>${ic('calendar-blank')}${s.date}</span>` : ''}${s.duration ? `<span>${ic('timer')}${s.duration}</span>` : ''}</div>
+      <div class="nc-g"><section><h4 data-a="up">${L.timeline || 'Qué pasó'}</h4><ol class="nc-l">${t.map(k => `<li class="${kind[k.type] ? k.type : ''}" data-a="up"><b>${k.time ?? ''}</b><i></i><span>${rt(k.text)}</span></li>`).join('')}</ol></section><div class="nc-c">${right}</div></div>
+    </div></div>`; } },
+
+  estimate: { render: (s) => {
+    const L = s.labels || {}, it = (s.items || []).slice(0, 8).map(k => ({ ...k, m: amount(k.monthly), o: amount(k.once) })), once = it.some(k => k.o), n = it.length, cur = s.currency ?? '€';
+    const f = v => `${v.toLocaleString(undefined, { maximumFractionDigits: 2, useGrouping: 'always' })} ${cur}`, sum = g => it.reduce((a, k) => a + g(k), 0), M = sum(k => k.m), O = sum(k => k.o), top = Math.max(1, ...it.map(k => k.m * 12 + k.o));
+    const big = x => Math.min(64, Math.round(340 / (x.length * .6))), Y = f(M * 12 + O);
+    return `<div class="inner">${hd(s)}<div class="body esb ${n > 6 ? 'dense' : ''}"><div class="es-l" style="--c:${once ? 3 : 2};--pd:${n > 6 ? 8 : n > 4 ? 13 : 19}px">
+      <div class="es-h" data-a="fade"><span>${L.item || 'Partida'}</span>${once ? `<span>${L.once || 'Pago único'}</span>` : ''}<span>${L.monthly || 'Al mes'}</span><span>${once ? L.first || 'Primer año' : L.annual || 'Al año'}</span></div>
+      ${it.map(k => `<div data-a="up"><div><h4>${k.label ?? ''}</h4>${k.desc ? `<small>${rt(k.desc)}</small>` : ''}<u style="--w:${((k.m * 12 + k.o) / top * 100).toFixed(1)}%"></u></div>${once ? `<span>${k.o ? f(k.o) : '—'}</span>` : ''}<span>${k.m ? f(k.m) : '—'}</span><span>${f(k.m * 12 + k.o)}</span></div>`).join('')}</div>
+      <div class="es-t" data-a="zoom" style="--bf:${big(Y)}px;--sf:${Math.min(38, big(f(M)))}px"><div><span>${once ? L.first || 'Primer año' : L.annual || 'Al año'}</span><b class="big">${Y}</b></div><div><span>${L.monthly || 'Al mes'}</span><b>${f(M)}</b></div>${once ? `<div><span>${L.once || 'Pago único'}</span><b>${f(O)}</b></div>` : ''}</div>
+      ${s.caption ? `<p class="cap" data-a="up">${ic('info')} ${rt(s.caption)}</p>` : ''}</div></div>`; } },
+
+  responsibilities: { render: (s) => {
+    const L = s.labels || {}, hs = (s.headers || []).slice(0, 9), rows = (s.rows || []).slice(0, 9), n = rows.length;
+    const mark = c => `<span class="ra-c ${c.toLowerCase()}">${c}</span>`, fmt = v => (/^\s*[RACI](\s*[\/,+ ]\s*[RACI])*\s*$/i.test(String(v ?? '')) ? String(v).toUpperCase().match(/[RACI]/g).map(mark).join('') : v ?? '');
+    return `<div class="inner">${hd(s)}<div class="body rab"><table class="ra-t" style="--fw:${hs.length > 6 ? 26 : 32}%;--pd:${n > 7 ? 7 : n > 5 ? 11 : 17}px;--rf:${n > 7 ? 21 : 24}px"><thead><tr data-a="fade">${hs.map(h => `<th>${h ?? ''}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr data-a="fade">${(Array.isArray(r) ? r : []).slice(0, hs.length).map((c, i) => `<td>${i ? fmt(c) : c ?? ''}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <div class="ra-k" data-a="up">${[['R', L.r || 'Lo hace'], ['A', L.a || 'Lo aprueba y responde'], ['C', L.c || 'Se le consulta'], ['I', L.i || 'Se le informa']].map(([c, t]) => `<span>${mark(c)}${t}</span>`).join('')}</div></div></div>`; } },
+
+  'user-journey': { render: (s) => {
+    const L = s.labels || {}, st = (s.steps || []).slice(0, 6), n = st.length || 1, lv = k => Math.max(1, Math.min(5, Math.round(+k.feeling) || 3)), y = k => 82 - (lv(k) - 1) * 16, x = i => (i + .5) * 100;
+    const face = ['smiley-angry', 'smiley-sad', 'smiley-meh', 'smiley', 'smiley'], any = f => st.some(k => k[f]);
+    const curve = st.map((k, i) => (i ? `C${x(i) - 50} ${y(st[i - 1])} ${x(i) - 50} ${y(k)} ${x(i)} ${y(k)}` : `M${x(0)} ${y(k)}`)).join('');
+    return `<div class="inner">${hd(s)}<div class="body ujb">${s.persona ? `<div class="uj-p" data-a="up">${ic('user-circle', 'fill')}<span>${rt(s.persona)}</span></div>` : ''}
+      <div class="uj-g" style="--n:${n};--hf:${n > 5 ? 21 : 24}px;--jf:${n > 5 ? 19 : n > 4 ? 20 : 22}px"><span></span>${st.map(k => `<h4 data-a="up">${k.title ?? ''}</h4>`).join('')}
+        ${any('action') ? `<span>${L.action || 'Qué hace'}</span>${st.map(k => `<p data-a="up">${rt(k.action)}</p>`).join('')}` : ''}
+        <span>${L.feeling || 'Cómo se siente'}</span><div class="uj-w" data-a="fade"><svg viewBox="0 0 ${n * 100} 100" preserveAspectRatio="none" aria-hidden="true"><path d="${curve}"/></svg>${st.map((k, i) => `<b class="${lv(k) < 3 ? 'low' : ''}" style="left:${((i + .5) / n * 100).toFixed(2)}%;top:${y(k)}%">${ic(face[lv(k) - 1], lv(k) === 5 ? 'fill' : '')}</b>`).join('')}</div>
+        ${any('pain') ? `<span>${L.pain || 'Dónde falla'}</span>${st.map(k => (k.pain ? `<p class="uj-x" data-a="up">${rt(k.pain)}</p>` : '<p></p>')).join('')}` : ''}</div></div></div>`; } },
+
+  scatter: { render: (s) => {
+    const it = (s.items || []).slice(0, 14).map(k => ({ ...k, x: amount(k.x), y: amount(k.y), z: Math.max(0, amount(k.size)) })), ax = s.axes || {}, zs = (s.zones || []).slice(0, 4), W = 1560, H = 560;
+    const X = niceAxis(it.map(k => k.x)), Y = niceAxis(it.map(k => k.y)), zm = Math.max(0, ...it.map(k => k.z)), num = v => (+v.toFixed(6)).toLocaleString();
+    const pt = it.map(k => ({ ...k, px: (k.x - X.lo) / (X.hi - X.lo) * W, py: (k.y - Y.lo) / (Y.hi - Y.lo) * H, r: zm ? 11 + 29 * Math.sqrt(k.z / zm) : 13 })), used = pt.map(k => [k.px - k.r, k.py - k.r, k.px + k.r, k.py + k.r]);
+    const zone = zs.map((z, i) => {                      // a zone name moves next to the middle line when a point sits in its corner
+      const w = strip(z).length * 13 + 8, b = i < 2 ? H - 44 : 12, at = [i % 2 ? W - 18 - w : 18, i % 2 ? W / 2 + 18 : W / 2 - 18 - w];
+      const a = at.find(l => !used.some(u => u[0] < l + w && u[2] > l && u[1] < b + 32 && u[3] > b)) ?? at[0]; return [a, b, a + w, b + 32]; });
+    used.push(...zone);
+    const tag = pt.map((k, i) => {                       // each label goes where it covers no other label or point
+      const w = strip(k.label).length * 12.4 + 6, g = k.r + 9, c = [[k.px + g, k.py - 14], [k.px - g - w, k.py - 14], [k.px - w / 2, k.py + g - 2], [k.px - w / 2, k.py - g - 26], [k.px + g * .7, k.py + g * .7], [k.px - g * .7 - w, k.py + g * .7], [k.px + g * .7, k.py - g * .7 - 28], [k.px - g * .7 - w, k.py - g * .7 - 28]];
+      const cost = ([a, b]) => used.reduce((t, u, j) => t + (j === i ? 0 : Math.max(0, Math.min(a + w, u[2]) - Math.max(a, u[0])) * Math.max(0, Math.min(b + 28, u[3]) - Math.max(b, u[1]))), 0) + Math.max(0, -a, a + w - W - 20, -b, b + 28 - H) * 60;
+      const p = c.map(q => [cost(q), q]).reduce((a, b) => (b[0] < a[0] ? b : a))[1]; used.push([p[0], p[1], p[0] + w, p[1] + 28]);
+      return `<b class="${k.highlight ? 'on' : ''}" data-a="fade" style="left:${(p[0] / W * 100).toFixed(2)}%;bottom:${(p[1] / H * 100).toFixed(2)}%">${k.label ?? ''}</b>`; });
+    return `<div class="inner">${hd(s)}<div class="body spb"><div class="sp-p">
+      ${Y.t.map(v => { const p = ((v - Y.lo) / (Y.hi - Y.lo) * 100).toFixed(2); return `<u class="h" style="bottom:${p}%"></u><small class="y" style="bottom:${p}%">${num(v)}</small>`; }).join('')}
+      ${X.t.map(v => { const p = ((v - X.lo) / (X.hi - X.lo) * 100).toFixed(2); return `<u class="v" style="left:${p}%"></u><small class="x" style="left:${p}%">${num(v)}</small>`; }).join('')}
+      ${zs.length ? `<u class="h mid" style="bottom:50%"></u><u class="v mid" style="left:50%"></u>${zs.map((z, i) => `<em style="left:${(zone[i][0] / W * 100).toFixed(2)}%;bottom:${(zone[i][1] / H * 100).toFixed(2)}%;width:${(zone[i][2] - zone[i][0]).toFixed(0)}px;text-align:${i % 2 ? 'right' : 'left'}">${z ?? ''}</em>`).join('')}` : ''}
+      ${pt.map((k, i) => `<i class="${k.highlight ? 'on' : ''}" data-a="pop" style="--r:${(k.r * 2).toFixed(1)}px;left:${(k.px / W * 100).toFixed(2)}%;bottom:${(k.py / H * 100).toFixed(2)}%"></i>${tag[i]}`).join('')}
+      <span class="sp-y">${ax.y ?? ''}</span></div><div class="sp-x">${ax.x ?? ''}</div></div></div>`; } },
+
   /* página HTML local (embeds/…) en un iframe aislado; en miniaturas, PDF y modo seguro se ve la portada */
   embed: { render: (s, c) => {
     const u = String(s.src || ''), ok = SAFE_EMBED.test(u), name = strip(s.title || '').replace(/"/g, '&quot;');
@@ -2832,6 +3021,18 @@ function refreshSlide(i) {
    5. CONTADORES ANIMADOS
    ============================================================ */
 const signed = v => { const t = String(v ?? '').trim(), p = parseNum(t); return p ? (/^[-−–]/.test(t) ? -p.val : p.val) : null; };   // "−12 M€" → -12
+// Plain number of a field: 1200, "1200,5", "−3" (0 when there is none). A JSON number is taken as is: 1.234 is not a thousand
+const amount = v => (typeof v === 'number' ? (Number.isFinite(v) ? v : 0) : signed(v) ?? 0);
+// Error budget left, in %, of an SLO item: its "budget", or worked out from two percentages ("99,9 %" and "99,95 %" → 50)
+const sloPct = v => { const m = String(v ?? '').replace(',', '.').match(/\d+(?:\.\d+)?/); return m && /%/.test(v) ? +m[0] : null; };
+const sloBudget = k => { if (k.budget != null && k.budget !== '') return Math.min(100, amount(k.budget)); const t = sloPct(k.target), v = sloPct(k.value); return t == null || v == null || t >= 100 || /[<≤]/.test(k.target) ? null : (1 - (100 - v) / (100 - t)) * 100; };
+// Round limits and ticks for an axis that holds every value
+const niceAxis = v => {
+  let lo = Math.min(...v), hi = Math.max(...v); if (!v.length) { lo = 0; hi = 1; } if (lo > 0 && lo < hi * .6) lo = 0; if (hi === lo) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(m => m * p >= raw * .999) * p;
+  lo = Math.floor(lo / step + 1e-9) * step; hi = Math.ceil(hi / step - 1e-9) * step;
+  return { lo, hi, t: Array.from({ length: Math.round((hi - lo) / step) + 1 }, (_, i) => lo + i * step) };
+};
 function parseNum(str) {
   const m = String(str).match(/^(\D*?)(\d[\d.,]*)([\s\S]*)$/);
   if (!m) return null;
@@ -3218,7 +3419,7 @@ function go(n, instant = false, built = false) {
   stage.dataset.dir = n > prev ? 'next' : 'prev';
   G.cur = n; G.step = 0;
   if (G.trail.at(-1)?.from === n) G.trail.pop();
-  paintBack();
+  paintBack(); Ink.line = null; if (Ink.tool === 'pen') Ink.pick(Ink.color); else G.onInk?.();
   setStep(n, built ? Infinity : 0);
   if (from) {
     from.classList.remove('is-active', 'enter'); from.classList.add('is-leaving');
@@ -3349,7 +3550,7 @@ addEventListener('afterprint', printDone);
 $('#dock').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   ({ prev, next, edit: openEditor, overview: () => document.body.classList.contains('ov') ? closeOverview() : openOverview(),
-     home: goHome, presenter: openPresenter, palette: () => openUI('gallery'), html: () => openUI('exportHTML'), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
+     home: goHome, presenter: openPresenter, laser: () => Ink.set('laser'), pen: () => Ink.set('pen'), palette: () => openUI('gallery'), html: () => openUI('exportHTML'), notes: () => { document.body.classList.toggle('notes'); b.classList.toggle('on'); }, theme: toggleTheme, fs: toggleFS, sound: () => toggleSound(),
      load: () => $('#file').click(), paste: openPaste, share: copyLink, print: doPrint, help: () => document.body.classList.add('help') })[b.dataset.act]?.();
 });
 $('#help').addEventListener('click', () => document.body.classList.remove('help'));
@@ -3359,6 +3560,7 @@ addEventListener('keydown', e => {
   if (editing() || PREVIEW || !G.els.length || document.body.classList.contains('home')) return;   // the editor has its own shortcuts (editor/editor.js)
   if (e.target.closest?.('input,textarea')) return;
   if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); doPrint(); return; }
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z') && Ink.tool === 'pen') { e.preventDefault(); Ink.undo(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button,a[href],select,summary,[role=button]')) return;   // let the focused control act
   const ov = document.body.classList.contains('ov');
@@ -3378,8 +3580,12 @@ addEventListener('keydown', e => {
     case 'm': case 'M': toggleSound(); break;
     case 'n': case 'N': document.body.classList.toggle('notes'); $('#dock [data-act=notes]').classList.toggle('on'); break;
     case 'p': case 'P': if (!G.exported) openPresenter(); break;
+    case 'r': case 'R': if (!ov) Ink.set('laser'); break;
+    case 'd': case 'D': if (!ov) Ink.set('pen'); break;
+    case 'z': case 'Z': if (!ov) Ink.undo(); break;
+    case 'x': case 'X': if (!ov) Ink.clear(); break;
     case '?': case 'h': case 'H': document.body.classList.toggle('help'); break;
-    case 'Escape': $$('.dg.max').forEach(b => { b.classList.remove('max'); dgView(b); }); if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
+    case 'Escape': Ink.set(''); $$('.dg.max').forEach(b => { b.classList.remove('max'); dgView(b); }); if (ov) closeOverview(); document.body.classList.remove('help', 'paste'); break;
   }
 });
 
@@ -3390,7 +3596,7 @@ const NOSWIPE = '#ve,.cmp,.dg.zoomed,.dg-bar,textarea,input,iframe,video,#paste,
 slidesEl.addEventListener('mouseout', e => { const f = e.target; if (f.tagName === 'IFRAME' && f.closest('.em') && document.activeElement === f) { f.blur(); window.focus(); } });
 addEventListener('touchstart', e => { if (e.touches.length > 1) { tx = null; return; } const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tel = e.target; }, { passive: true });
 addEventListener('touchend', e => {
-  if (tx == null || editing()) return;
+  if (tx == null || editing() || Ink.tool) return;
   const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty, el = tel; tx = null;
   if (el?.closest?.(NOSWIPE) || document.body.classList.contains('ov')) return;
   if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? next() : prev(); return; }
@@ -3402,6 +3608,56 @@ addEventListener('touchend', e => {
 $('#fab').addEventListener('click', () => { document.body.classList.toggle('dock-pin'); });
 $('#rotate button').addEventListener('click', () => document.body.classList.add('no-rotate'));
 if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) $('#dock [data-act=fs]').style.display = 'none';   // iPhone/Safari no permiten pantalla completa
+
+/* ---------- puntero y lápiz ---------- */
+// Coordinates are those of the 1920×1080 slide, so the presenter view (ui/presenter.js) can drive the same tools from its window.
+// G.onInk is called when the tool, the pointer or a drawing changes.
+const Ink = {
+  tool: '', color: 'a', line: null, x: -1, y: -1,
+  svg(make) {
+    const el = G.els[G.cur]; let v = el && [...el.children].find(n => n.classList.contains('ink'));
+    if (!v && make && el) { v = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.setAttribute('class', 'ink'); v.setAttribute('viewBox', '0 0 1920 1080'); v.setAttribute('aria-hidden', 'true'); el.append(v); }
+    return v;
+  },
+  set(tool) {                                            // the same tool again turns it off
+    if (editing() || PREVIEW) tool = '';
+    Ink.tool = tool === Ink.tool ? '' : tool; Ink.line = null;
+    ['laser', 'pen'].forEach(t => { document.body.classList.toggle(t, Ink.tool === t); $(`#dock [data-act=${t}]`).classList.toggle('on', Ink.tool === t); });
+    $('#inkbar').hidden = Ink.tool !== 'pen'; Ink.point(-1); Ink.pick(Ink.color);
+  },
+  pick(c) {
+    Ink.color = c; const cs = G.els[G.cur] && getComputedStyle(G.els[G.cur]);
+    $$('#inkbar [data-ink]').forEach(b => { if (b.dataset.ink.length > 1) return; b.setAttribute('aria-pressed', b.dataset.ink === c); if (cs) b.firstElementChild.style.background = cs.getPropertyValue(b.dataset.ink === 'f' ? '--fg' : '--accent'); });
+    G.onInk?.();
+  },
+  point(x, y) { const l = $('#laser'), on = Ink.tool === 'laser' && x >= 0 && x <= 1920 && y >= 0 && y <= 1080; l.hidden = !on; Ink.x = on ? x : -1; Ink.y = on ? y : -1; if (on) l.style.transform = `translate(${x}px,${y}px)`; G.onInk?.(); },
+  down(x, y) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'), v = Ink.svg(true); if (!v) return; p.setAttribute('class', 'k-' + Ink.color); v.append(p); Ink.line = { p, pts: [[x, y]] }; Ink.move(x, y); },
+  move(x, y, straight) {
+    const l = Ink.line; if (!l) return;
+    if (straight) l.pts.length = 1; else { const q = l.pts.at(-1); if (l.pts.length > 1 && Math.hypot(x - q[0], y - q[1]) < 3) return; }
+    l.pts.push([x, y]); const a = l.pts, f = v => v.toFixed(1);
+    l.p.setAttribute('d', `M${f(a[0][0])} ${f(a[0][1])}` + (a.length < 3 ? `L${f(x + .1)} ${f(y)}` : a.slice(1, -1).map((k, i) => `Q${f(k[0])} ${f(k[1])} ${f((k[0] + a[i + 2][0]) / 2)} ${f((k[1] + a[i + 2][1]) / 2)}`).join('') + `L${f(x)} ${f(y)}`));
+    G.onInk?.();
+  },
+  up() { Ink.line = null; },
+  undo() { Ink.svg()?.lastElementChild?.remove(); G.onInk?.(); },
+  clear() { Ink.svg()?.remove(); Ink.line = null; G.onInk?.(); }
+};
+{
+  const at = e => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / G.scale, (e.clientY - r.top) / G.scale]; };
+  stage.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary || e.target.closest('#back')) return;
+    if (Ink.tool === 'pen') { e.preventDefault(); stage.setPointerCapture(e.pointerId); Ink.down(...at(e)); } else if (Ink.tool) Ink.point(...at(e));
+  });
+  stage.addEventListener('pointermove', e => { if (Ink.tool === 'laser') Ink.point(...at(e)); else if (Ink.line && e.isPrimary && e.buttons) Ink.move(...at(e), e.shiftKey); });
+  ['pointerup', 'pointercancel'].forEach(t => stage.addEventListener(t, Ink.up));
+  stage.addEventListener('pointerleave', () => { if (Ink.tool === 'laser') Ink.point(-1); });
+  $('#inkbar').addEventListener('click', e => {
+    const b = e.target.closest('button'), a = b?.dataset.ink; if (!a) return;
+    if (a === 'undo') Ink.undo(); else if (a === 'clear') Ink.clear(); else if (a === 'off') Ink.set(''); else Ink.pick(a);
+    if (e.detail) b.blur();                              // with the mouse, the keyboard goes back to the deck
+  });
+}
 
 /* ---------- puntero: tilt + partículas + auto-hide ---------- */
 stage.addEventListener('pointermove', e => {
@@ -3598,6 +3854,7 @@ function goHome() { location.href = location.pathname; }
 
 let editorLoad = null;
 function openEditor() {
+  Ink.set('');
   if (document.body.classList.contains('ov')) closeOverview();
   document.body.classList.remove('help', 'notes');
   if (!editorLoad) editorLoad = Promise.all([loadUI(), addCSS('editor/editor.css'), addScript('editor/schema.js').then(() => addScript('editor/editor.js'))])

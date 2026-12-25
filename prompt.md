@@ -13,7 +13,7 @@ REGLAS ESTRICTAS PARA EL JSON:
 8. Para memorias, proyectos técnicos o defensas académicas usa "aside" (contenido + columna de datos clave), "figure" (planos, esquemas y capturas completos) y "scorecard" (objetivos frente a resultados con su evidencia).
 9. Aparición de los elementos: por defecto pon "stagger": false en "meta", para que el contenido de cada slide aparezca todo a la vez. Si se pide otra cosa, cámbialo: quítalo (o pon "stagger": true en un slide) para que los elementos entren uno tras otro, y usa "build" para mostrarlos clic a clic (true = uno por clic, un número = esa cantidad a la vez en cada clic, o grupos de índices como [0, [1, 2], 3]) solo en los slides indicados o donde importe el orden de las ideas.
 10. No inventes datos, citas, fechas, fuentes, autores ni logos de terceros. Si el contenido no trae cifras, usa texto cualitativo o marca las estimaciones con "≈" o rangos.
-11. Elige el tipo más preciso: "mindmap" para una idea y sus partes, "comparison" para varias opciones frente a varios criterios, "roadmap" para prioridades sin fechas exactas ("timeline" o "gantt" si las hay), "heatmap" para la intensidad en dos dimensiones, "wordcloud" para términos repetidos y "diagram" (código Mermaid) para arquitectura de software o nube, secuencias de llamadas, modelos de datos y estados: si te doy código Mermaid, consérvalo. En arquitectura usa además "before-after" (hoy y objetivo), "layers", "decision", "risks" y "api"; "waterfall" explica cómo cambia una cifra. En material didáctico añade "quiz" y "formula"; en documentos, "glossary" y "references" (solo fuentes reales que te haya dado o de las que estés seguro).
+11. Elige el tipo más preciso: "mindmap" para una idea y sus partes, "comparison" para varias opciones frente a varios criterios, "roadmap" para prioridades sin fechas exactas ("timeline" o "gantt" si las hay), "heatmap" para la intensidad en dos dimensiones, "wordcloud" para términos repetidos y "diagram" (código Mermaid) para arquitectura de software o nube, secuencias de llamadas, modelos de datos y estados: si te doy código Mermaid, consérvalo. En arquitectura usa además "before-after" (hoy y objetivo), "layers", "decision", "risks" y "api"; "waterfall" explica cómo cambia una cifra. Usa "tech-radar" para qué tecnologías adoptar o evitar, "slo" para objetivos de servicio, "incident" para explicar una caída, "estimate" para costes por partidas, "responsibilities" para quién hace qué, "user-journey" para la experiencia del cliente y "scatter" para situar opciones según dos valores. En material didáctico añade "quiz" y "formula"; en documentos, "glossary" y "references" (solo fuentes reales que te haya dado o de las que estés seguro).
 
 ESQUEMA DEL JSON:
 
@@ -44,7 +44,7 @@ CAMPOS OPCIONALES VÁLIDOS EN CUALQUIER SLIDE:
 - "id": "nombre-unico" (opcional; destino de los "links" de un diagrama)
 - "hidden": true (el slide se conserva pero no se presenta ni se exporta)
 
-ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "labels" en checklist, scorecard, before-after, decision, risks y api, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
+ETIQUETAS: el motor escribe en español los textos que no indiques. Si la presentación está en otro idioma, pon tú "title" en agenda y closing, "labels" en checklist, scorecard, before-after, decision, risks, api, tech-radar, slo, incident, estimate, responsibilities y user-journey, "todayLabel" en gantt, "beforeLabel" y "afterLabel" en compare y "tag" en el plan destacado.
 
 TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 
@@ -267,9 +267,30 @@ TIPOS DE SLIDES PERMITIDOS (elige los que mejor se adapten al contenido):
 60. CASCADA (cómo se pasa de una cifra a otra; 3 a 10 barras; "value" es un número sin unidad, negativo si resta; un total sin "value" se calcula solo):
 {"type": "waterfall", "title": "...", "subtitle": "...", "unit": "k€", "items": [ {"label": "Hoy", "value": 420, "total": true}, {"label": "Licencias", "value": -70}, {"label": "Nube", "value": 95}, {"label": "Previsto", "total": true} ], "caption": "Fuente (opcional)"}
 
+61. RADAR TECNOLÓGICO (3 a 16 tecnologías; "ring": adopt = adoptar, trial = probar, assess = evaluar, hold = evitar; "quadrants" son 4 nombres o ninguno y "quadrant" es su posición, de 1 a 4):
+{"type": "tech-radar", "title": "...", "subtitle": "...", "quadrants": ["Lenguajes", "Plataformas", "Herramientas", "Prácticas"], "items": [ {"name": "Kubernetes", "ring": "adopt" | "trial" | "assess" | "hold", "quadrant": 2, "moved": "new" | "in" | "out", "text": "Motivo (opcional)"} ], "labels": {"adopt": "Adoptar", "trial": "Probar", "assess": "Evaluar", "hold": "Evitar", "new": "Nuevo", "in": "Sube", "out": "Baja"}}
+
+62. OBJETIVOS DE SERVICIO, SLO (máx 7; con dos porcentajes, el margen de error que queda y el estado se calculan solos; en otras medidas indica "status"):
+{"type": "slo", "title": "...", "subtitle": "...", "items": [ {"name": "API de pedidos", "desc": "Disponibilidad", "target": "99,9 %", "value": "99,95 %"}, {"name": "Avisos", "target": "< 5 min", "value": "2 min", "status": "ok" | "risk" | "breached", "budget": 60} ], "caption": "Fuente (opcional)", "labels": {"name": "Servicio", "target": "Objetivo", "value": "Real", "budget": "Margen de error que queda", "ok": "Cumple", "risk": "En riesgo", "breached": "Incumple"}}
+
+63. ANÁLISIS DE UN INCIDENTE (2 a 8 momentos y máx 5 acciones; sin culpar a personas; no inventes horas, causas ni cifras):
+{"type": "incident", "title": "...", "subtitle": "...", "severity": "Gravedad alta", "date": "...", "duration": "47 min", "timeline": [ {"time": "10:02", "text": "...", "type": "start" | "detect" | "action" | "end"} ], "impact": "A quién afectó y cuánto", "cause": "Por qué ocurrió", "actions": [ {"text": "Qué se va a cambiar", "owner": "Equipo", "date": "..."} ], "labels": {"timeline": "Qué pasó"}}
+
+64. ESTIMACIÓN DE COSTES (máx 8 partidas; importes como números; los totales al mes y al año se calculan solos; si hay "once", el total es el del primer año):
+{"type": "estimate", "title": "...", "subtitle": "...", "currency": "€", "items": [ {"label": "Servidores", "desc": "Detalle (opcional)", "monthly": 1800}, {"label": "Migración", "once": 12000} ], "caption": "Fuente o supuestos (opcional)", "labels": {"item": "Partida", "once": "Pago único", "monthly": "Al mes", "annual": "Al año", "first": "Primer año"}}
+
+65. RESPONSABILIDADES, MATRIZ RACI (misma forma que "table"; máx 8 roles y 9 tareas; R = lo hace, A = lo aprueba y responde, C = se le consulta, I = se le informa; exactamente una A por tarea):
+{"type": "responsibilities", "title": "...", "subtitle": "...", "headers": ["Tarea", "Arquitectura", "Desarrollo"], "rows": [ ["Diseñar la solución", "R/A", "C"], ["Construirla", "A", "R"] ], "labels": {"r": "Lo hace", "a": "Lo aprueba y responde", "c": "Se le consulta", "i": "Se le informa"}}
+
+66. RECORRIDO DEL CLIENTE (2 a 6 pasos; "feeling" va de 1, mal, a 5, bien; textos de máx 10 palabras):
+{"type": "user-journey", "title": "...", "subtitle": "...", "persona": "Quién es (opcional)", "steps": [ {"title": "Busca", "action": "Qué hace", "feeling": 4, "pain": "Dónde falla (opcional)"} ], "labels": {"action": "Qué hace", "feeling": "Cómo se siente", "pain": "Dónde falla"}}
+
+67. PUNTOS EN DOS EJES (2 a 14 puntos con valores numéricos; "size" es opcional, para una tercera magnitud; "zones" son 4 textos o ninguno: arriba izquierda, arriba derecha, abajo izquierda, abajo derecha):
+{"type": "scatter", "title": "...", "subtitle": "...", "axes": {"x": "Esfuerzo (semanas)", "y": "Valor (1–10)"}, "items": [ {"label": "Buscador", "x": 8, "y": 7, "size": 20, "highlight": true} ], "zones": ["Hacer ya", "Planificar", "Si sobra tiempo", "Descartar"]}
+
 --- ANIMACIÓN JAVASCRIPT A PANTALLA COMPLETA ---
 
-61. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
+68. ANIMACIÓN (un canvas en bucle que ocupa todo el slide; úsalo 1 o 2 veces por presentación para explicar visualmente un concepto: un proceso, un algoritmo, un sistema físico, una red, un flujo de datos...):
 {"type": "animation", "kicker": "Etiqueta (opcional)", "title": "Título (opcional)", "caption": "Frase didáctica que explica lo que se ve (opcional)",
  "params": {"speed": 1}, "overlay": true, "chrome": true, "theme": "dark",
  "code": ["línea 1 de JavaScript", "línea 2", "..."]}

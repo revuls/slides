@@ -276,6 +276,55 @@
       ]
     },
     {
+      "type": "responsibilities",
+      "kicker": "responsibilities",
+      "title": "Quién hace qué",
+      "headers": [
+        "Tarea",
+        "Arquitectura",
+        "Desarrollo",
+        "Plataforma",
+        "Negocio"
+      ],
+      "rows": [
+        [
+          "Definir los requisitos",
+          "C",
+          "C",
+          "I",
+          "R/A"
+        ],
+        [
+          "Diseñar la solución",
+          "R/A",
+          "C",
+          "C",
+          "I"
+        ],
+        [
+          "Construir el servicio",
+          "C",
+          "R/A",
+          "C",
+          "I"
+        ],
+        [
+          "Desplegar en producción",
+          "I",
+          "R",
+          "A",
+          "I"
+        ],
+        [
+          "Vigilar y responder a avisos",
+          "",
+          "C",
+          "R/A",
+          "I"
+        ]
+      ]
+    },
+    {
       "type": "matrix",
       "kicker": "matrix",
       "title": "Análisis DAFO",
@@ -825,6 +874,86 @@
       ]
     },
     {
+      "type": "estimate",
+      "kicker": "estimate",
+      "title": "Cuánto cuesta la nueva plataforma",
+      "subtitle": "Importes de ejemplo.",
+      "currency": "€",
+      "items": [
+        {
+          "label": "Servidores",
+          "desc": "6 máquinas medianas",
+          "monthly": 1800
+        },
+        {
+          "label": "Base de datos",
+          "desc": "Con copia en otra región",
+          "monthly": 950
+        },
+        {
+          "label": "Observabilidad",
+          "monthly": 420
+        },
+        {
+          "label": "Tráfico de red",
+          "monthly": 260
+        },
+        {
+          "label": "Migración",
+          "desc": "Trabajo inicial",
+          "once": 12000
+        }
+      ]
+    },
+    {
+      "type": "scatter",
+      "kicker": "scatter",
+      "title": "Qué conviene hacer primero",
+      "axes": {
+        "x": "Esfuerzo (semanas)",
+        "y": "Valor para el cliente (1–10)"
+      },
+      "zones": [
+        "Hacer ya",
+        "Planificar",
+        "Si sobra tiempo",
+        "Descartar"
+      ],
+      "items": [
+        {
+          "label": "Pago con un toque",
+          "x": 3,
+          "y": 9,
+          "highlight": true
+        },
+        {
+          "label": "Buscador nuevo",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "label": "Modo oscuro",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "label": "Lista de deseos",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "label": "Cambiar de ERP",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "label": "Avisos de stock",
+          "x": 3.5,
+          "y": 7
+        }
+      ]
+    },
+    {
       "type": "funnel",
       "kicker": "funnel",
       "title": "Embudo de Captación Digital",
@@ -1037,6 +1166,41 @@
               "title": "Versión en otros idiomas"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "user-journey",
+      "kicker": "user-journey",
+      "title": "Comprar por primera vez",
+      "persona": "<strong>Marta</strong>, compra desde el móvil en el metro. Ejemplo inventado.",
+      "steps": [
+        {
+          "title": "Busca",
+          "action": "Escribe lo que necesita",
+          "feeling": 4
+        },
+        {
+          "title": "Compara",
+          "action": "Abre tres productos",
+          "feeling": 3,
+          "pain": "No puede verlos a la vez"
+        },
+        {
+          "title": "Se registra",
+          "action": "Rellena nueve campos",
+          "feeling": 1,
+          "pain": "Pierde los datos al quedarse sin cobertura"
+        },
+        {
+          "title": "Paga",
+          "action": "Usa el móvil",
+          "feeling": 4
+        },
+        {
+          "title": "Recibe",
+          "action": "Le llega al día siguiente",
+          "feeling": 5
         }
       ]
     },
@@ -1497,6 +1661,151 @@
         {
           "status": "409",
           "text": "No queda existencia de algún producto."
+        }
+      ]
+    },
+    {
+      "type": "tech-radar",
+      "kicker": "tech-radar",
+      "title": "Qué usamos y qué no",
+      "quadrants": [
+        "Lenguajes",
+        "Plataformas",
+        "Herramientas",
+        "Prácticas"
+      ],
+      "items": [
+        {
+          "name": "TypeScript",
+          "ring": "adopt",
+          "quadrant": 1
+        },
+        {
+          "name": "Kubernetes",
+          "ring": "adopt",
+          "quadrant": 2
+        },
+        {
+          "name": "Terraform",
+          "ring": "adopt",
+          "quadrant": 3
+        },
+        {
+          "name": "Revisión de código",
+          "ring": "adopt",
+          "quadrant": 4
+        },
+        {
+          "name": "Rust",
+          "ring": "trial",
+          "quadrant": 1,
+          "moved": "in"
+        },
+        {
+          "name": "OpenTelemetry",
+          "ring": "trial",
+          "quadrant": 3,
+          "moved": "in"
+        },
+        {
+          "name": "WebAssembly",
+          "ring": "assess",
+          "quadrant": 2,
+          "moved": "new"
+        },
+        {
+          "name": "Pruebas de caos",
+          "ring": "assess",
+          "quadrant": 4,
+          "moved": "new"
+        },
+        {
+          "name": "Servidores a mano",
+          "ring": "hold",
+          "quadrant": 2,
+          "moved": "out"
+        }
+      ]
+    },
+    {
+      "type": "slo",
+      "kicker": "slo",
+      "title": "Cómo va el servicio",
+      "subtitle": "Últimos 30 días. Datos de ejemplo.",
+      "items": [
+        {
+          "name": "API de pedidos",
+          "desc": "Disponibilidad",
+          "target": "99,9 %",
+          "value": "99,95 %"
+        },
+        {
+          "name": "Pagos",
+          "desc": "Disponibilidad",
+          "target": "99,95 %",
+          "value": "99,96 %"
+        },
+        {
+          "name": "Buscador",
+          "desc": "Respuestas en menos de 300 ms",
+          "target": "95 %",
+          "value": "93,8 %"
+        },
+        {
+          "name": "Avisos",
+          "desc": "Retraso medio",
+          "target": "< 5 min",
+          "value": "2 min",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "type": "incident",
+      "kicker": "incident",
+      "title": "Pagos caídos durante 47 minutos",
+      "severity": "Gravedad alta",
+      "date": "12 de noviembre de 2026",
+      "duration": "47 min",
+      "impact": "Uno de cada tres pagos falló. Ejemplo inventado.",
+      "cause": "Un certificado caducó y nadie recibió el aviso.",
+      "timeline": [
+        {
+          "time": "10:02",
+          "text": "Caduca el certificado",
+          "type": "start"
+        },
+        {
+          "time": "10:09",
+          "text": "Salta la alerta de errores",
+          "type": "detect"
+        },
+        {
+          "time": "10:21",
+          "text": "Se localiza la causa",
+          "type": "action"
+        },
+        {
+          "time": "10:40",
+          "text": "Certificado nuevo instalado",
+          "type": "action"
+        },
+        {
+          "time": "10:49",
+          "text": "Servicio recuperado",
+          "type": "end"
+        }
+      ],
+      "actions": [
+        {
+          "text": "Renovar los certificados de forma automática",
+          "owner": "Plataforma",
+          "date": "Noviembre"
+        },
+        {
+          "text": "Avisar 30 días antes de que caduquen",
+          "owner": "Operaciones",
+          "date": "Diciembre"
         }
       ]
     },

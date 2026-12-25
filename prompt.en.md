@@ -18,7 +18,7 @@ RULES
 9. For reports, technical projects and academic defences use `aside` (main content + labelled side facts), `figure` (whole plans, schematics and screenshots) and `scorecard` (objectives vs results, each with its evidence).
 10. Element appearance: by default put `"stagger": false` in `meta`, so the content of each slide appears all at once. If I ask for it, change it: omit it (or set `"stagger": true` on a slide) for elements entering one after another, and use `build` for click-by-click reveal (`true` = one element per click, a number = that many together per click, or groups of indexes) only on the slides I name or where the order of ideas matters.
 11. Do NOT use `embed` slides: decks pasted into the app cannot show embedded pages.
-12. Pick the precise type: `mindmap` for an idea and its parts, `comparison` for several options against several criteria, `roadmap` for priorities without exact dates (`timeline` or `gantt` when there are dates), `heatmap` for intensity across two dimensions, `wordcloud` for recurring terms, `diagram` (Mermaid code) for software or cloud architecture, call sequences, data models and states: if I give you Mermaid code, keep it. For architecture reviews also use `before-after` (today and target), `layers`, `decision` (ADR), `risks` and `api`; use `waterfall` to explain how one figure becomes another. For teaching material add `quiz` and `formula`; for documents, `glossary` and `references` (only real sources that I gave you or that you are certain of).
+12. Pick the precise type: `mindmap` for an idea and its parts, `comparison` for several options against several criteria, `roadmap` for priorities without exact dates (`timeline` or `gantt` when there are dates), `heatmap` for intensity across two dimensions, `wordcloud` for recurring terms, `diagram` (Mermaid code) for software or cloud architecture, call sequences, data models and states: if I give you Mermaid code, keep it. For architecture reviews also use `before-after` (today and target), `layers`, `decision` (ADR), `risks` and `api`; use `waterfall` to explain how one figure becomes another. Use `tech-radar` for which technologies to adopt or avoid, `slo` for service objectives, `incident` to explain an outage, `estimate` for costs by item, `responsibilities` for who does what (RACI), `user-journey` for the customer's experience and `scatter` to place options by two values. For teaching material add `quiz` and `formula`; for documents, `glossary` and `references` (only real sources that I gave you or that you are certain of).
 
 
 STYLES (`meta.style`, the layout and typography of the whole deck; every slide type works in every style): `default` (rounded cards, gradients; used when `meta.style` is omitted) · `editorial` (printed magazine: serif type on paper, hairline rules, sidebar spreads; for essays, culture, reports and storytelling) · `minimal` (very clean: white background, square corners, black type, hairlines and generous empty space; for business, product and technical talks) · `pixel` (8-bit video game: bitmap type, square blocks with stepped corners and hard shadows, HUD footer with an energy bar, RPG dialog boxes; for games, tech, education and playful talks; palettes `pixel-arcade` (default), `pixel-consola`) · `sala` (museum exhibition look made with the impeccable skill: each chapter is a room with its own painted wall, serif wall lettering in Ibarra Real Nova, object labels instead of cards, figures as an inventory list; for cultural, historical, scientific or educational talks; palettes `sala` (default), `sala-prusia`) · `suizo` (bold Swiss poster: heavy capitals, hard grid that fills the slide, flat color blocks; for keynotes, launches and manifestos) · `taste` (flat type-only look from tasteskill: black capitals in Red Hat, a headline cut by the seam of two colour fields, one figure per screen, no cards or icons; for talks where words and numbers carry the slide). Pick the one that fits the audience. Each style other than `default` comes with its own palette.
@@ -63,7 +63,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 
 **Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
 
-**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist`, `scorecard`, `before-after`, `decision`, `risks` and `api`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
+**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist`, `scorecard`, `before-after`, `decision`, `risks`, `api`, `tech-radar`, `slo`, `incident`, `estimate`, `responsibilities` and `user-journey`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
 
 **Default modes**: `cover`, `section`, `closing` → dark · `statement` → orange · `hero`, `quote`, `big-number` → dark · everything else → light.
 
@@ -163,6 +163,12 @@ Same shape as `table`. The cells `yes`, `no` and `partial` become icons; any oth
 ```
 A quadrant may use `"text"` instead of `"items"`.
 
+### `responsibilities` — RACI matrix: who does what (≤ 9 tasks, ≤ 8 roles)
+```json
+{"type":"responsibilities","title":"…","subtitle":"optional","headers":["Task","Architecture","Development"],"rows":[["Design the solution","R/A","C"],["Build it","A","R"]],"labels":{"r":"Does it","a":"Approves and answers for it","c":"Is consulted","i":"Is informed"}}
+```
+Same shape as `table`. Cells: `R`, `A`, `C`, `I`, a combination (`R/A`) or an empty text. Exactly one `A` per task.
+
 ### `plans` — 2–4 pricing/option cards
 ```json
 {"type":"plans","title":"…","subtitle":"…","plans":[{"name":"Plus","price":"9€","period":"/month","desc":"…","highlight":true,"tag":"Recommended","features":["…","…"]}]}
@@ -221,6 +227,19 @@ Same shape as `table`: the first cell of each row is its label, the rest are num
 ```
 `value` is a plain number: positive adds, negative subtracts. `total: true` draws a full bar from zero; without `value` it is computed. A total with a `value` must match the sum.
 
+### `estimate` — cost by item, with monthly and yearly totals (≤ 8)
+```json
+{"type":"estimate","title":"…","subtitle":"optional","currency":"€","items":[{"label":"Servers","desc":"optional","monthly":1800},{"label":"Migration","once":12000}],"caption":"optional source or assumptions",
+ "labels":{"item":"Item","once":"One-off","monthly":"Per month","annual":"Per year","first":"First year"}}
+```
+Plain numbers, without the currency. Totals are computed: never write them yourself. With a `once` amount the yearly total is that of the first year. Say in the subtitle or `caption` when the prices are assumptions.
+
+### `scatter` — options placed on two axes (2–14 points)
+```json
+{"type":"scatter","title":"…","subtitle":"optional","axes":{"x":"Effort (weeks)","y":"Value (1–10)"},"items":[{"label":"Search","x":8,"y":7,"size":20,"highlight":true}],"zones":["Do now","Plan","If time allows","Discard"]}
+```
+`x`, `y` and `size` are numbers; the scale is chosen for you and labels avoid each other. `size` (optional) draws a third magnitude. `zones` (optional): exactly 4 texts, top left, top right, bottom left, bottom right. Without figures, use `matrix`.
+
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
 {"type":"funnel","title":"…","subtitle":"…","stages":[{"label":"Visits","value":"120.000","desc":"optional"}]}
@@ -253,6 +272,12 @@ Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every da
 {"type":"roadmap","title":"…","subtitle":"…","columns":[{"title":"Now","when":"Q1 (optional)","items":[{"title":"…","text":"optional detail"},"plain string"]},{"title":"Next","items":["…"]},{"title":"Later","items":["…"]}]}
 ```
 For priorities without exact dates. With dates use `timeline`; with durations that overlap, `gantt`.
+
+### `user-journey` — steps of a customer, how they feel and where it fails (2–6)
+```json
+{"type":"user-journey","title":"…","subtitle":"optional","persona":"optional: who they are","steps":[{"title":"Search","action":"What they do","feeling":4,"pain":"optional: what goes wrong"}],"labels":{"action":"Does","feeling":"Feels","pain":"Pain point"}}
+```
+`feeling` is an integer from 1 (bad) to 5 (good) and draws the curve. Texts of ≤ 10 words. If it does not come from research with customers, say it is a hypothesis.
 
 ### `mindmap` — central idea with 2–6 branches (≤ 4 short ideas each)
 ```json
@@ -335,6 +360,27 @@ Both scales are integers from 1 to 5. The level is their product: high from 15, 
 {"type":"layers","title":"…","subtitle":"optional","layers":[{"title":"Channels","text":"optional","items":["Web",{"title":"App","icon":"ph-device-mobile","highlight":true}]}],"across":["Security",{"title":"Observability","icon":"ph-pulse"}]}
 ```
 ≤ 6 pieces per layer. `across` (≤ 3): what affects every layer, drawn as vertical columns.
+
+### `tech-radar` — technologies in rings: adopt, trial, assess, hold (3–16)
+```json
+{"type":"tech-radar","title":"…","subtitle":"optional","quadrants":["Languages","Platforms","Tools","Practices"],"items":[{"name":"Kubernetes","ring":"adopt","quadrant":2,"moved":"in","text":"optional reason"}],
+ "labels":{"adopt":"Adopt","trial":"Trial","assess":"Assess","hold":"Hold","new":"New","in":"Moved in","out":"Moved out"}}
+```
+`ring`: `adopt` | `trial` | `assess` | `hold`. `quadrants` is optional: exactly 4 names, clockwise from the top right; then every item needs its `quadrant` (1–4). `moved` (optional): `new` | `in` | `out`. `text` shows with ≤ 9 items. The classification is a decision of the team: take it from the source.
+
+### `slo` — service level objectives and the error budget left (≤ 7; ≤ 5 reads best)
+```json
+{"type":"slo","title":"…","subtitle":"Last 30 days","items":[{"name":"Orders API","desc":"Availability","target":"99.9%","value":"99.95%"},{"name":"Alerts","desc":"Mean delay","target":"< 5 min","value":"2 min","status":"ok"}],"caption":"optional source",
+ "labels":{"name":"Service","target":"Target","value":"Actual","budget":"Error budget left","ok":"Met","risk":"At risk","breached":"Missed"}}
+```
+With two percentages the budget left and the status are worked out (99.9% and 99.95% → 50% left; under 25% is at risk; below zero, missed). For other measures give `status` (`ok` | `risk` | `breached`) and, if known, `budget` (% left).
+
+### `incident` — analysis of an outage: timeline, impact, cause and actions
+```json
+{"type":"incident","title":"…","subtitle":"optional","severity":"High severity","date":"…","duration":"47 min","timeline":[{"time":"10:02","text":"…","type":"start"},{"time":"10:09","text":"…","type":"detect"},{"time":"10:21","text":"…","type":"action"},{"time":"10:49","text":"…","type":"end"}],
+ "impact":"Who was affected and how much","cause":"Why it happened","actions":[{"text":"What will change","owner":"Team","date":"…"}],"labels":{"timeline":"What happened","impact":"Impact","cause":"Cause","actions":"So it does not happen again"}}
+```
+2–8 moments (≤ 6 reads best), ≤ 5 actions. Name teams, not people to blame. Never invent times, causes or figures: if the cause is unknown, say it is under investigation.
 
 ## People, images and media
 

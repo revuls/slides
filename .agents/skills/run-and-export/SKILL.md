@@ -29,6 +29,8 @@ Opening `index.html` **without a server** (`file://`) also works, with one limit
 | `N` | Speaker notes panel |
 | `P` | Presenter view in a second window: current slide, what the next click brings, notes, elapsed time and clock. Either window moves the deck. Needs pop-ups allowed |
 | `B` | Back to the diagram, after opening the detail of one of its elements |
+| `R` | Pointer: a dot that follows the mouse |
+| `D` | Draw on the slide (three pens on the left; `Shift` for straight lines, `Z` undo, `X` clear). Also from the presenter view, on the miniature. Drawings last until the page is closed or the slide changes; they are not saved or exported |
 | `M` | Mute / unmute animation sound (also a speaker button in the dock; remembered per browser) |
 | `E` | Visual editor (also the pencil in the dock, or `&edit` in the URL). With `npm run serve` and `?src=data/<deck>.json` it autosaves to that file; elsewhere it saves to a chosen file or a download |
 | `?` | Shortcut help · `Esc` closes panels |

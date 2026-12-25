@@ -54,6 +54,13 @@ A deck is one JSON file `{ "meta": {...}, "slides": [...] }` in `data/`, rendere
 | Risks by probability and impact | `risks` |
 | An API endpoint | `api` |
 | A platform by layers | `layers` |
+| Which technologies to adopt, try or avoid | `tech-radar` |
+| Service objectives and error budget | `slo` |
+| What failed, why and what will change | `incident` |
+| Cost by item, per month and year | `estimate` |
+| Who does, approves, advises or is told (RACI) | `responsibilities` |
+| A customer's steps, feelings and pain points | `user-journey` |
+| Options by two measured values (cost vs value) | `scatter` (`matrix` without figures) |
 | Explaining code part by part | `code` with `steps` |
 | How one figure becomes another (costs, budget) | `waterfall` |
 | Several options against several criteria | `comparison` |

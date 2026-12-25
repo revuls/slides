@@ -3,7 +3,7 @@
 A **JSON-driven web presentation engine**: write a deck as one JSON file and present it in the browser with animated transitions, charts, counters, interchangeable layout styles, color themes, speaker notes, PDF export and **full-screen JavaScript animations**. It ships with a complete set of **AI agents and skills** that work with **Claude Code, GitHub Copilot and Codex**, so an assistant can research, write, animate and review presentations for you.
 
 - **One HTML file, no build.** `index.html` is vanilla HTML/CSS/JS. Open it, or serve the folder.
-- **61 slide types** — covers, interactive architecture diagrams from Mermaid code, before/after architectures, decisions (ADR), risk matrices, API endpoints, platform layers, long-read articles, quizzes, formulas, KPIs, charts, waterfalls, heatmaps, word clouds, timelines, roadmaps, Gantt, funnels, mind maps, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
+- **68 slide types** — covers, interactive architecture diagrams from Mermaid code, before/after architectures, decisions (ADR), risk matrices, API endpoints, platform layers, technology radars, service objectives, incident reviews, cost estimates, RACI matrices, customer journeys, scatter plots, long-read articles, quizzes, formulas, KPIs, charts, waterfalls, heatmaps, word clouds, timelines, roadmaps, Gantt, funnels, mind maps, org charts, comparisons, galleries, code, video, technical figures, objective scorecards and more.
 - **To present or to read** — short slides for a talk, or full text in columns (`article`) for a handout or report in slide format.
 - **Animated by default** — directional transitions, staggered entrances, counters that count up, drawing charts, word-by-word titles, tilt cards.
 - **Looping canvas animations** that fill a whole slide, to explain processes, algorithms and systems visually.
@@ -42,7 +42,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/llm-wiki-karpathy.json` | Karpathy's "LLM Wiki" pattern | 14 | 2 | `classic` |
 | `data/historia-ia-generativa.json` | History of generative AI | 26 | 0 | `violeta` |
 | `data/revolucion-francesa.json` | The French Revolution | 29 | 0 | `carmin` |
-| `data/catalogo-tipos.json` | **Catalogue**: one example of each of the 61 slide types, labelled with its `type` | 66 | 1 | `classic` |
+| `data/catalogo-tipos.json` | **Catalogue**: one example of each of the 68 slide types, labelled with its `type` | 73 | 1 | `classic` |
 | `data/demo-lectura.json` | Reading and teaching slides (article, formula, quiz, glossary, references) | 9 | 0 | `ocean` |
 | `data/demo-diagramas.json` | Diagrams from Mermaid code: cloud, sequence, C4, infrastructure, data model, states, classes, before/after; the first one opens the detail of its elements | 12 | 0 | `ocean` |
 | `data/demo-animaciones.json` | Animation showcase | 5 | 3 | `classic` |
@@ -53,7 +53,7 @@ No Node? `python3 -m http.server 8765` works too. You can also open `index.html`
 | `data/coaches.json` | From great coaches to great engineering managers (English) | 29 | 0 | `classic` |
 | `data/bloque-ii-materiales-fabricacion.json` | Materials and manufacturing, Bloque II (full course unit) | 102 | 41 | `classic` |
 
-With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck (61 slides, 56 of the types), also at `?demo`.
+With `npm run serve` and no `?src=` you get **your decks**: every file in `data/` with its cover, to open, edit or duplicate, and a button to create a new one. Elsewhere (GitHub Pages, `file://`) the engine shows a built-in demo deck (68 slides, 63 of the types), also at `?demo`.
 
 ---
 
@@ -71,12 +71,16 @@ With `npm run serve` and no `?src=` you get **your decks**: every file in `data/
 | `N` | Speaker notes |
 | `P` | Presenter view in a second window |
 | `B` | Back to the diagram, after opening the detail of an element |
+| `R` | Pointer |
+| `D` | Draw on the slide (`Z` undo, `X` clear, `Shift` straight lines) |
 | `M` | Mute / unmute animation sound (remembered in this browser) |
 | `?` | Shortcut help · `Esc` closes panels |
 
 The control dock stays out of the way while you navigate: move the mouse to the bottom edge to reveal it (Load JSON, PDF, themes, full screen…).
 
 **On a phone**: use landscape. Swipe or tap the left/right quarter of the slide to change slide, and the ≡ button at the top opens the menu (overview, themes, paste JSON, share link…). The slide fills the screen (no frame, notch-safe); in portrait a banner suggests rotating, since a 1920×1080 canvas is too small to read in portrait. On iPhone, *Share → Add to Home Screen* gives a full-screen app (Safari has no Fullscreen API). Heavy effects (glass blur) are turned off on touch devices.
+
+**Point and draw**: `R` turns the mouse into a pointer the audience can follow. `D` opens three pens (two colors and a highlighter) to draw on the slide. In the presenter view, use *Puntero* and *Dibujar* on the miniature and it shows on the projected slide. Drawings stay on their slide while you present, and are never saved or exported. On a phone, both are in the menu.
 
 **Presenter view** (`P`, or its button in the dock): a second window with the slide on screen, what the next click brings, your notes (adjustable text size), the elapsed time and the clock. Move with the keyboard, a clicker or the buttons from either window. Put the deck on the projector and press `F` there; keep the other window on your screen. The browser must allow pop-ups for the page. Not available on phones or in a deck exported to one HTML file.
 
@@ -141,10 +145,10 @@ Numbers keep their unit inside the string (`"+15%"`, `"2.4M"`) so they animate c
 |---|---|
 | Opening & structure | `cover` `section` `agenda` `closing` |
 | Impact | `hero` `statement` `big-number` `quote` |
-| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `comparison` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
-| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `heatmap` `waterfall` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
-| Process & time | `timeline` `roadmap` `process` `cycle` `gantt` `pyramid` `venn` `mindmap` `org` |
-| Software architecture | `diagram` `before-after` `layers` `decision` `risks` `api` |
+| Cards & lists | `features` `icons` `bullets` `split-text` `versus` `matrix` `comparison` `responsibilities` `plans` `testimonials` `faq` `checklist` `aside` `scorecard` |
+| Numbers & data | `number-grid` `gauges` `bars` `wordcloud` `funnel` `table` `heatmap` `waterfall` `estimate` `scatter` `charts` (bar, hbar, line, area, radar, doughnut, pie) |
+| Process & time | `timeline` `roadmap` `process` `cycle` `gantt` `pyramid` `venn` `mindmap` `org` `user-journey` |
+| Software architecture | `diagram` `before-after` `layers` `decision` `risks` `api` `tech-radar` `slo` `incident` |
 | Reading & teaching | `article` `glossary` `references` `quiz` `formula` |
 | People & media | `team` `image-text` `gallery` `image-cards` `compare` `video` `embed` `logos` `code` `figure` |
 | Motion | `animation` |
@@ -179,12 +183,17 @@ Linked elements show an arrow; clicking one opens its slide, and the *Volver* bu
 | `decision` | A decision record (ADR): status, context, options, choice and consequences. |
 | `risks` | A 5×5 matrix of probability and impact, with the mitigation of each risk (up to 8; 6 read best). |
 | `api` | One endpoint: parameters, request, response and errors. |
+| `tech-radar` | Technologies in four rings: adopt, trial, assess, hold. |
+| `slo` | Service objectives against the real figures. The error budget left and the status are worked out from the percentages. |
+| `incident` | What failed: timeline, impact, cause and the actions to prevent it. |
 
 Ask an agent for an "architecture review" and it combines them. `data/demo-diagramas.json` and `data/catalogo-tipos.json` have examples.
 
 **Code step by step**: in a `code` slide, `"steps": [ { "lines": "4-5", "text": "Why these lines matter" } ]` highlights some lines and explains them on each click. The PDF shows the whole code with the numbered explanations.
 
 **From one figure to another** (`waterfall`): each item adds or subtracts, and an item with `"total": true` and no value is computed for you.
+
+**More for planning**: `estimate` adds up costs by item, per month and per year; `responsibilities` is a RACI matrix (the validator checks that each task has one accountable role); `user-journey` draws how a customer feels at each step; `scatter` places options on two numeric axes, with four optional zones.
 
 **Equations** (`formula`) use a subset of LaTeX (`\\frac{a}{b}`, `x^2`, `\\sqrt{x}`, Greek letters; every backslash doubled in JSON), drawn by the browser without extra libraries.
 

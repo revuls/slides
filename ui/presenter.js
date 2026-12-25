@@ -13,6 +13,7 @@ UI.presenter = function (w) {
 
   const now = preview('', w.relay), after = preview('', w.relay);
   const step = el('span'), end = el('p', { class: 'ui-pend' }, 'Fin de la presentación'), notes = el('div', { class: 'ui-pnotes', tabIndex: 0, role: 'region', 'aria-label': 'Notas del orador' });
+  const board = el('div', { class: 'ui-ink' }); now.node.append(board);   // point and draw on the miniature: it happens on the real slide
   const count = el('b'), time = el('b', { class: 'ui-ptime' }), clock = el('span'), nextName = el('h2', {}, 'A continuación');
 
   /* time since the window was opened */
@@ -29,6 +30,20 @@ UI.presenter = function (w) {
   });
   const reset = button('Reiniciar', 'arrow-counter-clockwise', () => { from = Date.now(); if (held) held = 1; tick(); });
 
+  const tools = [['laser', 'Puntero', 'cursor-click'], ['pen', 'Dibujar', 'scribble-loop']].map(([t, label, ico]) => { const b = button(label, ico, () => Ink.set(t)); b._t = t; return b; });
+  const edits = [button('Deshacer', 'arrow-counter-clockwise', Ink.undo), button('Borrar', 'trash', Ink.clear)];
+  const place = e => { const r = board.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1920, (e.clientY - r.top) / r.height * 1080]; };
+  board.addEventListener('pointerdown', e => { if (e.button) return; if (Ink.tool === 'pen') { e.preventDefault(); board.setPointerCapture(e.pointerId); Ink.down(...place(e)); } else Ink.point(...place(e)); });
+  board.addEventListener('pointermove', e => { if (Ink.tool === 'laser') Ink.point(...place(e)); else if (e.buttons) Ink.move(...place(e), e.shiftKey); });
+  ['pointerup', 'pointercancel'].forEach(t => board.addEventListener(t, Ink.up));
+  board.addEventListener('pointerleave', () => { if (Ink.tool === 'laser') Ink.point(-1); });
+  const ink = () => {
+    const v = Ink.svg(), cs = G.els[G.cur] && getComputedStyle(G.els[G.cur]);
+    board.innerHTML = (v ? v.outerHTML : '') + (Ink.x >= 0 ? `<i style="left:${Ink.x / 19.2}%;top:${Ink.y / 10.8}%"></i>` : '');
+    ['--accent', '--fg', '--brand'].forEach(k => cs && board.style.setProperty(k, cs.getPropertyValue(k)));
+    board.dataset.tool = Ink.tool; tools.forEach(b => b.setAttribute('aria-pressed', b._t === Ink.tool)); edits.forEach(b => { b.hidden = !v; });
+  };
+
   let size = 24; try { size = +localStorage.getItem('slides-notes-size') || 24; } catch (e) { /* storage blocked */ }
   const zoom = by => { size = Math.max(16, Math.min(48, size + by)); notes.style.fontSize = size + 'px'; try { localStorage.setItem('slides-notes-size', size); } catch (e) { /* storage blocked */ } };
   const sizer = (label, ico, by) => el('button', { type: 'button', class: 'ui-x', title: label, 'aria-label': label, onclick: () => zoom(by) }, icon(ico));
@@ -36,7 +51,7 @@ UI.presenter = function (w) {
   const move = fn => { if (document.body.classList.contains('ov')) closeOverview(); fn(); };
   d.body.className = 'ui-pres';
   d.body.append(
-    el('header', {}, time, pause, reset, el('div', { class: 'ui-pclock' }, icon('clock'), clock)),
+    el('header', {}, time, pause, reset, ...tools, ...edits, el('div', { class: 'ui-pclock' }, icon('clock'), clock)),
     el('section', { class: 'ui-pnow' }, el('div', { class: 'ui-phead' }, el('h2', {}, 'En pantalla'), step), now.node,
       el('nav', { 'aria-label': 'Mover la presentación' }, button('Anterior', 'caret-left', () => move(prev)), count, button('Siguiente', 'caret-right', () => move(next), 'primary'))),
     el('section', { class: 'ui-pside' }, nextName, el('div', { class: 'ui-pnext' }, after.node, end),
@@ -72,12 +87,13 @@ UI.presenter = function (w) {
     if ((e.key === ' ' || e.key === 'Enter') && e.target.closest?.('button')) return;
     const scrolls = e.target === notes && notes.scrollHeight > notes.clientHeight;
     const fn = { ArrowRight: next, PageDown: next, ' ': next, Enter: next, ArrowLeft: prev, PageUp: prev, Backspace: prev, Home: () => go(G.hid.indexOf(false)), End: () => go(G.hid.lastIndexOf(false)), ...(scrolls ? {} : { ArrowDown: next, ArrowUp: prev }) }[e.key];
-    if (fn) { e.preventDefault(); move(fn); }
+    if (fn) { e.preventDefault(); return move(fn); }
+    ({ r: () => Ink.set('laser'), d: () => Ink.set('pen'), z: Ink.undo, x: Ink.clear, Escape: () => Ink.set('') })[e.key.length > 1 ? e.key : e.key.toLowerCase()]?.();
   });
   w.setInterval(tick, 500);                              // its own timer: this page may be hidden behind it, and then it is slowed down
   const close = () => w.close();
   addEventListener('pagehide', close);
-  w.addEventListener('pagehide', () => { if (G.onMove === sync) G.onMove = null; removeEventListener('pagehide', close); });
-  G.onMove = w._sync = sync;
+  w.addEventListener('pagehide', () => { if (G.onMove === sync) G.onMove = G.onInk = null; removeEventListener('pagehide', close); });
+  G.onMove = w._sync = sync; G.onInk = ink; ink();
   w.focus(); sync();
 };

@@ -36,7 +36,7 @@ Every slide is an object with a `type` and the fields below. Inline HTML (`<stro
 
 **Required fields**: `title` on every type except `agenda`, `closing`, `big-number`, `quote` and `statement`; `subtitle`, `kicker`, `desc` and `notes` are always optional: leave out the ones you do not need instead of filling them with empty text. Every array has a minimum as well as a maximum number of items, given in each heading.
 
-**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist`, `scorecard`, `before-after`, `decision`, `risks` and `api`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
+**Built-in labels are Spanish**. In a deck in another language set them yourself: `title` of `agenda` and `closing`, `labels` of `checklist`, `scorecard`, `before-after`, `decision`, `risks`, `api`, `tech-radar`, `slo`, `incident`, `estimate`, `responsibilities` and `user-journey`, `todayLabel` of `gantt`, `beforeLabel`/`afterLabel` of `compare`, `tag` of a highlighted plan.
 
 **Default modes**: `cover`, `section`, `closing` → dark · `statement` → orange · `hero`, `quote`, `big-number`, `animation` → dark · everything else → light.
 
@@ -136,6 +136,12 @@ Same shape as `table`. The cells `yes`, `no` and `partial` become icons; any oth
 ```
 A quadrant may use `"text"` instead of `"items"`.
 
+### `responsibilities` — RACI matrix: who does what (≤ 9 tasks, ≤ 8 roles)
+```json
+{"type":"responsibilities","title":"…","subtitle":"optional","headers":["Task","Architecture","Development"],"rows":[["Design the solution","R/A","C"],["Build it","A","R"]],"labels":{"r":"Does it","a":"Approves and answers for it","c":"Is consulted","i":"Is informed"}}
+```
+Same shape as `table`. Cells: `R`, `A`, `C`, `I`, a combination (`R/A`) or an empty text. Exactly one `A` per task.
+
 ### `plans` — 2–4 pricing/option cards
 ```json
 {"type":"plans","title":"…","subtitle":"…","plans":[{"name":"Plus","price":"9€","period":"/month","desc":"…","highlight":true,"tag":"Recommended","features":["…","…"]}]}
@@ -194,6 +200,19 @@ Same shape as `table`: the first cell of each row is its label, the rest are num
 ```
 `value` is a plain number: positive adds, negative subtracts. `total: true` draws a full bar from zero; without `value` it is computed. A total with a `value` must match the sum.
 
+### `estimate` — cost by item, with monthly and yearly totals (≤ 8)
+```json
+{"type":"estimate","title":"…","subtitle":"optional","currency":"€","items":[{"label":"Servers","desc":"optional","monthly":1800},{"label":"Migration","once":12000}],"caption":"optional source or assumptions",
+ "labels":{"item":"Item","once":"One-off","monthly":"Per month","annual":"Per year","first":"First year"}}
+```
+Plain numbers, without the currency. Totals are computed: never write them yourself. With a `once` amount the yearly total is that of the first year. Say in the subtitle or `caption` when the prices are assumptions.
+
+### `scatter` — options placed on two axes (2–14 points)
+```json
+{"type":"scatter","title":"…","subtitle":"optional","axes":{"x":"Effort (weeks)","y":"Value (1–10)"},"items":[{"label":"Search","x":8,"y":7,"size":20,"highlight":true}],"zones":["Do now","Plan","If time allows","Discard"]}
+```
+`x`, `y` and `size` are numbers; the scale is chosen for you and labels avoid each other. `size` (optional) draws a third magnitude. `zones` (optional): exactly 4 texts, top left, top right, bottom left, bottom right. Without figures, use `matrix`.
+
 ### `funnel` — descending stages (2–6; numeric values; conversion % is computed)
 ```json
 {"type":"funnel","title":"…","subtitle":"…","stages":[{"label":"Visits","value":"120.000","desc":"optional"}]}
@@ -226,6 +245,12 @@ Chart types: `bar`, `hbar`, `line`, `area`, `radar`, `doughnut`, `pie`. Every da
 {"type":"roadmap","title":"…","subtitle":"…","columns":[{"title":"Now","when":"Q1 (optional)","items":[{"title":"…","text":"optional detail"},"plain string"]},{"title":"Next","items":["…"]},{"title":"Later","items":["…"]}]}
 ```
 For priorities without exact dates. With dates use `timeline`; with durations that overlap, `gantt`.
+
+### `user-journey` — steps of a customer, how they feel and where it fails (2–6)
+```json
+{"type":"user-journey","title":"…","subtitle":"optional","persona":"optional: who they are","steps":[{"title":"Search","action":"What they do","feeling":4,"pain":"optional: what goes wrong"}],"labels":{"action":"Does","feeling":"Feels","pain":"Pain point"}}
+```
+`feeling` is an integer from 1 (bad) to 5 (good) and draws the curve. Texts of ≤ 10 words. If it does not come from research with customers, say it is a hypothesis.
 
 ### `mindmap` — central idea with 2–6 branches (≤ 4 short ideas each)
 ```json
@@ -308,6 +333,27 @@ Both scales are integers from 1 to 5. The level is their product: high from 15, 
 {"type":"layers","title":"…","subtitle":"optional","layers":[{"title":"Channels","text":"optional","items":["Web",{"title":"App","icon":"ph-device-mobile","highlight":true}]}],"across":["Security",{"title":"Observability","icon":"ph-pulse"}]}
 ```
 ≤ 6 pieces per layer. `across` (≤ 3): what affects every layer, drawn as vertical columns.
+
+### `tech-radar` — technologies in rings: adopt, trial, assess, hold (3–16)
+```json
+{"type":"tech-radar","title":"…","subtitle":"optional","quadrants":["Languages","Platforms","Tools","Practices"],"items":[{"name":"Kubernetes","ring":"adopt","quadrant":2,"moved":"in","text":"optional reason"}],
+ "labels":{"adopt":"Adopt","trial":"Trial","assess":"Assess","hold":"Hold","new":"New","in":"Moved in","out":"Moved out"}}
+```
+`ring`: `adopt` | `trial` | `assess` | `hold`. `quadrants` is optional: exactly 4 names, clockwise from the top right; then every item needs its `quadrant` (1–4). `moved` (optional): `new` | `in` | `out`. `text` shows with ≤ 9 items. The classification is a decision of the team: take it from the source.
+
+### `slo` — service level objectives and the error budget left (≤ 7; ≤ 5 reads best)
+```json
+{"type":"slo","title":"…","subtitle":"Last 30 days","items":[{"name":"Orders API","desc":"Availability","target":"99.9%","value":"99.95%"},{"name":"Alerts","desc":"Mean delay","target":"< 5 min","value":"2 min","status":"ok"}],"caption":"optional source",
+ "labels":{"name":"Service","target":"Target","value":"Actual","budget":"Error budget left","ok":"Met","risk":"At risk","breached":"Missed"}}
+```
+With two percentages the budget left and the status are worked out (99.9% and 99.95% → 50% left; under 25% is at risk; below zero, missed). For other measures give `status` (`ok` | `risk` | `breached`) and, if known, `budget` (% left).
+
+### `incident` — analysis of an outage: timeline, impact, cause and actions
+```json
+{"type":"incident","title":"…","subtitle":"optional","severity":"High severity","date":"…","duration":"47 min","timeline":[{"time":"10:02","text":"…","type":"start"},{"time":"10:09","text":"…","type":"detect"},{"time":"10:21","text":"…","type":"action"},{"time":"10:49","text":"…","type":"end"}],
+ "impact":"Who was affected and how much","cause":"Why it happened","actions":[{"text":"What will change","owner":"Team","date":"…"}],"labels":{"timeline":"What happened","impact":"Impact","cause":"Cause","actions":"So it does not happen again"}}
+```
+2–8 moments (≤ 6 reads best), ≤ 5 actions. Name teams, not people to blame. Never invent times, causes or figures: if the cause is unknown, say it is under investigation.
 
 ## People, images and media
 

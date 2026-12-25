@@ -78,6 +78,13 @@ const R = {
   risks: { req: ['title'], arr: { items: [1, 8, { req: ['title'] }] }, custom: 'risks' },
   api: { req: ['title', 'path'], enums: { method: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS', 'WS', 'RPC'] }, custom: 'api' },
   layers: { req: ['title'], arr: { layers: [2, 6, { req: ['title'] }] }, custom: 'layers' },
+  'tech-radar': { req: ['title'], arr: { items: [3, 16, { req: ['name', 'ring'], enums: { ring: ['adopt', 'trial', 'assess', 'hold'], moved: ['new', 'in', 'out'] } }] }, custom: 'tech-radar' },
+  slo: { req: ['title'], arr: { items: [1, 7, { req: ['name', 'target', 'value'], enums: { status: ['ok', 'risk', 'breached'] } }] }, custom: 'slo' },
+  incident: { req: ['title'], arr: { timeline: [2, 8, { req: ['time', 'text'], enums: { type: ['start', 'detect', 'action', 'end'] } }] }, custom: 'incident' },
+  estimate: { req: ['title'], arr: { items: [1, 8, { req: ['label'] }] }, custom: 'estimate' },
+  responsibilities: { req: ['title'], custom: 'responsibilities' },
+  'user-journey': { req: ['title'], arr: { steps: [2, 6, { req: ['title'] }] }, custom: 'user-journey' },
+  scatter: { req: ['title'], arr: { items: [2, 14, { req: ['label'] }] }, custom: 'scatter' },
   waterfall: { req: ['title'], arr: { items: [3, 10, { req: ['label'] }] }, custom: 'waterfall' },
   logos: { req: ['title'], arr: { 'items|logos': [1, 8, { str: true }] } },
   animation: { custom: 'animation' },
@@ -311,6 +318,68 @@ const custom = {
       sum = k?.total ? v ?? sum : sum + v;
     });
     if (it.length && !it[0]?.total) W(i, 'The first item is usually the starting amount: add "total": true');
+  },
+  'tech-radar'(s, i, E, W) {
+    const q = s.quadrants, named = isArr(q) && q.length > 0;
+    if (q != null && (!isArr(q) || (q.length && q.length !== 4) || !q.every(isStr))) E(i, '"quadrants" must be an array of exactly 4 names (or leave it out)');
+    (isArr(s.items) ? s.items : []).forEach((k, j) => {
+      if (named && !(Number.isInteger(k?.quadrant) && k.quadrant >= 1 && k.quadrant <= 4)) E(i, `items[${j}].quadrant must be a whole number from 1 to 4 (its place in "quadrants")`);
+      if (!named && k?.quadrant != null) W(i, `items[${j}].quadrant is ignored without "quadrants"`);
+    });
+    if (s.items?.length > 9 && s.items.some(k => k?.text)) W(i, 'With more than 9 items the "text" of each one is not shown');
+  },
+  slo(s, i, E, W) {
+    const pct = v => { const m = String(v ?? '').replace(',', '.').match(/\d+(?:\.\d+)?/); return m && /%/.test(v) ? +m[0] : null; };
+    (isArr(s.items) ? s.items : []).forEach((k, j) => {
+      const t = pct(k?.target), v = pct(k?.value);
+      if (t > 100 || v > 100) E(i, `items[${j}]: a percentage over 100 is not a service level`);
+      if (k?.budget != null && k.budget !== '' && !/\d/.test(String(k.budget))) E(i, `items[${j}].budget must be a number: the % of error budget left`);
+      const worked = t != null && v != null && t < 100 && !/[<≤]/.test(k.target), left = k?.budget != null && k.budget !== '' ? parseFloat(String(k.budget).replace(',', '.').replace('−', '-')) : worked ? (1 - (100 - v) / (100 - t)) * 100 : null;
+      if (left == null && !k?.status) W(i, `items[${j}]: the error budget cannot be worked out from "${k?.target}" and "${k?.value}"; add "status" (ok, risk, breached)`);
+      if (left != null && ((k?.status === 'ok' && left < 0) || (k?.status === 'breached' && left >= 0))) W(i, `items[${j}].status "${k.status}" contradicts its figures (${Math.round(left)}% of the budget left)`);
+    });
+  },
+  incident(s, i, E, W) {
+    if (s.actions != null && !isArr(s.actions)) E(i, '"actions" must be an array');
+    (isArr(s.actions) ? s.actions : []).forEach((k, j) => { if (!isStr(k) && !isStr(k?.text)) E(i, `actions[${j}] needs "text"`); });
+    if (s.actions?.length > 5) W(i, `"actions" has ${s.actions.length} items (max 5; the rest are cut)`);
+    if (!isStr(s.cause)) W(i, 'The incident has no "cause": say it is under investigation if it is not known yet');
+    if (!s.actions?.length) W(i, 'The incident has no "actions" to prevent it from happening again');
+    if (words(s.impact) + words(s.cause) > 70) W(i, `impact and cause have ${words(s.impact) + words(s.cause)} words together (aim for ≤ 50)`);
+  },
+  estimate(s, i, E, W) {
+    const bad = v => v != null && v !== '' && (typeof v === 'number' ? !Number.isFinite(v) : !/\d/.test(String(v)));
+    (isArr(s.items) ? s.items : []).forEach((k, j) => {
+      ['monthly', 'once'].forEach(f => { if (bad(k?.[f])) E(i, `items[${j}].${f} must be a number`); });
+      if ((k?.monthly == null || k.monthly === '') && (k?.once == null || k.once === '')) E(i, `items[${j}] needs "monthly" or "once"`);
+    });
+  },
+  responsibilities(s, i, E, W) {
+    if (!isArr(s.headers) || s.headers.length < 3) return E(i, '"headers" must be an array: the task column and at least 2 roles');
+    if (!isArr(s.rows) || !s.rows.length) return E(i, '"rows" must be a non-empty array');
+    if (s.headers.length > 9) W(i, `${s.headers.length} columns (max 9; the rest are cut)`);
+    if (s.rows.length > 9) W(i, `${s.rows.length} rows (max 9; the rest are cut)`);
+    s.rows.forEach((r, j) => {
+      if (!isArr(r)) return E(i, `rows[${j}] must be an array`);
+      if (r.length !== s.headers.length) E(i, `rows[${j}] has ${r.length} cells but there are ${s.headers.length} headers`);
+      const cells = r.slice(1).map(c => String(c ?? '').trim().toUpperCase()), odd = cells.find(c => c && !/^[RACI](\s*[\/,+ ]\s*[RACI])*$/.test(c));
+      if (odd) W(i, `rows[${j}] has "${odd.slice(0, 20)}": use R, A, C, I, a combination such as R/A, or an empty text`);
+      const n = l => cells.filter(c => /^[RACI\s\/,+]*$/.test(c) && c.includes(l)).length;
+      if (n('A') !== 1) W(i, `rows[${j}] ("${r[0]}") has ${n('A')} roles with A: one role, and only one, should be accountable`);
+      if (!n('R')) W(i, `rows[${j}] ("${r[0]}") has nobody with R (who does the work)`);
+    });
+  },
+  'user-journey'(s, i, E, W) {
+    (isArr(s.steps) ? s.steps : []).forEach((k, j) => {
+      if (!(Number.isInteger(k?.feeling) && k.feeling >= 1 && k.feeling <= 5)) E(i, `steps[${j}].feeling must be a whole number from 1 (bad) to 5 (good)`);
+      ['action', 'pain'].forEach(f => { if (words(k?.[f]) > 16) W(i, `steps[${j}].${f} has ${words(k[f])} words (aim for ≤ 10)`); });
+    });
+  },
+  scatter(s, i, E, W) {
+    const ok = v => (typeof v === 'number' ? Number.isFinite(v) : /\d/.test(String(v ?? '')));
+    (isArr(s.items) ? s.items : []).forEach((k, j) => { ['x', 'y'].forEach(f => { if (!ok(k?.[f])) E(i, `items[${j}].${f} must be a number`); }); if (k?.size != null && k.size !== '' && !ok(k.size)) E(i, `items[${j}].size must be a number`); });
+    if (!isStr(s.axes?.x) || !isStr(s.axes?.y)) W(i, 'Name both axes: "axes": { "x": "…", "y": "…" }');
+    if (s.zones != null && (!isArr(s.zones) || (s.zones.length && s.zones.length !== 4))) E(i, '"zones" must be an array of exactly 4 texts (top left, top right, bottom left, bottom right)');
   },
   diagram(s, i, E, W) {
     const src = custom.mermaid(s, i, E, W); if (src == null) return;
